@@ -14,7 +14,8 @@ COPY . .
 
 # ENV VITE_IDENTITY_API_URL=${VITE_IDENTITY_API_URL}
 
-
+# Clear npm cache and reinstall to fix rollup native binary issues
+RUN rm -rf node_modules package-lock.json && npm install
 RUN npm run build:prod
 
 # Production stage
