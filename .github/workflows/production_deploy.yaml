@@ -1,0 +1,73 @@
+name: DEPLOY PRODUCTION
+
+on:
+  push:
+    branches:
+      - mainProd
+
+env:
+  GAR_LOCATION: us-central1-docker.pkg.dev
+  PROJECT_ID: datec-egx-reloaded
+  REPO_NAME: production
+  APP_NAME: backoffice
+  SERVICE_NAME: prd-backoffice
+  DOCKERFILE: Dockerfile
+  CONTEXT: .
+  SRVC_LOCATION: us-central1
+
+jobs:
+  build:
+    name: Build and Push Docker Image
+    environment: production
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Login to GAR
+        uses: docker/login-action@v3
+        with:
+          registry: "${{ env.GAR_LOCATION }}"
+          username: _json_key
+          password: ${{ secrets.GCE_EGX_JSON_KEY }}
+
+      - name: Build and Push
+        uses: docker/build-push-action@v6
+        with:
+          context: ./${{ env.CONTEXT }}
+          file: ./${{ env.DOCKERFILE }}
+          push: true
+          tags: "${{ env.GAR_LOCATION }}/${{ env.PROJECT_ID }}/${{ env.REPO_NAME }}/${{ env.APP_NAME }}:${{ github.sha }}"
+          build-args: |
+            NODE_ENV=production
+            
+
+  deploy:
+    name: Deploy to Cloud Run
+    needs: build
+    environment: production
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCE_EGX_JSON_KEY }}
+
+      - id: deploy
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: ${{ env.SERVICE_NAME}}
+          image: ${{ env.GAR_LOCATION }}/${{ env.PROJECT_ID }}/${{ env.REPO_NAME }}/${{ env.APP_NAME }}:${{ github.sha }}
+          region: ${{ env.SRVC_LOCATION }}
+          flags: --allow-unauthenticated --concurrency=50 --timeout=300 --memory=256Mi --min-instances=0 --max-instances=5
+          revision_traffic: "LATEST=100"
+          env_vars: |
+            NODE_ENV=production
+            
+
+      - name: Health Check
+        run: 'curl "${{ steps.deploy.outputs.url }}"'
