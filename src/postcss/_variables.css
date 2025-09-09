@@ -1,0 +1,169 @@
+:root {
+  --layout-background: var(--surface-ground);
+  --surface-default: var(--surface-card);
+  --border-default: var(--surface-border);
+
+  --sidebar-bg: var(--surface-overlay);
+  --sidebar-link: var(--text-color);
+  --sidebar-hover: var(--highlight-bg);
+  --sidebar-active: var(--primary-color);
+
+  --text-base: var(--text-color);
+  --text-meta: var(--text-color-secondary);
+  --link-table-detail: var(--primary-color);
+
+  --status-pending-bg: #fef3c7;
+  --status-pending-text: #d97706;
+
+  --status-processing-bg: #dbeafe;
+  --status-processing-text: #2563eb;
+
+  --status-shipped-bg: #dcfce7;
+  --status-shipped-text: #16a34a;
+
+  --status-delivered-bg: #d1fae5;
+  --status-delivered-text: #059669;
+
+  --status-cancelled-bg: #fee2e2;
+  --status-cancelled-text: #dc2626;
+
+  --max-content-width: 1696px;
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-2md: 874px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  --font-size-xs: 10px;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+
+  --border-radius-xs: 2px;
+  --border-radius-sm: 0.375rem;
+  --border-radius-md: 0.5rem;
+  --border-radius-base: 1rem;
+  --border-radius-lg: 1.125rem;
+  --border-radius-xl: 1.25rem;
+  --border-radius-2xl: 1.5rem;
+  --border-radius-3xl: 2rem;
+
+  --margin-xs: 0.5rem;
+
+  --z-index-0: 0;
+  --z-index-1: 1;
+  --z-index-10: 10;
+  --z-index-100: 100;
+  --z-index-1000: 1000;
+
+  --line-height: 22px;
+
+  /* Modify Variables in CMS and/or Tenancy file */
+  --contrast-button-color: #ffa400;
+
+  --main-100: #ffebe1;
+  --main-200: #ffebe1;
+  --main-300: #ff9500;
+  --main-400: rgba(234, 88, 12, 1);
+  --main-500: #ea592d;
+  --main-600: #ea592d;
+  --main-700: #ea592d;
+  --main-800: #ea592d;
+  --main-900: #ea592d;
+
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --gray-950: #030712;
+  --gray-d0: #6b6c7e;
+
+  --red-50: #fef2f2;
+  --red-100: #fee2e2;
+  --red-200: #fecaca;
+  --red-300: #fca5a5;
+  --red-400: #f87171;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+  --red-800: #991b1b;
+  --red-900: #7f1d1d;
+  --red-950: #450a0a;
+
+  --orange-50: #fff7ed;
+  --orange-100: #ffedd5;
+  --orange-200: #fed7aa;
+  --orange-300: #fdba74;
+  --orange-400: #fb923c;
+  --orange-500: #f97316;
+  --orange-600: #ea580c;
+  --orange-700: #c2410c;
+  --orange-800: #9a3412;
+  --orange-900: #7c2d12;
+  --orange-950: #431407;
+
+  --amber-50: #fffbeb;
+  --amber-100: #fef3c7;
+  --amber-200: #fde68a;
+  --amber-300: #fcd34d;
+  --amber-400: #fbbf24;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --amber-700: #b45309;
+  --amber-800: #92400e;
+  --amber-900: #78350f;
+  --amber-950: #451a03;
+
+  --yellow-50: #fefce8;
+  --yellow-100: #fef9c3;
+  --yellow-200: #fef08a;
+  --yellow-300: #fde047;
+  --yellow-400: #facc15;
+  --yellow-500: #eab308;
+  --yellow-600: #ca8a04;
+  --yellow-700: #a16207;
+  --yellow-800: #854d0e;
+  --yellow-900: #713f12;
+  --yellow-950: #422006;
+
+  --green-50: #f0fdf4;
+  --green-100: #dcfce7;
+  --green-200: #bbf7d0;
+  --green-300: #86efac;
+  --green-400: #4ade80;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --green-800: #166534;
+  --green-900: #14532d;
+  --green-950: #052e16;
+
+  --blue-50: #e8ecf0;
+  --blue-100: #c5cedc;
+  --blue-200: #a0afc4;
+  --blue-300: #a0afc4;
+  --blue-400: #5f779b;
+  --blue-500: #42618d;
+  --blue-600: #3b5984;
+  --blue-700: #334f78;
+  --blue-800: #2d456b;
+  --blue-900: #253452;
+  --blue-900-light: #1e48b5;
+}
