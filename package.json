@@ -14,11 +14,6 @@
     "format": "biome check --write --no-errors-on-unmatched --linter-enabled=false",
     "prepare": "husky"
   },
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged"
-    }
-  },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,css,json,md}": [
       "biome check --write --no-errors-on-unmatched"
