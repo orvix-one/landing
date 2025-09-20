@@ -1,7 +1,68 @@
+@import "@/postcss/_mixins.css";
+
 .header_landing {
-  background-color: #f5f5f5;
-  padding: 20px;
-  text-align: center;
-  font-size: 24px;
-  font-weight: bold;
+
+  &__container {
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px ;
+
+    &__brand {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+
+        &-text {
+        font-size: 1.5rem;
+        color: black;
+        }
+    }
+
+    &__navigation {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        &__link{
+            text-decoration: none;
+                color: black;
+                font-weight: 500;
+                transition: color 0.3s ease;
+
+                &:hover {
+                    color: rgb(135, 135, 252) !important;
+                }
+
+                &--active {
+                    border-bottom: 2px solid black;
+                }
+        }
+
+        &__contact{
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          background-color: black;
+          border-radius: 12px;
+          padding: 10px 20px;
+          transition: transform 0.3s ease;
+
+          &:hover {
+            transform: translateY(-5px);
+          }
+
+          button{
+            color: white;
+            font-weight: 500;
+            font-size: 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+          }
+        }
+    }
+  }
 }
+
