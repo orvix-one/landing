@@ -1,5 +1,6 @@
 import './styles.css';
 import CalendarIcon from '@icons/calendar.svg';
+
 type Props = {
   className?: string;
 };
@@ -13,7 +14,7 @@ export default function Header({ className = '' }: Props) {
         </a>
 
         <nav className="header_landing__container__navigation">
-<a className="header_landing__container__navigation__link" href="/">
+          <a className="header_landing__container__navigation__link" href="/">
             Inicio
           </a>
           <a className="header_landing__container__navigation__link" href="/services">
@@ -26,15 +27,11 @@ export default function Header({ className = '' }: Props) {
             Blog
           </a>
 
-          <div className='header_landing__container__navigation__contact'>
-            <CalendarIcon style={{ width: 30, height: 30,color:'white' }}/>
+          <div className="header_landing__container__navigation__contact">
+            <CalendarIcon style={{ width: 30, height: 30, color: 'white' }} />
             <button>Contactanos</button>
           </div>
         </nav>
-
-        
-
-         
       </div>
     </div>
   );
