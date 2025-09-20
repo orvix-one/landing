@@ -1,0 +1,24 @@
+{
+  "rcstyle": {
+    "scope": "typescriptreact",
+    "prefix": "rcstyle",
+    "body": [
+      "import './styles.css';",
+      "",
+      "type Props = {",
+      "  className?: string;",
+      "};",
+      "",
+      "export default function ${TM_DIRECTORY/^.+\\/(.*)$/$1/}({ className = '' }: Props) {",
+      "  return (",
+      "    <div className={`$1 ${${className}}`}>",
+      "    </div>",
+      "  );",
+      "}",
+      "$0",
+    ],
+    "description": "Crea un componente funcional de React con un archivo de estilos importado",
+  },
+
+  
+}

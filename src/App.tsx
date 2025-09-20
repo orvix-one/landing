@@ -1,7 +1,11 @@
 import './globals.css';
+import AppRouter from '@/routes/router';
+import { BrowserRouter } from 'react-router';
 
 function App() {
-  return <h1>Hola Mundo</h1>;
+  return<BrowserRouter>
+          <AppRouter />
+        </BrowserRouter>;
 }
 
 export default App;
