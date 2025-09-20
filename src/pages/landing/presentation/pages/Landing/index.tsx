@@ -1,5 +1,7 @@
 import './styles.css';
+import Footer from '../../components/Footer';
 import Header from '../../components/Header';
+
 type Props = {
   className?: string;
 };
@@ -7,8 +9,9 @@ type Props = {
 export default function landing({ className = '' }: Props) {
   return (
     <div className={` ${className}`}>
-      <Header/>
+      <Header />
       landing
+      <Footer />
     </div>
   );
 }
