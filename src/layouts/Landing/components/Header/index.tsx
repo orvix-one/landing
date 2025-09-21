@@ -1,5 +1,4 @@
 import './styles.css';
-import { useEffect, useState } from 'react';
 import CalendarIcon from '@icons/calendar.svg';
 import FolderIcon from '@icons/folder.svg';
 import HomeIcon from '@icons/home.svg';
@@ -10,20 +9,11 @@ import useMediaQueryListener from '@/hooks/useMediaQuery';
 
 type Props = {
   className?: string;
+  isScrolled: boolean;
 };
 
-export default function Header({ className = '' }: Props) {
+export default function Header({ className = '', isScrolled }: Props) {
   const { matches } = useMediaQueryListener('sm');
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   if (isScrolled) {
     return (
@@ -31,17 +21,25 @@ export default function Header({ className = '' }: Props) {
         className={clsx('header_landing__movil', { 'header_landing__movil--scrolled': isScrolled })}
       >
         <div className="header_landing__movil__container">
-          <HomeIcon style={{ width: '50px', height: '20px', color: 'black' }} />
-          <FolderIcon style={{ width: '50px', height: '20px', color: 'black' }} />
-          <LayerIcon style={{ width: '20px', height: '20px', color: 'black' }} />
-          <MenuIcon style={{ width: '20px', height: '20px', color: 'black' }} />
+          <a href="/" style={{ cursor: 'pointer' }}>
+            <HomeIcon style={{ width: '50px', height: '20px', color: 'black' }} />
+          </a>
+          <a href="/projects" style={{ cursor: 'pointer' }}>
+            <FolderIcon style={{ width: '50px', height: '20px', color: 'black' }} />
+          </a>
+          <a href="/services" style={{ cursor: 'pointer' }}>
+            <LayerIcon style={{ width: '20px', height: '20px', color: 'black' }} />
+          </a>
+          <a href="/blog" style={{ cursor: 'pointer' }}>
+            <MenuIcon style={{ width: '20px', height: '20px', color: 'black' }} />
+          </a>
         </div>
       </div>
     );
   }
 
   return (
-    <div className={`header_landing ${className}`}>
+    <div className={'header_landing'}>
       <div className="header_landing__container">
         <a className="header_landing__container__brand" href="/">
           <span className="header_landing__container__brand-text">BORING</span>
