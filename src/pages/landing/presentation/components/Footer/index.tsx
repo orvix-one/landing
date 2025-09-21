@@ -1,4 +1,9 @@
 import './styles.css';
+import CalendarIcon from '@icons/calendar.svg';
+import FacebookIcon from '@icons/social_media/facebook.svg';
+import InstagramIcon from '@icons/social_media/instagram.svg';
+import LinkedInIcon from '@icons/social_media/linkedin.svg';
+import { Button } from 'primereact/button';
 
 type Props = {
   className?: string;
@@ -13,7 +18,10 @@ export default function Footer({ className = '' }: Props) {
           <div className="footer_landing__hero-content">
             <h2 className="footer_landing__hero-title">Descubre cómo podemos ayudarte.</h2>
             <p className="footer_landing__hero-subtitle">Contáctanos hoy.</p>
-            <button className="footer_landing__hero-button">📅 Contáctanos</button>
+            <Button className="footer_landing__hero__button">
+              <CalendarIcon style={{ width: 30, height: 30, color: 'white' }} />
+              Contáctanos
+            </Button>
           </div>
           <div className="footer_landing__hero-description">
             <p>Colaboramos con marcas y personas ambiciosas en todo el mundo.</p>
@@ -52,17 +60,19 @@ export default function Footer({ className = '' }: Props) {
             <ul className="footer_landing__links-list">
               <li>
                 <a href="#" className="footer_landing__links-item">
-                  📘 Facebook
+                  <FacebookIcon style={{ width: '20px', height: '20px' }} /> Facebook
                 </a>
               </li>
               <li>
                 <a href="#" className="footer_landing__links-item">
-                  📷 Instagram
+                  <InstagramIcon style={{ width: '20px', height: '20px', color: 'white' }} />{' '}
+                  Instagram
                 </a>
               </li>
               <li>
                 <a href="#" className="footer_landing__links-item">
-                  💼 LinkedIn
+                  <LinkedInIcon style={{ width: '20px', height: '20px' }} />
+                  LinkedIn
                 </a>
               </li>
             </ul>

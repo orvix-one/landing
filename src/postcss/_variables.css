@@ -1,32 +1,8 @@
 :root {
-  --layout-background: var(--surface-ground);
-  --surface-default: var(--surface-card);
-  --border-default: var(--surface-border);
+  --background-color: #f6f6f6;
 
-  --sidebar-bg: var(--surface-overlay);
-  --sidebar-link: var(--text-color);
-  --sidebar-hover: var(--highlight-bg);
-  --sidebar-active: var(--primary-color);
-
-  --text-base: var(--text-color);
-  --text-meta: var(--text-color-secondary);
-  --link-table-detail: var(--primary-color);
-
-  --status-pending-bg: #fef3c7;
-  --status-pending-text: #d97706;
-
-  --status-processing-bg: #dbeafe;
-  --status-processing-text: #2563eb;
-
-  --status-shipped-bg: #dcfce7;
-  --status-shipped-text: #16a34a;
-
-  --status-delivered-bg: #d1fae5;
-  --status-delivered-text: #059669;
-
-  --status-cancelled-bg: #fee2e2;
-  --status-cancelled-text: #dc2626;
-
+  --font-family:
+    "__Montserrat_237071", "__Montserrat_Fallback_237071", "Montserrat", system-ui, sans-serif !important;
   --max-content-width: 1696px;
 
   --breakpoint-sm: 640px;

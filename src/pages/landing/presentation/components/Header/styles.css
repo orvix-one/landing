@@ -1,68 +1,103 @@
 @import "@/postcss/_mixins.css";
 
 .header_landing {
+  z-index: var(--z-index-1000);
+  background-color: var(--background-color);
+  position: sticky;
+  top: 0;
+  padding-left: 1rem;
+  padding-right: 1rem;
 
   &__container {
     max-width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 10px ;
+    padding-top: 10px;
 
     &__brand {
-        display: flex;
-        align-items: center;
-        text-decoration: none;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
 
-        &-text {
+      &-text {
         font-size: 1.5rem;
         color: black;
-        }
+      }
     }
 
     &__navigation {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+
+      &__link {
+        text-decoration: none;
+        color: black;
+        font-weight: 500;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: rgb(135, 135, 252) !important;
+        }
+
+        &--active {
+          border-bottom: 2px solid black;
+        }
+      }
+
+      &__contact {
         display: flex;
         align-items: center;
-        gap: 20px;
+        gap: 10px;
+        background-color: black;
+        border-radius: 12px;
+        padding: 10px 20px;
+        transition: transform 0.3s ease;
 
-        &__link{
-            text-decoration: none;
-                color: black;
-                font-weight: 500;
-                transition: color 0.3s ease;
-
-                &:hover {
-                    color: rgb(135, 135, 252) !important;
-                }
-
-                &--active {
-                    border-bottom: 2px solid black;
-                }
+        &:hover {
+          transform: translateY(-5px);
         }
 
-        &__contact{
-          display: flex;
-          align-items: center;
-          gap: 10px;
-          background-color: black;
-          border-radius: 12px;
-          padding: 10px 20px;
-          transition: transform 0.3s ease;
-
-          &:hover {
-            transform: translateY(-5px);
-          }
-
-          button{
-            color: white;
-            font-weight: 500;
-            font-size: 1rem;
-            background: none;
-            border: none;
-            cursor: pointer;
-          }
+        button {
+          color: white;
+          font-weight: 500;
+          font-size: 1rem;
+          background: none;
+          border: none;
+          cursor: pointer;
         }
+      }
+    }
+  }
+
+  &__movil {
+    z-index: var(--z-index-1000);
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    padding: 0;
+    background-color: transparent;
+    transition: top 0.3s ease-in-out;
+
+    &--scrolled {
+      top: 10px;
+    }
+
+    &__container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      background-color: hsla(0, 0%, 100%, 0.1);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
   }
 }
-

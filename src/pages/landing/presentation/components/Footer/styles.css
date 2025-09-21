@@ -26,6 +26,9 @@
     }
 
     &-content {
+      display: grid;
+      gap: 0.5rem;
+      max-width: max-content;
       h2 {
         font-size: 2rem;
         font-weight: bold;
@@ -45,22 +48,6 @@
         @mixin small {
           font-size: 1.5rem;
         }
-      }
-    }
-
-    &-button {
-      background-color: #a3e635;
-      color: black;
-      border: none;
-      padding: 1rem 2rem;
-      border-radius: 0.5rem;
-      font-size: 1rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-
-      &:hover {
-        background-color: #84cc16;
       }
     }
 
@@ -125,6 +112,9 @@
     }
 
     &-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
       color: white;
       text-decoration: none;
       opacity: 0.8;
