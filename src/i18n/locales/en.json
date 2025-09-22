@@ -19,6 +19,33 @@
       "backHome": "Back to Home"
     }
   },
+  "home": {
+    "benefits": {
+      "badge": "BENEFITS",
+      "title": "Made for you",
+      "description": "We offer the services you need, with the quality you deserve",
+      "software": {
+        "title": "Software Development",
+        "description": "Custom applications, Web Apps, AI solutions and robust systems that solve real business challenges."
+      },
+      "lowcode": {
+        "title": "Low Code - No Code",
+        "description": "We build powerful platforms using tools like Webflow and Shopify. Less code, more results."
+      },
+      "digital": {
+        "title": "Digital Product Studio",
+        "description": "More than a provider, we are your partner, building and scaling products together."
+      },
+      "web": {
+        "title": "Web, Web Apps and E-commerce",
+        "description": "We design experiences that sell: from interactive sites to high-performance online stores."
+      },
+      "team": {
+        "title": "Product Team as a Service",
+        "description": "A complete team at your service: designers, developers and strategists. Everything you need to create and scale amazing products."
+      }
+    }
+  },
   "services": {
     "title": "Our Services",
     "description": "We offer cutting-edge solutions that transform businesses and drive growth. Our expertise spans diverse technologies and industries.",

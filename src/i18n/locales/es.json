@@ -19,6 +19,33 @@
       "backHome": "Volver al Inicio"
     }
   },
+  "home": {
+    "benefits": {
+      "badge": "BENEFICIOS",
+      "title": "Hecho para ti",
+      "description": "Ofrecemos los servicios que necesitas, con la calidad que mereces",
+      "software": {
+        "title": "Desarrollo de Software",
+        "description": "Aplicaciones a medida, Web Apps, soluciones con IA y sistemas robustos que resuelven desafíos reales de negocio."
+      },
+      "lowcode": {
+        "title": "Low Code - No Code",
+        "description": "Construimos plataformas potentes usando herramientas como Webflow y Shopify. Menos código, más resultados."
+      },
+      "digital": {
+        "title": "Estudio de Producto Digital",
+        "description": "Más que un proveedor, somos tu socio, construyendo y escalando productos juntos."
+      },
+      "web": {
+        "title": "Web, Web Apps y E-commerce",
+        "description": "Diseñamos experiencias que venden: desde sitios interactivos hasta tiendas online de alto rendimiento."
+      },
+      "team": {
+        "title": "Equipo de Producto como Servicio",
+        "description": "Un equipo completo a tu servicio: diseñadores, desarrolladores y estrategas. Todo lo que necesitas para crear y escalar productos increíbles."
+      }
+    }
+  },
   "services": {
     "title": "Nuestros Servicios",
     "description": "Ofrecemos soluciones de vanguardia que transforman negocios e impulsan el crecimiento. Nuestra experiencia abarca diversas tecnologías e industrias.",
