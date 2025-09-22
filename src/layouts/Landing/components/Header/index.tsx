@@ -5,6 +5,7 @@ import HomeIcon from '@icons/home.svg';
 import LayerIcon from '@icons/layers.svg';
 import MenuIcon from '@icons/menu_book.svg';
 import clsx from 'clsx';
+import { Button } from 'primereact/button';
 import { useTranslation } from 'react-i18next';
 import useMediaQueryListener from '@/hooks/useMediaQuery';
 import LanguageSwitcher from '@/shared/components/LanguageSwitcher';
@@ -17,6 +18,7 @@ type Props = {
 export default function Header({ className = '', isScrolled }: Props) {
   const { matches } = useMediaQueryListener('sm');
   const { t } = useTranslation();
+  const currentPath = window.location.pathname;
 
   if (isScrolled) {
     return (
@@ -25,16 +27,41 @@ export default function Header({ className = '', isScrolled }: Props) {
       >
         <div className="header_landing__movil__container">
           <a href="/" style={{ cursor: 'pointer' }}>
-            <HomeIcon style={{ width: '20px', height: '20px', color: 'black' }} />
+            <HomeIcon
+              style={{
+                width: '20px',
+                height: '20px',
+                color: currentPath === '/' ? 'var(--color-active)' : 'var(--color)',
+              }}
+            />
+          </a>
+
+          <a href="/services" style={{ cursor: 'pointer' }}>
+            <LayerIcon
+              style={{
+                width: '20px',
+                height: '20px',
+                color: currentPath === '/services' ? 'var(--color-active)' : 'var(--color)',
+              }}
+            />
           </a>
           <a href="/projects" style={{ cursor: 'pointer' }}>
-            <FolderIcon style={{ width: '20px', height: '20px', color: 'black' }} />
-          </a>
-          <a href="/services" style={{ cursor: 'pointer' }}>
-            <LayerIcon style={{ width: '20px', height: '20px', color: 'black' }} />
+            <FolderIcon
+              style={{
+                width: '20px',
+                height: '20px',
+                color: currentPath === '/projects' ? 'var(--color-active)' : 'var(--color)',
+              }}
+            />
           </a>
           <a href="/blog" style={{ cursor: 'pointer' }}>
-            <MenuIcon style={{ width: '20px', height: '20px', color: 'black' }} />
+            <MenuIcon
+              style={{
+                width: '20px',
+                height: '20px',
+                color: currentPath === '/blog' ? 'var(--color-active)' : 'var(--color)',
+              }}
+            />
           </a>
           <LanguageSwitcher />
         </div>
@@ -52,25 +79,37 @@ export default function Header({ className = '', isScrolled }: Props) {
         <nav className="header_landing__container__navigation">
           {matches && (
             <>
-              <a className="header_landing__container__navigation__link" href="/">
+              <a
+                className={`header_landing__container__navigation__link ${currentPath === '/' ? 'header_landing__container__navigation__link--active' : ''}`}
+                href="/"
+              >
                 {t('navigation.home')}
               </a>
-              <a className="header_landing__container__navigation__link" href="/services">
+              <a
+                className={`header_landing__container__navigation__link ${currentPath === '/services' ? 'header_landing__container__navigation__link--active' : ''}`}
+                href="/services"
+              >
                 {t('navigation.services')}
               </a>
-              <a className="header_landing__container__navigation__link" href="/projects">
+              <a
+                className={`header_landing__container__navigation__link ${currentPath === '/projects' ? 'header_landing__container__navigation__link--active' : ''}`}
+                href="/projects"
+              >
                 {t('navigation.projects')}
               </a>
-              <a className="header_landing__container__navigation__link" href="/blog">
+              <a
+                className={`header_landing__container__navigation__link ${currentPath === '/blog' ? 'header_landing__container__navigation__link--active' : ''}`}
+                href="/blog"
+              >
                 {t('navigation.blog')}
               </a>
             </>
           )}
 
-          <div className="header_landing__container__navigation__contact">
+          <Button outlined className="header_landing__container__navigation__contact">
             <CalendarIcon style={{ width: 30, height: 30, color: 'white' }} />
             {t('navigation.contact')}
-          </div>
+          </Button>
           <LanguageSwitcher />
         </nav>
       </div>

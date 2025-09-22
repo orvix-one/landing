@@ -19,6 +19,80 @@
       "backHome": "Volver al Inicio"
     }
   },
+  "services": {
+    "title": "Nuestros Servicios",
+    "description": "Ofrecemos soluciones de vanguardia que transforman negocios e impulsan el crecimiento. Nuestra experiencia abarca diversas tecnologías e industrias.",
+    "software": {
+      "title": "Software a Medida",
+      "description": "Transformamos desafíos complejos en soluciones elegantes con software personalizado de vanguardia que evoluciona con tu negocio.",
+      "features": [
+        "Aplicaciones de nivel empresarial",
+        "Arquitectura nativa en la nube",
+        "Transformación de sistemas heredados",
+        "Servicios de integración perfecta"
+      ]
+    },
+    "mobile": {
+      "title": "Aplicaciones Móviles",
+      "description": "Creamos experiencias móviles de alto rendimiento que cautivan a los usuarios, impulsan el compromiso y elevan tu marca por encima de la competencia.",
+      "features": [
+        "Aplicaciones premium para iOS y Android",
+        "Soluciones multiplataforma optimizadas",
+        "Posicionamiento estratégico en tiendas de aplicaciones",
+        "Experiencias móviles inmersivas"
+      ]
+    },
+    "ai": {
+      "title": "Agentes de IA",
+      "description": "Implementamos automatización inteligente que aprende, se adapta y ofrece ganancias de eficiencia y ventajas competitivas sin precedentes.",
+      "features": [
+        "Soluciones avanzadas de aprendizaje automático",
+        "Procesamiento preciso del lenguaje natural",
+        "Automatización inteligente de flujos de trabajo",
+        "Motores de decisión basados en datos"
+      ]
+    },
+    "web": {
+      "title": "Sitios Web",
+      "description": "Diseñamos y desarrollamos sitios web modernos, responsivos y optimizados que representan tu marca y convierten visitantes en clientes.",
+      "features": [
+        "Diseño web responsive y moderno",
+        "Optimización SEO avanzada",
+        "Experiencia de usuario excepcional",
+        "Rendimiento y velocidad optimizada"
+      ]
+    },
+    "ecommerce": {
+      "title": "Comercio Electrónico",
+      "description": "Creamos plataformas de comercio electrónico robustas y escalables que maximizan las conversiones y impulsan las ventas online.",
+      "features": [
+        "Plataformas de venta online completas",
+        "Pasarelas de pago seguras",
+        "Gestión de inventario inteligente",
+        "Analytics y reportes detallados"
+      ]
+    },
+    "team": {
+      "title": "Equipo como Servicio",
+      "description": "Proporcionamos equipos especializados de desarrollo que se integran perfectamente con tu organización para acelerar tus proyectos.",
+      "features": [
+        "Desarrolladores especialistas dedicados",
+        "Metodologías ágiles probadas",
+        "Escalabilidad flexible del equipo",
+        "Comunicación transparente y continua"
+      ]
+    },
+    "partnership": {
+      "title": "Socio de Producto",
+      "description": "Nos convertimos en tu socio estratégico para el desarrollo de productos, desde la conceptualización hasta el lanzamiento exitoso.",
+      "features": [
+        "Estrategia de producto integral",
+        "Validación de mercado y usuarios",
+        "Desarrollo iterativo y ágil",
+        "Soporte post-lanzamiento continuo"
+      ]
+    }
+  },
   "footer": {
     "hero": {
       "title": "Descubre cómo podemos ayudarte.",

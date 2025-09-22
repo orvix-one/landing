@@ -1,8 +1,7 @@
 @import "@/postcss/_mixins.css";
 
 .footer_landing {
-  background-color: #000;
-  color: white;
+  color: var(--color);
   padding: 4rem 2rem 2rem;
 
   &__container {

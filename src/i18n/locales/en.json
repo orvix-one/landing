@@ -19,6 +19,80 @@
       "backHome": "Back to Home"
     }
   },
+  "services": {
+    "title": "Our Services",
+    "description": "We offer cutting-edge solutions that transform businesses and drive growth. Our expertise spans diverse technologies and industries.",
+    "software": {
+      "title": "Custom Software",
+      "description": "We transform complex challenges into elegant solutions with cutting-edge custom software that evolves with your business.",
+      "features": [
+        "Enterprise-level applications",
+        "Cloud-native architecture",
+        "Legacy system transformation",
+        "Seamless integration services"
+      ]
+    },
+    "mobile": {
+      "title": "Mobile Applications",
+      "description": "We create high-performance mobile experiences that captivate users, drive engagement, and elevate your brand above the competition.",
+      "features": [
+        "Premium iOS and Android apps",
+        "Optimized cross-platform solutions",
+        "Strategic app store positioning",
+        "Immersive mobile experiences"
+      ]
+    },
+    "ai": {
+      "title": "AI Agents",
+      "description": "We implement intelligent automation that learns, adapts, and delivers unprecedented efficiency gains and competitive advantages.",
+      "features": [
+        "Advanced machine learning solutions",
+        "Precise natural language processing",
+        "Intelligent workflow automation",
+        "Data-driven decision engines"
+      ]
+    },
+    "web": {
+      "title": "Websites",
+      "description": "We design and develop modern, responsive, and optimized websites that represent your brand and convert visitors into customers.",
+      "features": [
+        "Modern responsive web design",
+        "Advanced SEO optimization",
+        "Exceptional user experience",
+        "Optimized performance and speed"
+      ]
+    },
+    "ecommerce": {
+      "title": "E-commerce",
+      "description": "We create robust and scalable e-commerce platforms that maximize conversions and drive online sales.",
+      "features": [
+        "Complete online selling platforms",
+        "Secure payment gateways",
+        "Intelligent inventory management",
+        "Detailed analytics and reporting"
+      ]
+    },
+    "team": {
+      "title": "Team as a Service",
+      "description": "We provide specialized development teams that seamlessly integrate with your organization to accelerate your projects.",
+      "features": [
+        "Dedicated specialist developers",
+        "Proven agile methodologies",
+        "Flexible team scalability",
+        "Transparent and continuous communication"
+      ]
+    },
+    "partnership": {
+      "title": "Product Partner",
+      "description": "We become your strategic partner for product development, from conceptualization to successful launch.",
+      "features": [
+        "Comprehensive product strategy",
+        "Market and user validation",
+        "Iterative and agile development",
+        "Continuous post-launch support"
+      ]
+    }
+  },
   "footer": {
     "hero": {
       "title": "Discover how we can help you.",

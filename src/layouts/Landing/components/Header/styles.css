@@ -2,11 +2,13 @@
 
 .header_landing {
   z-index: var(--z-index-1000);
-  background-color: var(--background-color);
   position: sticky;
   top: 0;
   padding-left: 1rem;
   padding-right: 1rem;
+  padding-bottom: 0.5rem;
+  color: var(--color);
+  border-bottom: solid 0.5px var(--color-active);
 
   &__container {
     max-width: 100%;
@@ -22,7 +24,6 @@
 
       &-text {
         font-size: 1.5rem;
-        color: black;
       }
     }
 
@@ -42,22 +43,13 @@
         }
 
         &--active {
-          border-bottom: 2px solid black;
+          color: var(--color-active);
+          border-bottom: 2px solid var(--color-active);
         }
       }
 
       &__contact {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        background-color: black;
-        border-radius: 12px;
-        padding: 5px 15px;
-        transition: transform 0.3s ease;
-        color: white;
-        font-weight: 400;
-        font-size: 0.75rem;
-        cursor: pointer;
+        height: 40px;
 
         &:hover {
           transform: translateY(-5px);
@@ -68,7 +60,7 @@
           border-radius: 12px;
           padding: 10px 20px;
 
-          transition: transform 0.3s ease;
+          transition: transform 0.5s ease;
           font-weight: 500;
           font-size: 1rem;
         }

@@ -32,17 +32,12 @@
 .p-button {
   justify-content: center;
   gap: 1rem;
-  background: linear-gradient(
-    270deg,
-    var(--contrast-button-color) 0%,
-    var(--contrast-button-color) 0%,
-    var(--main-500) 75%
-  );
+  background: linear-gradient(270deg, var(--color) 0%, var(--color) 0%, var(--color-active) 75%);
 
   &-outlined {
-    border-color: var(--main-500) !important;
+    border: solid 1px var(--color-active) !important;
     background: transparent;
-    color: var(--main-500);
+    color: var(--color);
 
     span {
       color: var(--gray-600);
