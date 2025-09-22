@@ -1,8 +1,12 @@
 import './styles.css';
 import BriefcaseIcon from '@icons/briefcase.svg';
 import CodeIcon from '@icons/code.svg';
+import CpuIcon from '@icons/cpu.svg';
 import GlobeIcon from '@icons/globe.svg';
+import HeartIcon from '@icons/heart.svg';
+import LightbulbIcon from '@icons/lightbulb.svg';
 import PhoneIcon from '@icons/phone.svg';
+import TrendingUpIcon from '@icons/trending-up.svg';
 import UsersIcon from '@icons/users.svg';
 import { useTranslation } from 'react-i18next';
 import LandingLayout from '@/layouts/Landing';
@@ -12,6 +16,13 @@ type Props = {
 };
 
 interface BenefitCard {
+  id: string;
+  title: string;
+  description: string;
+  icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+}
+
+interface AdvantageCard {
   id: string;
   title: string;
   description: string;
@@ -54,6 +65,45 @@ export default function LandingHome({ className = '' }: Props) {
     },
   ];
 
+  const advantages: AdvantageCard[] = [
+    {
+      id: 'agility',
+      title: t('home.advantages.agility.title'),
+      description: t('home.advantages.agility.description'),
+      icon: TrendingUpIcon,
+    },
+    {
+      id: 'ai',
+      title: t('home.advantages.ai.title'),
+      description: t('home.advantages.ai.description'),
+      icon: CpuIcon,
+    },
+    {
+      id: 'talent',
+      title: t('home.advantages.talent.title'),
+      description: t('home.advantages.talent.description'),
+      icon: GlobeIcon,
+    },
+    {
+      id: 'scalability',
+      title: t('home.advantages.scalability.title'),
+      description: t('home.advantages.scalability.description'),
+      icon: TrendingUpIcon,
+    },
+    {
+      id: 'innovation',
+      title: t('home.advantages.innovation.title'),
+      description: t('home.advantages.innovation.description'),
+      icon: LightbulbIcon,
+    },
+    {
+      id: 'customer',
+      title: t('home.advantages.customer.title'),
+      description: t('home.advantages.customer.description'),
+      icon: HeartIcon,
+    },
+  ];
+
   return (
     <LandingLayout>
       {/* Benefits Section */}
@@ -72,6 +122,28 @@ export default function LandingHome({ className = '' }: Props) {
                 </div>
                 <h3 className="home-benefits__card-title">{benefit.title}</h3>
                 <p className="home-benefits__card-description">{benefit.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why BORING Stands Out Section */}
+      <section className="home-advantages">
+        <div className="home-advantages__container">
+          <div className="home-advantages__header">
+            <h2 className="home-advantages__title">{t('home.advantages.title')}</h2>
+            <p className="home-advantages__description">{t('home.advantages.description')}</p>
+          </div>
+
+          <div className="home-advantages__grid">
+            {advantages.map((advantage) => (
+              <div key={advantage.id} className="home-advantages__card">
+                <div className="home-advantages__card-icon">
+                  <advantage.icon />
+                </div>
+                <h3 className="home-advantages__card-title">{advantage.title}</h3>
+                <p className="home-advantages__card-description">{advantage.description}</p>
               </div>
             ))}
           </div>

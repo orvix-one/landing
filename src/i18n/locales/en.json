@@ -44,6 +44,34 @@
         "title": "Product Team as a Service",
         "description": "A complete team at your service: designers, developers and strategists. Everything you need to create and scale amazing products."
       }
+    },
+    "advantages": {
+      "title": "Why BORING stands out",
+      "description": "Why we are the right partner for your software development needs",
+      "agility": {
+        "title": "Agility",
+        "description": "We adapt quickly to your needs, delivering solutions at high speed without compromising quality"
+      },
+      "ai": {
+        "title": "AI-Powered",
+        "description": "We integrate artificial intelligence into every project to automate processes and deliver innovative results."
+      },
+      "talent": {
+        "title": "Global Talent",
+        "description": "Our team combines international experience with a personalized approach to each project."
+      },
+      "scalability": {
+        "title": "Scalability",
+        "description": "We don't just build for today: we create scalable products prepared for the future that evolve with your business"
+      },
+      "innovation": {
+        "title": "Innovation",
+        "description": "We redefine what's possible, combining cutting-edge technology with bold ideas to deliver world-class solutions"
+      },
+      "customer": {
+        "title": "Customer-Centered Design",
+        "description": "We create people-centered digital experiences, combining intuitive design with powerful functionality."
+      }
     }
   },
   "services": {

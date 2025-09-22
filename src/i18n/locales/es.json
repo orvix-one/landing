@@ -44,6 +44,34 @@
         "title": "Equipo de Producto como Servicio",
         "description": "Un equipo completo a tu servicio: diseñadores, desarrolladores y estrategas. Todo lo que necesitas para crear y escalar productos increíbles."
       }
+    },
+    "advantages": {
+      "title": "Por qué BORING destaca",
+      "description": "Por qué somos el socio adecuado para tus necesidades de desarrollo de software",
+      "agility": {
+        "title": "Agilidad",
+        "description": "Nos adaptamos rápidamente a tus necesidades, entregando soluciones a gran velocidad sin comprometer la calidad"
+      },
+      "ai": {
+        "title": "Impulsados por IA",
+        "description": "Integramos inteligencia artificial en cada proyecto para automatizar procesos y ofrecer resultados innovadores."
+      },
+      "talent": {
+        "title": "Talento Global",
+        "description": "Nuestro equipo combina experiencia internacional con un enfoque personalizado en cada proyecto."
+      },
+      "scalability": {
+        "title": "Escalabilidad",
+        "description": "No solo construimos para hoy: creamos productos escalables y preparados para el futuro que evolucionan con tu negocio"
+      },
+      "innovation": {
+        "title": "Innovación",
+        "description": "Redefinimos lo posible, combinando tecnología de punta con ideas audaces para ofrecer soluciones de clase mundial"
+      },
+      "customer": {
+        "title": "Diseño Centrado en el Cliente",
+        "description": "Creamos experiencias digitales centradas en las personas, combinando diseño intuitivo con funcionalidad poderosa."
+      }
     }
   },
   "services": {
