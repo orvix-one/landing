@@ -10,6 +10,7 @@ import TrendingUpIcon from '@icons/trending-up.svg';
 import UsersIcon from '@icons/users.svg';
 import { Button } from 'primereact/button';
 import { useTranslation } from 'react-i18next';
+import SEO from '@/components/SEO';
 import LandingLayout from '@/layouts/Landing';
 
 type Props = {
@@ -107,6 +108,12 @@ export default function LandingHome({ className = '' }: Props) {
 
   return (
     <LandingLayout>
+      <SEO
+        title={t('seo.home.title')}
+        description={t('seo.home.description')}
+        keywords={t('seo.home.keywords')}
+        url="https://boring.lat/"
+      />
       {/* Hero Section */}
       <section className="home-hero">
         <div className="home-hero__container">

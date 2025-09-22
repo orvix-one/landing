@@ -10,6 +10,7 @@ import GlobeIcon from '@icons/globe.svg';
 import PhoneIcon from '@icons/phone.svg';
 import ShoppingCartIcon from '@icons/shopping-cart.svg';
 import UsersIcon from '@icons/users.svg';
+import SEO from '@/components/SEO';
 
 interface Service {
   id: string;
@@ -112,6 +113,12 @@ export default function Services() {
 
   return (
     <LandingLayout>
+      <SEO
+        title={t('seo.services.title')}
+        description={t('seo.services.description')}
+        keywords={t('seo.services.keywords')}
+        url="https://boring.lat/services"
+      />
       <div className="services-page">
         {/* Header Section */}
         <div className="services-page__header">

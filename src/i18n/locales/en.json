@@ -155,6 +155,18 @@
       ]
     }
   },
+  "seo": {
+    "home": {
+      "title": "BORING - Software & AI Development | Innovative Digital Solutions",
+      "description": "We transform complex challenges into elegant solutions with custom software, mobile applications, and AI agents. +30 successful projects.",
+      "keywords": "software development, mobile applications, artificial intelligence, AI, web development, e-commerce, low code, no code, custom software, bolivia, cochabamba"
+    },
+    "services": {
+      "title": "Software & AI Development Services | BORING",
+      "description": "Discover our development services: custom software, mobile applications, AI agents, websites, e-commerce, and specialized teams.",
+      "keywords": "software development services, mobile applications, AI agents, web development, e-commerce, development teams, bolivia, cochabamba"
+    }
+  },
   "footer": {
     "hero": {
       "title": "Discover how we can help you.",
