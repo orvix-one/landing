@@ -140,42 +140,44 @@ export default function Services() {
         </div>
 
         {/* Service Content Sections */}
-        {services.map((service) => (
-          <div
-            key={service.id}
-            className={`services-page__section ${
-              activeTab === service.id ? 'services-page__section--active' : ''
-            }`}
-          >
-            <div className="services-page__section-container">
-              <div className="services-page__section-content">
-                {/* Left Content */}
-                <div className="services-page__section-info">
-                  <div className="services-page__section-header">
-                    <service.icon className="services-page__section-icon" />
-                    <h2 className="services-page__section-title">{service.title}</h2>
+        <div className="services-page__sections-container">
+          {services.map((service) => (
+            <div
+              key={service.id}
+              className={`services-page__section ${
+                activeTab === service.id ? 'services-page__section--active' : ''
+              }`}
+            >
+              <div className="services-page__section-container">
+                <div className="services-page__section-content">
+                  {/* Left Content */}
+                  <div className="services-page__section-info">
+                    <div className="services-page__section-header">
+                      <service.icon className="services-page__section-icon" />
+                      <h2 className="services-page__section-title">{service.title}</h2>
+                    </div>
+
+                    <p className="services-page__section-description">{service.description}</p>
+
+                    <ul className="services-page__section-features">
+                      {service.features.map((feature, index) => (
+                        <li key={index} className="services-page__section-feature">
+                          <span className="services-page__section-feature-bullet">●</span>
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <p className="services-page__section-description">{service.description}</p>
-
-                  <ul className="services-page__section-features">
-                    {service.features.map((feature, index) => (
-                      <li key={index} className="services-page__section-feature">
-                        <span className="services-page__section-feature-bullet">●</span>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Right Visual */}
-                <div className="services-page__section-visual">
-                  <ServiceMockup serviceId={service.id} />
+                  {/* Right Visual */}
+                  <div className="services-page__section-visual">
+                    <ServiceMockup serviceId={service.id} />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </LandingLayout>
   );

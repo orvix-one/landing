@@ -3,6 +3,161 @@
 .landing_home {
 }
 
+.home-hero {
+  padding: 6rem 0 4rem;
+  background: var(--background-color);
+  color: var(--color);
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+
+  &__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    align-items: center;
+
+    @mixin medium {
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+    }
+  }
+
+  &__text {
+    max-width: 600px;
+    display: grid;
+    gap: 1.5rem;
+    width: max-content;
+
+    @mixin medium {
+      max-width: none;
+    }
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    color: var(--color);
+
+    @mixin medium {
+      font-size: 2rem;
+    }
+
+    &--highlight {
+      color: #4f88ff;
+    }
+  }
+  &__cta {
+    width: max-content;
+  }
+
+  &__subtitle {
+    font-size: 1.2rem;
+    color: #9ca3af;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+
+    @mixin small {
+      font-size: 1.3rem;
+    }
+  }
+
+  &__visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  &__globe {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(79, 136, 255, 0.1) 0%, transparent 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    @mixin small {
+      width: 500px;
+      height: 500px;
+    }
+
+    &-dots {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-image:
+        radial-gradient(circle at 20% 20%, #4f88ff 2px, transparent 2px),
+        radial-gradient(circle at 40% 30%, #4f88ff 1.5px, transparent 1.5px),
+        radial-gradient(circle at 60% 40%, #4f88ff 2px, transparent 2px),
+        radial-gradient(circle at 30% 60%, #4f88ff 1.5px, transparent 1.5px),
+        radial-gradient(circle at 70% 70%, #4f88ff 2px, transparent 2px),
+        radial-gradient(circle at 80% 30%, #4f88ff 1px, transparent 1px),
+        radial-gradient(circle at 50% 80%, #4f88ff 1.5px, transparent 1.5px),
+        radial-gradient(circle at 10% 70%, #4f88ff 1px, transparent 1px);
+      background-size:
+        80px 80px,
+        100px 100px,
+        60px 60px,
+        90px 90px,
+        70px 70px,
+        120px 120px,
+        85px 85px,
+        110px 110px;
+      animation: float 10s ease-in-out infinite;
+      opacity: 0.7;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80%;
+        height: 80%;
+        border: 2px solid rgba(79, 136, 255, 0.3);
+        border-radius: 50%;
+        border-style: dashed;
+        animation: rotate 30s linear infinite;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60%;
+        height: 60%;
+        border: 1px solid rgba(79, 136, 255, 0.2);
+        border-radius: 50%;
+        animation: rotate 25s linear infinite reverse;
+      }
+    }
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
 .home-benefits {
   padding: 3rem 0;
   background: var(--background-color);

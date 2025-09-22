@@ -8,6 +8,7 @@ import LightbulbIcon from '@icons/lightbulb.svg';
 import PhoneIcon from '@icons/phone.svg';
 import TrendingUpIcon from '@icons/trending-up.svg';
 import UsersIcon from '@icons/users.svg';
+import { Button } from 'primereact/button';
 import { useTranslation } from 'react-i18next';
 import LandingLayout from '@/layouts/Landing';
 
@@ -106,6 +107,30 @@ export default function LandingHome({ className = '' }: Props) {
 
   return (
     <LandingLayout>
+      {/* Hero Section */}
+      <section className="home-hero">
+        <div className="home-hero__container">
+          <div className="home-hero__content">
+            <div className="home-hero__text">
+              <div className="home-hero__title">
+                {t('home.hero.title')}{' '}
+                <span className="home-hero__title--highlight">{t('home.hero.titleHighlight')}</span>
+              </div>
+              <p className="home-hero__subtitle">{t('home.hero.subtitle')}</p>
+
+              <Button outlined className="home-hero__cta">
+                {t('home.hero.cta')}
+              </Button>
+            </div>
+            <div className="home-hero__visual">
+              <div className="home-hero__globe">
+                <div className="home-hero__globe-dots" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Benefits Section */}
       <section className="home-benefits">
         <div className="home-benefits__container">

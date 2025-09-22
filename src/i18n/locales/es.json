@@ -20,6 +20,13 @@
     }
   },
   "home": {
+    "hero": {
+      "badge": "+30 PROYECTOS POR BORING",
+      "title": "Una forma diferente de desarrollar",
+      "titleHighlight": "IA",
+      "subtitle": "Los humanos merecen mejores productos de software.",
+      "cta": "Contáctanos"
+    },
     "benefits": {
       "badge": "BENEFICIOS",
       "title": "Hecho para ti",

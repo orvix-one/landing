@@ -20,6 +20,13 @@
     }
   },
   "home": {
+    "hero": {
+      "badge": "+30 PROJECTS BY BORING",
+      "title": "A different way to develop",
+      "titleHighlight": "AI",
+      "subtitle": "Humans deserve better software products.",
+      "cta": "Contact Us"
+    },
     "benefits": {
       "badge": "BENEFITS",
       "title": "Made for you",
