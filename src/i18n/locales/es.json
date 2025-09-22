@@ -1,0 +1,49 @@
+{
+  "navigation": {
+    "home": "Inicio",
+    "services": "Servicios",
+    "projects": "Proyectos",
+    "blog": "Blog",
+    "contact": "Contactanos"
+  },
+  "common": {
+    "brand": "BORING",
+    "loading": "Cargando...",
+    "error": "Error",
+    "success": "Éxito"
+  },
+  "pages": {
+    "notFound": {
+      "title": "Página No Encontrada",
+      "message": "La página que buscas no existe.",
+      "backHome": "Volver al Inicio"
+    }
+  },
+  "footer": {
+    "hero": {
+      "title": "Descubre cómo podemos ayudarte.",
+      "subtitle": "Contáctanos hoy.",
+      "button": "Contáctanos",
+      "description1": "Colaboramos con marcas y personas ambiciosas en todo el mundo.",
+      "description2": "Contáctanos para saber más sobre experiencias digitales para llegar y conectar con tus clientes y audiencias."
+    },
+    "sections": {
+      "navigation": "NAVEGACIÓN",
+      "connect": "CONECTAR",
+      "contact": "CONTACTO"
+    },
+    "social": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn"
+    },
+    "contact": {
+      "email": "operations@boring.lat",
+      "location": "Cochabamba, Bolivia"
+    },
+    "copyright": {
+      "design": "Diseño por Boring Ventures",
+      "rights": "© 2025 Boring Ventures. Todos los derechos reservados."
+    }
+  }
+}

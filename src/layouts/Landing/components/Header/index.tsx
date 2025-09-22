@@ -5,7 +5,9 @@ import HomeIcon from '@icons/home.svg';
 import LayerIcon from '@icons/layers.svg';
 import MenuIcon from '@icons/menu_book.svg';
 import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
 import useMediaQueryListener from '@/hooks/useMediaQuery';
+import LanguageSwitcher from '@/shared/components/LanguageSwitcher';
 
 type Props = {
   className?: string;
@@ -14,6 +16,7 @@ type Props = {
 
 export default function Header({ className = '', isScrolled }: Props) {
   const { matches } = useMediaQueryListener('sm');
+  const { t } = useTranslation();
 
   if (isScrolled) {
     return (
@@ -22,10 +25,10 @@ export default function Header({ className = '', isScrolled }: Props) {
       >
         <div className="header_landing__movil__container">
           <a href="/" style={{ cursor: 'pointer' }}>
-            <HomeIcon style={{ width: '50px', height: '20px', color: 'black' }} />
+            <HomeIcon style={{ width: '20px', height: '20px', color: 'black' }} />
           </a>
           <a href="/projects" style={{ cursor: 'pointer' }}>
-            <FolderIcon style={{ width: '50px', height: '20px', color: 'black' }} />
+            <FolderIcon style={{ width: '20px', height: '20px', color: 'black' }} />
           </a>
           <a href="/services" style={{ cursor: 'pointer' }}>
             <LayerIcon style={{ width: '20px', height: '20px', color: 'black' }} />
@@ -33,6 +36,7 @@ export default function Header({ className = '', isScrolled }: Props) {
           <a href="/blog" style={{ cursor: 'pointer' }}>
             <MenuIcon style={{ width: '20px', height: '20px', color: 'black' }} />
           </a>
+          <LanguageSwitcher />
         </div>
       </div>
     );
@@ -42,31 +46,32 @@ export default function Header({ className = '', isScrolled }: Props) {
     <div className={'header_landing'}>
       <div className="header_landing__container">
         <a className="header_landing__container__brand" href="/">
-          <span className="header_landing__container__brand-text">BORING</span>
+          <span className="header_landing__container__brand-text">{t('common.brand')}</span>
         </a>
 
         <nav className="header_landing__container__navigation">
           {matches && (
             <>
               <a className="header_landing__container__navigation__link" href="/">
-                Inicio
+                {t('navigation.home')}
               </a>
               <a className="header_landing__container__navigation__link" href="/services">
-                Servicios
+                {t('navigation.services')}
               </a>
               <a className="header_landing__container__navigation__link" href="/projects">
-                Proyectos
+                {t('navigation.projects')}
               </a>
               <a className="header_landing__container__navigation__link" href="/blog">
-                Blog
+                {t('navigation.blog')}
               </a>
             </>
           )}
 
           <div className="header_landing__container__navigation__contact">
             <CalendarIcon style={{ width: 30, height: 30, color: 'white' }} />
-            <button>Contactanos</button>
+            {t('navigation.contact')}
           </div>
+          <LanguageSwitcher />
         </nav>
       </div>
     </div>

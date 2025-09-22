@@ -52,20 +52,25 @@
         gap: 10px;
         background-color: black;
         border-radius: 12px;
-        padding: 10px 20px;
+        padding: 5px 15px;
         transition: transform 0.3s ease;
+        color: white;
+        font-weight: 400;
+        font-size: 0.75rem;
+        cursor: pointer;
 
         &:hover {
           transform: translateY(-5px);
         }
 
-        button {
-          color: white;
+        @mixin small {
+          gap: 0.5rem;
+          border-radius: 12px;
+          padding: 10px 20px;
+
+          transition: transform 0.3s ease;
           font-weight: 500;
           font-size: 1rem;
-          background: none;
-          border: none;
-          cursor: pointer;
         }
       }
     }
@@ -90,7 +95,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 2rem;
+      gap: 1rem;
       padding: 0.75rem 1.5rem;
       border-radius: 9999px;
       background-color: hsla(0, 0%, 100%, 0.1);
@@ -98,6 +103,11 @@
       backdrop-filter: blur(12px);
       box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.2);
+
+      @mixin small {
+        gap: 2rem;
+        padding: 0.75rem 1.5rem;
+      }
     }
   }
 }
