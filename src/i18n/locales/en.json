@@ -27,6 +27,10 @@
       "subtitle": "Humans deserve better software products.",
       "cta": "Contact Us"
     },
+    "cta": {
+      "title": "So, ready to work?",
+      "button": "Contact Us"
+    },
     "benefits": {
       "badge": "BENEFITS",
       "title": "Made for you",

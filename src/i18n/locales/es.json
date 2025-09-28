@@ -27,6 +27,10 @@
       "subtitle": "Los humanos merecen mejores productos de software.",
       "cta": "Contáctanos"
     },
+    "cta": {
+      "title": "Entonces, ¿listos para trabajar?",
+      "button": "Contáctanos"
+    },
     "benefits": {
       "badge": "BENEFICIOS",
       "title": "Hecho para ti",

@@ -158,6 +158,105 @@
   }
 }
 
+/* ===== HOME CTA SECTION ===== */
+.home-cta {
+  padding: 6rem 0;
+  background: #000000;
+  color: white;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, #4f88ff 2px, transparent 2px),
+      radial-gradient(circle at 40% 30%, #4f88ff 1.5px, transparent 1.5px),
+      radial-gradient(circle at 60% 40%, #4f88ff 2px, transparent 2px),
+      radial-gradient(circle at 30% 60%, #4f88ff 1.5px, transparent 1.5px),
+      radial-gradient(circle at 70% 70%, #4f88ff 2px, transparent 2px),
+      radial-gradient(circle at 80% 30%, #4f88ff 1px, transparent 1px),
+      radial-gradient(circle at 50% 80%, #4f88ff 1.5px, transparent 1.5px),
+      radial-gradient(circle at 10% 70%, #4f88ff 1px, transparent 1px);
+    background-size:
+      80px 80px,
+      100px 100px,
+      60px 60px,
+      90px 90px,
+      70px 70px,
+      120px 120px,
+      85px 85px,
+      110px 110px;
+    opacity: 0.3;
+    animation: fadeInFloat 8s ease-in-out infinite;
+  }
+
+  &__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  &__title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+
+    @mixin small {
+      font-size: 4rem;
+    }
+
+    @mixin medium {
+      font-size: 5rem;
+    }
+  }
+
+  &__button {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-color: rgba(255, 255, 255, 0.3);
+    color: white;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+@keyframes fadeInFloat {
+  0% {
+    opacity: 0.1;
+    transform: translateY(5px);
+  }
+  50% {
+    opacity: 0.4;
+    transform: translateY(-5px);
+  }
+  100% {
+    opacity: 0.3;
+    transform: translateY(0px);
+  }
+}
+
 .home-benefits {
   padding: 3rem 0;
   background: var(--background-color);

@@ -160,6 +160,18 @@ export default function LandingHome({ className = '' }: Props) {
         </div>
       </section>
 
+      {/* Call to Action Section */}
+      <section className="home-cta">
+        <div className="home-cta__container">
+          <div className="home-cta__content">
+            <h2 className="home-cta__title">{t('home.cta.title')}</h2>
+            <Button outlined className="home-cta__button">
+              {t('home.cta.button')}
+            </Button>
+          </div>
+        </div>
+      </section>
+
       {/* Why BORING Stands Out Section */}
       <section className="home-advantages">
         <div className="home-advantages__container">
