@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://boring.lat/sitemap.xml
+Sitemap: https://ORBiS.lat/sitemap.xml
 
 # Crawl-delay (optional)
 Crawl-delay: 1

@@ -7,7 +7,7 @@
     "contact": "Contactanos"
   },
   "common": {
-    "brand": "BORING",
+    "brand": "ORBiS Cores",
     "loading": "Cargando...",
     "error": "Error",
     "success": "Éxito"
@@ -21,7 +21,7 @@
   },
   "home": {
     "hero": {
-      "badge": "+30 PROYECTOS POR BORING",
+      "badge": "+30 PROYECTOS POR ORBiS CORE",
       "title": "Una forma diferente de desarrollar",
       "titleHighlight": "IA",
       "subtitle": "Los humanos merecen mejores productos de software.",
@@ -57,7 +57,7 @@
       }
     },
     "advantages": {
-      "title": "Por qué BORING destaca",
+      "title": "Por qué ORBiS Cores destaca",
       "description": "Por qué somos el socio adecuado para tus necesidades de desarrollo de software",
       "agility": {
         "title": "Agilidad",
@@ -161,12 +161,12 @@
   },
   "seo": {
     "home": {
-      "title": "BORING - Desarrollo de Software e IA | Soluciones Digitales Innovadoras",
+      "title": "Orbis Cores - Desarrollo de Software e IA | Soluciones Digitales Innovadoras",
       "description": "Transformamos desafíos complejos en soluciones elegantes con software personalizado, aplicaciones móviles y agentes de IA. +30 proyectos exitosos.",
       "keywords": "desarrollo software, aplicaciones móviles, inteligencia artificial, IA, desarrollo web, e-commerce, low code, no code, software a medida, bolivia, cochabamba"
     },
     "services": {
-      "title": "Servicios de Desarrollo de Software e IA | BORING",
+      "title": "Servicios de Desarrollo de Software e IA | Orbis Cores",
       "description": "Descubre nuestros servicios de desarrollo: software a medida, aplicaciones móviles, agentes de IA, sitios web, e-commerce y equipos especializados.",
       "keywords": "servicios desarrollo software, aplicaciones móviles, agentes IA, desarrollo web, e-commerce, equipos desarrollo, bolivia, cochabamba"
     }
@@ -190,12 +190,12 @@
       "linkedin": "LinkedIn"
     },
     "contact": {
-      "email": "operations@boring.lat",
+      "email": "operations@ORBiS.lat",
       "location": "Cochabamba, Bolivia"
     },
     "copyright": {
-      "design": "Diseño por Boring Ventures",
-      "rights": "© 2025 Boring Ventures. Todos los derechos reservados."
+      "design": "Diseño por Orbis Cores",
+      "rights": "© 2025 Orbis Cores. Todos los derechos reservados."
     }
   }
 }

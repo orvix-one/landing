@@ -11,11 +11,11 @@ interface SEOProps {
 }
 
 export default function SEO({
-  title = 'BORING - Desarrollo de Software e IA | Soluciones Digitales Innovadoras',
+  title = 'ORBiS Cores - Desarrollo de Software e IA | Soluciones Digitales Innovadoras',
   description = 'Transformamos desafíos complejos en soluciones elegantes con software personalizado, aplicaciones móviles y agentes de IA. +30 proyectos exitosos.',
   keywords = 'desarrollo software, aplicaciones móviles, inteligencia artificial, IA, desarrollo web, e-commerce, low code, no code, software a medida, bolivia, cochabamba',
-  image = 'https://boring.lat/og-image.jpg',
-  url = 'https://boring.lat/',
+  image = 'https://ORBiS.lat/src/assets/logo-white.png',
+  url = 'https://ORBiS.lat/',
   type = 'website',
   noIndex = false,
 }: SEOProps) {

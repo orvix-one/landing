@@ -3,23 +3,24 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--layout-background);
 
   &__content {
+    display: grid;
     text-align: center;
     padding: 2rem;
+    gap: 1rem;
   }
 
   &__title {
     font-size: 4rem;
     font-weight: 700;
     margin-bottom: 1rem;
-    color: var(--text-base);
+    color: var(--color);
   }
 
   &__message {
     font-size: 1.25rem;
-    color: var(--text-meta);
+    color: var(--color);
     margin-bottom: 1.5rem;
   }
 }

@@ -112,7 +112,7 @@ export default function LandingHome({ className = '' }: Props) {
         title={t('seo.home.title')}
         description={t('seo.home.description')}
         keywords={t('seo.home.keywords')}
-        url="https://boring.lat/"
+        url="https://ORBiS.lat/"
       />
       {/* Hero Section */}
       <section className="home-hero">
@@ -172,7 +172,7 @@ export default function LandingHome({ className = '' }: Props) {
         </div>
       </section>
 
-      {/* Why BORING Stands Out Section */}
+      {/* Why ORBiS Cores Stands Out Section */}
       <section className="home-advantages">
         <div className="home-advantages__container">
           <div className="home-advantages__header">

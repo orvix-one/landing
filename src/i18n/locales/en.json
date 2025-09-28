@@ -7,7 +7,7 @@
     "contact": "Contact Us"
   },
   "common": {
-    "brand": "BORING",
+    "brand": "ORBiS Cores",
     "loading": "Loading...",
     "error": "Error",
     "success": "Success"
@@ -21,7 +21,7 @@
   },
   "home": {
     "hero": {
-      "badge": "+30 PROJECTS BY BORING",
+      "badge": "+30 PROJECTS BY ORBiS CORE",
       "title": "A different way to develop",
       "titleHighlight": "AI",
       "subtitle": "Humans deserve better software products.",
@@ -57,7 +57,7 @@
       }
     },
     "advantages": {
-      "title": "Why BORING stands out",
+      "title": "Why Orbis Cores stands out",
       "description": "Why we are the right partner for your software development needs",
       "agility": {
         "title": "Agility",
@@ -161,12 +161,12 @@
   },
   "seo": {
     "home": {
-      "title": "BORING - Software & AI Development | Innovative Digital Solutions",
+      "title": "Orbis Cores - Software & AI Development | Innovative Digital Solutions",
       "description": "We transform complex challenges into elegant solutions with custom software, mobile applications, and AI agents. +30 successful projects.",
       "keywords": "software development, mobile applications, artificial intelligence, AI, web development, e-commerce, low code, no code, custom software, bolivia, cochabamba"
     },
     "services": {
-      "title": "Software & AI Development Services | BORING",
+      "title": "Software & AI Development Services | Orbis Cores",
       "description": "Discover our development services: custom software, mobile applications, AI agents, websites, e-commerce, and specialized teams.",
       "keywords": "software development services, mobile applications, AI agents, web development, e-commerce, development teams, bolivia, cochabamba"
     }
@@ -190,12 +190,12 @@
       "linkedin": "LinkedIn"
     },
     "contact": {
-      "email": "operations@boring.lat",
+      "email": "operations@ORBiS.lat",
       "location": "Cochabamba, Bolivia"
     },
     "copyright": {
-      "design": "Design by Boring Ventures",
-      "rights": "© 2025 Boring Ventures. All rights reserved."
+      "design": "Design by Orbis Cores",
+      "rights": "© 2025 Orbis Cores. All rights reserved."
     }
   }
 }

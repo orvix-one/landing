@@ -14,9 +14,9 @@ const NotFound = () => {
     <div className="not-found">
       <div className="not-found__content">
         <h1 className="not-found__title">404</h1>
-        <p className="not-found__message">¡Uy! Esta magia no existe</p>
+        <p className="not-found__message">¡Uy! Esta ruta no existe</p>
         <Link to="/">
-          <Button label="Volver al inicio" className="p-button-text" />
+          <Button label="Volver al inicio" />
         </Link>
       </div>
     </div>

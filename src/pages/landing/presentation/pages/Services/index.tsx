@@ -117,7 +117,7 @@ export default function Services() {
         title={t('seo.services.title')}
         description={t('seo.services.description')}
         keywords={t('seo.services.keywords')}
-        url="https://boring.lat/services"
+        url="https://ORBiS.lat/services"
       />
       <div className="services-page">
         {/* Header Section */}
