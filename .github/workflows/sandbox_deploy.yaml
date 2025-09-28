@@ -61,7 +61,7 @@ jobs:
           service: ${{ env.APP_NAME }}
           image: ${{ env.GAR_LOCATION }}/${{ env.PROJECT_ID }}/${{ env.REPO_NAME }}/${{ env.APP_NAME }}:${{ github.sha }}
           region: ${{ env.SRVC_LOCATION }}
-          flags: '"--cpu=1" "--timeout=200" "--memory=128Mi" "--min-instances=0" "--max-instances=1"'
+          flags: '"--cpu=1" "--timeout=200" "--memory=256Mi" "--min-instances=0" "--max-instances=1"'
           revision_traffic: 'LATEST=100'
           env_vars: |
             NODE_ENV=production

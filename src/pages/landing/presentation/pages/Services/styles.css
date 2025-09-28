@@ -113,9 +113,11 @@
   &__sections-container {
     position: relative;
     min-height: 700px;
+    margin-bottom: 12rem;
 
     @mixin medium {
       min-height: 600px;
+      margin-bottom: 6rem;
     }
   }
 

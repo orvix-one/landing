@@ -80,8 +80,8 @@
 
   &__globe {
     position: relative;
-    width: 400px;
-    height: 400px;
+    width: 280px;
+    height: 280px;
     border-radius: 50%;
     background: radial-gradient(circle at 30% 30%, rgba(79, 136, 255, 0.1) 0%, transparent 70%);
     display: flex;
@@ -89,8 +89,13 @@
     justify-content: center;
 
     @mixin small {
-      width: 500px;
-      height: 500px;
+      width: 350px;
+      height: 350px;
+    }
+
+    @mixin medium {
+      width: 400px;
+      height: 400px;
     }
 
     &-dots {
