@@ -5,7 +5,7 @@ import svgr from 'vite-plugin-svgr';
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
-  const allowedHosts = ['.elgeniox.com', '.run.app'];
+  const allowedHosts = ['.tuventasimple.com', '.run.app'];
 
   return {
     server: {
