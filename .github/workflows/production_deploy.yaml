@@ -7,10 +7,10 @@ on:
 
 env:
   GAR_LOCATION: us-central1-docker.pkg.dev
-  PROJECT_ID: datec-egx-reloaded
-  REPO_NAME: production
-  APP_NAME: backoffice
-  SERVICE_NAME: prd-backoffice
+  PROJECT_ID: orvix-one
+  REPO_NAME: landing
+  APP_NAME: landing
+  SERVICE_NAME: prd-landing
   DOCKERFILE: Dockerfile
   CONTEXT: .
   SRVC_LOCATION: us-central1
@@ -30,7 +30,7 @@ jobs:
         with:
           registry: "${{ env.GAR_LOCATION }}"
           username: _json_key
-          password: ${{ secrets.GCE_EGX_JSON_KEY }}
+          password: ${{ secrets.GCP_CR_CREDS }}
 
       - name: Build and Push
         uses: docker/build-push-action@v6
@@ -55,7 +55,7 @@ jobs:
 
       - uses: google-github-actions/auth@v2
         with:
-          credentials_json: ${{ secrets.GCE_EGX_JSON_KEY }}
+          credentials_json: ${{ secrets.GCP_CR_CREDS }}
 
       - id: deploy
         uses: google-github-actions/deploy-cloudrun@v2
