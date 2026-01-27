@@ -3,7 +3,7 @@ name: DEPLOY PRODUCTION
 on:
   push:
     branches:
-      - mainProd
+      - main
 
 env:
   GAR_LOCATION: us-central1-docker.pkg.dev
@@ -18,7 +18,6 @@ env:
 jobs:
   build:
     name: Build and Push Docker Image
-    environment: production
     runs-on: ubuntu-latest
 
     steps:
