@@ -1,0 +1,17 @@
+@import "@postcss/_reset.css";
+@import "@postcss/_variables.css";
+@import "@postcss/_theme.css";
+@import "@postcss/_base.css";
+@import "@styles/layout.css";
+@import "@styles/not-found.css";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background-color);
+  color: var(--color);
+  font-family: var(--font-family);
+}

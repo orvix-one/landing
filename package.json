@@ -1,58 +1,37 @@
 {
-  "name": "frontend-nfoke",
+  "name": "my-app",
+  "version": "0.1.0",
   "private": true,
-  "version": "0.0.0",
-  "type": "module",
   "scripts": {
-    "dev": "vite",
-    "lint": "biome lint --write",
-    "build": "vite build",
-    "build:dev": "vite build --mode development",
-    "build:prod": "vite build --mode production",
-    "preview": "vite preview",
-    "serve": "vite preview --port 8080",
-    "format": "biome check --write --no-errors-on-unmatched --linter-enabled=false",
-    "prepare": "husky"
-  },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,css,json,md}": [
-      "biome check --write --no-errors-on-unmatched"
-    ]
+    "dev": "next dev --webpack",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
   },
   "dependencies": {
     "clsx": "^2.1.1",
-    "i18next": "^25.5.2",
-    "i18next-browser-languagedetector": "^8.2.0",
-    "primereact": "^10.9.7",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1",
-    "react-i18next": "^15.7.3",
-    "react-router": "^7.9.1"
+    "i18next": "^23.16.8",
+    "i18next-browser-languagedetector": "^8.1.0",
+    "next": "16.1.6",
+    "primereact": "^10.9.5",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-i18next": "^15.5.0",
+    "zustand": "^4.5.5"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.2.3",
-    "@eslint/js": "^9.33.0",
-    "@types/node": "^24.3.1",
-    "@types/react": "^19.1.10",
-    "@types/react-dom": "^19.1.7",
-    "@vitejs/plugin-react": "^5.0.0",
-    "@vitejs/plugin-react-swc": "^4.0.1",
-    "eslint": "^9.33.0",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-react-refresh": "^0.4.20",
-    "globals": "^16.3.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^16.1.6",
-    "postcss": "^8.5.6",
-    "postcss-custom-media": "^11.0.6",
-    "postcss-import": "^16.1.1",
+    "@tailwindcss/postcss": "^4",
+    "@svgr/webpack": "^8.1.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9",
+    "eslint-config-next": "16.1.6",
+    "postcss-import": "^16.1.0",
     "postcss-media-minmax": "^5.0.0",
-    "postcss-mixins": "^12.1.2",
-    "postcss-nested": "^7.0.2",
+    "postcss-nested": "^6.2.0",
     "postcss-preset-env": "^10.3.1",
-    "typescript": "~5.8.3",
-    "typescript-eslint": "^8.39.1",
-    "vite": "^7.1.2",
-    "vite-plugin-svgr": "^4.5.0"
+    "typescript": "^5"
   }
 }

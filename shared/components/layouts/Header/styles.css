@@ -1,0 +1,103 @@
+.header {
+  z-index: var(--z-index-1000);
+  position: sticky;
+  top: 0;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  padding-bottom: 0.5rem;
+  color: var(--color);
+  border-bottom: solid 0.5px var(--color-active);
+
+  &__container {
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+
+    &__brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+
+      &-text {
+        font-size: 1.5rem;
+      }
+    }
+
+    &__navigation {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+
+      &__link {
+        text-decoration: none;
+        color: black;
+        font-weight: 500;
+        transition: color 0.3s ease;
+
+        &:hover {
+          color: rgb(135, 135, 252) !important;
+        }
+
+        &--active {
+          color: var(--color-active);
+          border-bottom: 2px solid var(--color-active);
+        }
+      }
+
+      &__contact {
+        height: 40px;
+
+        &:hover {
+          transform: translateY(-5px);
+        }
+
+        @media (width >= 640px) {
+          gap: 0.5rem;
+          border-radius: 12px;
+          padding: 10px 20px;
+
+          transition: transform 0.5s ease;
+          font-weight: 500;
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+
+  &__movil {
+    z-index: var(--z-index-1000);
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    padding: 0;
+    background-color: transparent;
+    transition: top 0.3s ease-in-out;
+
+    &--scrolled {
+      top: 10px;
+    }
+
+    &__container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      background-color: hsla(0, 0%, 100%, 0.1);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+
+      @media (width >= 640px) {
+        gap: 2rem;
+        padding: 0.75rem 1.5rem;
+      }
+    }
+  }
+}
