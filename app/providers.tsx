@@ -16,6 +16,7 @@ export default function Providers({ children }: { children: ReactNode }) {
       try {
         window.localStorage.setItem("orvixLng", lng);
         window.localStorage.setItem("i18nextLng", lng);
+        document.cookie = `orvixLng=${lng}; path=/; max-age=31536000; samesite=lax`;
       } catch {}
       document.documentElement.lang = lng;
     };

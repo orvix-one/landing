@@ -6,6 +6,12 @@
     "blog": "Blog",
     "contact": "Contact"
   },
+  "metadata": {
+    "blog": {
+      "title": "BlogEN - Orvix",
+      "description": "Discover the latest news and articles about technology, innovation, and development at Orvix."
+    }
+  },
   "footer": {
     "hero": {
       "title": "Let's talk about your project",
