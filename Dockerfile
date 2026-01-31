@@ -10,10 +10,6 @@ COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
 
-# ARG VITE_IDENTITY_API_URL
-
-
-# ENV VITE_IDENTITY_API_URL=${VITE_IDENTITY_API_URL}
 
 RUN pnpm run build
 

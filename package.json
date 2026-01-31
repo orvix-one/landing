@@ -1,12 +1,26 @@
 {
-  "name": "my-app",
+  "name": "landing",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
+    "dev": "next dev --turbo",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "prepare": "husky",
+    "test": "vitest",
+    "lint": "npx @biomejs/biome lint",
+    "format": "npx @biomejs/biome format --write",
+    "fix": "npx @biomejs/biome check --fix"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,css,json,md}": [
+      "npx @biomejs/biome check --fix"
+    ]
   },
   "dependencies": {
     "clsx": "^2.1.1",
