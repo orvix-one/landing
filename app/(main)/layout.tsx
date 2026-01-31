@@ -2,8 +2,10 @@
 
 import { ReactNode, useEffect, useState } from "react";
 import clsx from "clsx";
-import Footer from "@/shared/components/layouts/Footer";
-import Header from "@/shared/components/layouts/Header";
+import dynamic from "next/dynamic";
+
+const Header = dynamic(() => import("@/shared/components/layouts/Header"), { ssr: false });
+const Footer = dynamic(() => import("@/shared/components/layouts/Footer"), { ssr: false });
 
 type Props = {
   children: ReactNode;
@@ -22,10 +24,10 @@ export default function MainLayout({ children }: Props) {
   }, []);
 
   return (
-    <div className={clsx("landing_layout")}>
+    <div className={clsx("layout")}>
       <Header isScrolled={isScrolled} />
       <div
-        className={clsx("landing_layout__content", {
+        className={clsx("layout__content", {
           "landing_layout__content--scrolled": isScrolled,
         })}
       >

@@ -1,5 +1,8 @@
-import { redirect } from "next/navigation";
 
 export default function MainIndex() {
-  redirect("/blog");
+  return (
+    <main className="container mx-auto px-4 py-12">
+      <h1 className="text-4xl font-bold">Home</h1>
+    </main>
+  );
 }

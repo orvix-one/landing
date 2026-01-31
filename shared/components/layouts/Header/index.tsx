@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 import useMediaQueryListener from "@/shared/hooks/useMediaQuery";
 import LanguageSwitcher from "@/shared/components/LanguageSwitcher";
 import { useLayoutStore } from "@/shared/store/layout";
-
+import "./styles.css";
 type Props = {
   className?: string;
   isScrolled: boolean;
@@ -29,9 +29,9 @@ export default function Header({ className = "", isScrolled }: Props) {
   if (isScrolled) {
     return (
       <div
-        className={clsx("header_landing__movil", { "header_landing__movil--scrolled": isScrolled })}
+        className={clsx("header__movil", { "header__movil--scrolled": isScrolled })}
       >
-        <div className="header_landing__movil__container">
+        <div className="header__movil__container">
           <Link href="/blog" style={{ cursor: "pointer" }}>
             <MenuIcon
               style={{
@@ -48,17 +48,17 @@ export default function Header({ className = "", isScrolled }: Props) {
   }
 
   return (
-    <div className={clsx("header_landing", className)}>
-      <div className="header_landing__container">
-        <Link className="header_landing__container__brand" href="/">
-          <span className="header_landing__container__brand-text">{t('common.brand')}</span>
+    <div className={clsx("header", className)}>
+      <div className="header__container">
+        <Link className="header__container__brand" href="/">
+          <span className="header__container__brand-text">{t('common.brand')}</span>
         </Link>
 
-        <nav className="header_landing__container__navigation">
+        <nav className="header__container__navigation">
           {matches && (
             <>
               <Link
-                className={`header_landing__container__navigation__link ${currentPath === '/blog' ? 'header_landing__container__navigation__link--active' : ''}`}
+                className={`header__container__navigation__link ${currentPath === '/blog' ? 'header__container__navigation__link--active' : ''}`}
                 href="/blog"
               >
                 {t('navigation.blog')}
@@ -66,7 +66,7 @@ export default function Header({ className = "", isScrolled }: Props) {
             </>
           )}
 
-          <Button outlined className="header_landing__container__navigation__contact">
+          <Button outlined className="header__container__navigation__contact">
             <CalendarIcon style={{ width: 30, height: 30, color: "white" }} />
             {t('navigation.contact')}
           </Button>

@@ -8,6 +8,7 @@ import Link from "next/link";
 import { Button } from "primereact/button";
 import { useTranslation } from "react-i18next";
 import { useLayoutStore } from "@/shared/store/layout";
+import "./styles.css";
 
 type Props = {
   className?: string;
@@ -22,54 +23,54 @@ export default function Footer({ className = "" }: Props) {
   }
 
   return (
-    <footer className={`footer_landing ${className}`} id="contacto">
-      <div className="footer_landing__container">
+    <footer className={`footer ${className}`} id="contacto">
+      <div className="footer__container">
         {/* Hero Section */}
-        <div className="footer_landing__hero">
-          <div className="footer_landing__hero-content">
-            <h2 className="footer_landing__hero-title">{t('footer.hero.title')}</h2>
-            <p className="footer_landing__hero-subtitle">{t('footer.hero.subtitle')}</p>
-            <Button className="footer_landing__hero__button">
+        <div className="footer__hero">
+          <div className="footer__hero-content">
+            <h2 className="footer__hero-title">{t('footer.hero.title')}</h2>
+            <p className="footer__hero-subtitle">{t('footer.hero.subtitle')}</p>
+            <Button className="footer__hero__button">
               <CalendarIcon style={{ width: 30, height: 30, color: "white" }} />
               {t('footer.hero.button')}
             </Button>
           </div>
-          <div className="footer_landing__hero-description">
+          <div className="footer__hero-description">
             <p>{t('footer.hero.description1')}</p>
             <p>{t('footer.hero.description2')}</p>
           </div>
         </div>
 
         {/* Links Section */}
-        <div className="footer_landing__links">
-          <div className="footer_landing__links-section">
-            <h3 className="footer_landing__links-title">{t('footer.sections.navigation')}</h3>
-            <ul className="footer_landing__links-list">
+        <div className="footer__links">
+          <div className="footer__links-section">
+            <h3 className="footer__links-title">{t('footer.sections.navigation')}</h3>
+            <ul className="footer__links-list">
               <li>
-                <Link href="/blog" className="footer_landing__links-item">
+                <Link href="/blog" className="footer__links-item">
                   {t('navigation.blog')}
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="footer_landing__links-section">
-            <h3 className="footer_landing__links-title">{t('footer.sections.connect')}</h3>
-            <ul className="footer_landing__links-list">
+          <div className="footer__links-section">
+            <h3 className="footer__links-title">{t('footer.sections.connect')}</h3>
+            <ul className="footer__links-list">
               <li>
-                <a href="#" className="footer_landing__links-item">
+                <a href="#" className="footer__links-item">
                   <FacebookIcon style={{ width: "20px", height: "20px" }} />{" "}
                   {t('footer.social.facebook')}
                 </a>
               </li>
               <li>
-                <a href="#" className="footer_landing__links-item">
+                <a href="#" className="footer__links-item">
                   <InstagramIcon style={{ width: "20px", height: "20px", color: "white" }} />{" "}
                   {t('footer.social.instagram')}
                 </a>
               </li>
               <li>
-                <a href="#" className="footer_landing__links-item">
+                <a href="#" className="footer__links-item">
                   <LinkedInIcon style={{ width: "20px", height: "20px" }} />
                   {t('footer.social.linkedin')}
                 </a>
@@ -77,17 +78,17 @@ export default function Footer({ className = "" }: Props) {
             </ul>
           </div>
 
-          <div className="footer_landing__links-section">
-            <h3 className="footer_landing__links-title">{t('footer.sections.contact')}</h3>
-            <div className="footer_landing__contact-info">
-              <p className="footer_landing__contact-email">{t('footer.contact.email')}</p>
-              <p className="footer_landing__contact-location">{t('footer.contact.location')}</p>
+          <div className="footer__links-section">
+            <h3 className="footer__links-title">{t('footer.sections.contact')}</h3>
+            <div className="footer__contact-info">
+              <p className="footer__contact-email">{t('footer.contact.email')}</p>
+              <p className="footer__contact-location">{t('footer.contact.location')}</p>
             </div>
           </div>
         </div>
 
         {/* Copyright */}
-        <div className="footer_landing__copyright">
+        <div className="footer__copyright">
           <p>{t('footer.copyright.design')}</p>
           <p>{t('footer.copyright.rights')}</p>
         </div>

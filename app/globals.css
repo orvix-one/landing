@@ -2,11 +2,8 @@
 @import "@postcss/_variables.css";
 @import "@postcss/_theme.css";
 @import "@postcss/_base.css";
-@import "@styles/landing-layout.css";
-@import "@styles/header.css";
-@import "@styles/footer.css";
+@import "@styles/layout.css";
 @import "@styles/not-found.css";
-@import "@styles/language-switcher.css";
 
 @theme inline {
   --font-sans: var(--font-geist-sans);

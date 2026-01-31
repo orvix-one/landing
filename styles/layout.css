@@ -1,10 +1,10 @@
-.landing_layout {
+.layout {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-.landing_layout__content {
+.layout__content {
   flex: 1;
 
   &--scrolled {

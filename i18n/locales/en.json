@@ -1,6 +1,6 @@
 {
   "common": {
-    "brand": "ORBiS Cores"
+    "brand": "Orvix"
   },
   "navigation": {
     "blog": "Blog",
@@ -29,7 +29,7 @@
       "location": "Cochabamba, Bolivia"
     },
     "copyright": {
-      "design": "Designed by ORBiS Cores",
+      "design": "Designed by Orvix",
       "rights": "All rights reserved."
     }
   }

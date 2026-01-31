@@ -18,7 +18,12 @@ i18n
   .use(initReactI18next)
   .init({
     resources,
-    fallbackLng: 'es',
+    fallbackLng: 'n',
+    supportedLngs: ['es', 'en'],
+    nonExplicitSupportedLngs: true,
+    load: 'languageOnly',
+    cleanCode: true,
+    initImmediate: false,
     debug: process.env.NODE_ENV === 'development',
 
     interpolation: {
@@ -28,6 +33,11 @@ i18n
     detection: {
       order: ['localStorage', 'navigator', 'htmlTag'],
       caches: ['localStorage'],
+      lookupLocalStorage: 'orvixLng',
+    },
+
+    react: {
+      useSuspense: false,
     },
   });
 

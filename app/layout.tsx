@@ -14,9 +14,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ORBiS Cores",
+  title: "Orvix",
   description:
-    "Transformamos desafíos complejos en soluciones elegantes con software personalizado, aplicaciones móviles y agentes de IA.",
+    "Transformamos desafíos complejos en soluciones elegantes",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+  },
 };
 
 export default function RootLayout({
