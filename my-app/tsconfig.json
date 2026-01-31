@@ -20,7 +20,7 @@
     ],
     "paths": {
       "@/*": ["./*"],
-      "@icons/*": ["./assets/icons/*"]
+      "@icons/*": ["./public/icons/*"]
     }
   },
   "include": [

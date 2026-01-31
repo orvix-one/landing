@@ -3,9 +3,6 @@
     "brand": "ORBiS Cores"
   },
   "navigation": {
-    "home": "Home",
-    "services": "Services",
-    "projects": "Projects",
     "blog": "Blog",
     "contact": "Contact"
   },

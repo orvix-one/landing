@@ -16,7 +16,8 @@
     "primereact": "^10.9.5",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "react-i18next": "^15.5.0"
+    "react-i18next": "^15.5.0",
+    "zustand": "^4.5.5"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -31,7 +32,6 @@
     "postcss-media-minmax": "^5.0.0",
     "postcss-nested": "^6.2.0",
     "postcss-preset-env": "^10.3.1",
-    "tailwindcss": "^4",
     "typescript": "^5"
   }
 }

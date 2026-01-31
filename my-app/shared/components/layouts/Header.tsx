@@ -1,17 +1,15 @@
 "use client";
 
 import CalendarIcon from "@icons/calendar.svg";
-import FolderIcon from "@icons/folder.svg";
-import HomeIcon from "@icons/home.svg";
-import LayerIcon from "@icons/layers.svg";
 import MenuIcon from "@icons/menu_book.svg";
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "primereact/button";
 import { useTranslation } from "react-i18next";
-import useMediaQueryListener from "@/hooks/useMediaQuery";
+import useMediaQueryListener from "@/shared/hooks/useMediaQuery";
 import LanguageSwitcher from "@/shared/components/LanguageSwitcher";
+import { useLayoutStore } from "@/shared/store/layout";
 
 type Props = {
   className?: string;
@@ -22,6 +20,11 @@ export default function Header({ className = "", isScrolled }: Props) {
   const { matches } = useMediaQueryListener('sm');
   const { t } = useTranslation();
   const currentPath = usePathname();
+  const isHeaderVisible = useLayoutStore((state) => state.isHeaderVisible);
+
+  if (!isHeaderVisible) {
+    return null;
+  }
 
   if (isScrolled) {
     return (
@@ -29,34 +32,6 @@ export default function Header({ className = "", isScrolled }: Props) {
         className={clsx("header_landing__movil", { "header_landing__movil--scrolled": isScrolled })}
       >
         <div className="header_landing__movil__container">
-          <Link href="/" style={{ cursor: "pointer" }}>
-            <HomeIcon
-              style={{
-                width: "20px",
-                height: "20px",
-                color: currentPath === "/" ? "var(--color-active)" : "var(--color)",
-              }}
-            />
-          </Link>
-
-          <Link href="/services" style={{ cursor: "pointer" }}>
-            <LayerIcon
-              style={{
-                width: "20px",
-                height: "20px",
-                color: currentPath === "/services" ? "var(--color-active)" : "var(--color)",
-              }}
-            />
-          </Link>
-          <Link href="/projects" style={{ cursor: "pointer" }}>
-            <FolderIcon
-              style={{
-                width: "20px",
-                height: "20px",
-                color: currentPath === "/projects" ? "var(--color-active)" : "var(--color)",
-              }}
-            />
-          </Link>
           <Link href="/blog" style={{ cursor: "pointer" }}>
             <MenuIcon
               style={{
@@ -82,24 +57,6 @@ export default function Header({ className = "", isScrolled }: Props) {
         <nav className="header_landing__container__navigation">
           {matches && (
             <>
-              <Link
-                className={`header_landing__container__navigation__link ${currentPath === '/' ? 'header_landing__container__navigation__link--active' : ''}`}
-                href="/"
-              >
-                {t('navigation.home')}
-              </Link>
-              <Link
-                className={`header_landing__container__navigation__link ${currentPath === '/services' ? 'header_landing__container__navigation__link--active' : ''}`}
-                href="/services"
-              >
-                {t('navigation.services')}
-              </Link>
-              <Link
-                className={`header_landing__container__navigation__link ${currentPath === '/projects' ? 'header_landing__container__navigation__link--active' : ''}`}
-                href="/projects"
-              >
-                {t('navigation.projects')}
-              </Link>
               <Link
                 className={`header_landing__container__navigation__link ${currentPath === '/blog' ? 'header_landing__container__navigation__link--active' : ''}`}
                 href="/blog"

@@ -7,6 +7,7 @@ import LinkedInIcon from "@icons/social_media/linkedin.svg";
 import Link from "next/link";
 import { Button } from "primereact/button";
 import { useTranslation } from "react-i18next";
+import { useLayoutStore } from "@/shared/store/layout";
 
 type Props = {
   className?: string;
@@ -14,6 +15,11 @@ type Props = {
 
 export default function Footer({ className = "" }: Props) {
   const { t } = useTranslation();
+  const isFooterVisible = useLayoutStore((state) => state.isFooterVisible);
+
+  if (!isFooterVisible) {
+    return null;
+  }
 
   return (
     <footer className={`footer_landing ${className}`} id="contacto">
@@ -39,16 +45,6 @@ export default function Footer({ className = "" }: Props) {
           <div className="footer_landing__links-section">
             <h3 className="footer_landing__links-title">{t('footer.sections.navigation')}</h3>
             <ul className="footer_landing__links-list">
-              <li>
-                <Link href="/" className="footer_landing__links-item">
-                  {t('navigation.home')}
-                </Link>
-              </li>
-              <li>
-                <Link href="/projects" className="footer_landing__links-item">
-                  {t('navigation.projects')}
-                </Link>
-              </li>
               <li>
                 <Link href="/blog" className="footer_landing__links-item">
                   {t('navigation.blog')}

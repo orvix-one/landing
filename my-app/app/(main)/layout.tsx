@@ -2,14 +2,14 @@
 
 import { ReactNode, useEffect, useState } from "react";
 import clsx from "clsx";
-import Footer from "@/components/landing/Footer";
-import Header from "@/components/landing/Header";
+import Footer from "@/shared/components/layouts/Footer";
+import Header from "@/shared/components/layouts/Header";
 
 type Props = {
   children: ReactNode;
 };
 
-export default function LandingLayout({ children }: Props) {
+export default function MainLayout({ children }: Props) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
