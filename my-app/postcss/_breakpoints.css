@@ -1,0 +1,10 @@
+body {
+  max-width: calc(100% - 2rem);
+  @media (width >= 1024px) {
+    max-width: calc(100% - 96px);
+  }
+
+  @media (width >= 1536px) {
+    max-width: calc(1536px - 96px);
+  }
+}

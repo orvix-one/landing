@@ -1,0 +1,29 @@
+@define-mixin small {
+  @media (width >= 640px) {
+    @mixin-content;
+  }
+}
+
+@define-mixin medium {
+  @media (width >= 768px) {
+    @mixin-content;
+  }
+}
+
+@define-mixin large {
+  @media (width >= 1024px) {
+    @mixin-content;
+  }
+}
+
+@define-mixin extra-large {
+  @media (width >= 1280px) {
+    @mixin-content;
+  }
+}
+
+@define-mixin extra-extra-large {
+  @media (width >= 1536px) {
+    @mixin-content;
+  }
+}

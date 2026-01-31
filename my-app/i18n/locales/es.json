@@ -1,0 +1,39 @@
+{
+  "common": {
+    "brand": "ORBiS Cores"
+  },
+  "navigation": {
+    "home": "Inicio",
+    "services": "Servicios",
+    "projects": "Proyectos",
+    "blog": "Blog",
+    "contact": "Contacto"
+  },
+  "footer": {
+    "hero": {
+      "title": "Hablemos de tu proyecto",
+      "subtitle": "Estamos listos para ayudarte.",
+      "button": "Agenda una llamada",
+      "description1": "Cuéntanos qué necesitas y te respondemos rápido.",
+      "description2": "Trabajamos con equipos y empresas de todos los tamaños."
+    },
+    "sections": {
+      "navigation": "Navegación",
+      "connect": "Conecta",
+      "contact": "Contacto"
+    },
+    "social": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn"
+    },
+    "contact": {
+      "email": "hola@orbis.lat",
+      "location": "Cochabamba, Bolivia"
+    },
+    "copyright": {
+      "design": "Diseñado por ORBiS Cores",
+      "rights": "Todos los derechos reservados."
+    }
+  }
+}

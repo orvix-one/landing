@@ -1,0 +1,39 @@
+{
+  "common": {
+    "brand": "ORBiS Cores"
+  },
+  "navigation": {
+    "home": "Home",
+    "services": "Services",
+    "projects": "Projects",
+    "blog": "Blog",
+    "contact": "Contact"
+  },
+  "footer": {
+    "hero": {
+      "title": "Let's talk about your project",
+      "subtitle": "We're ready to help.",
+      "button": "Schedule a call",
+      "description1": "Tell us what you need and we'll reply quickly.",
+      "description2": "We work with teams and companies of all sizes."
+    },
+    "sections": {
+      "navigation": "Navigation",
+      "connect": "Connect",
+      "contact": "Contact"
+    },
+    "social": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn"
+    },
+    "contact": {
+      "email": "hello@orbis.lat",
+      "location": "Cochabamba, Bolivia"
+    },
+    "copyright": {
+      "design": "Designed by ORBiS Cores",
+      "rights": "All rights reserved."
+    }
+  }
+}
