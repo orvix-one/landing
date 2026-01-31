@@ -7,11 +7,12 @@ RUN corepack enable
 FROM base AS builder
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
+ENV HUSKY=0
+RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY . .
 
-
-RUN pnpm run build
+ENV NEXT_DISABLE_TURBOPACK=1
+RUN pnpm exec next build --webpack
 
 # Production stage
 FROM base AS runner
