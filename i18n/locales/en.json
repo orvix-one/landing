@@ -10,6 +10,40 @@
     "marketingAutomation": "Marketing automation",
     "contact": "Contact"
   },
+  "orbital": {
+    "coreTooltip": "Your brand & strategy foundation",
+    "learnMore": "Learn more",
+    "nodes": {
+      "calendar": {
+        "title": "Content Calendar Planning",
+        "description": "AI-powered planning with strategic scheduling based on your audience insights."
+      },
+      "brainstorming": {
+        "title": "Idea Brainstorming",
+        "description": "Generate creative concepts with AI assistance, refined by your team's expertise."
+      },
+      "copywriting": {
+        "title": "Script & Copywriting",
+        "description": "Compelling narratives and copy crafted by AI, polished with human creativity."
+      },
+      "assets": {
+        "title": "Asset Creation",
+        "description": "Automated generation of graphics, images, and visual content at scale."
+      },
+      "video": {
+        "title": "Video Editing",
+        "description": "Human-crafted video production with creative direction and storytelling."
+      },
+      "scheduling": {
+        "title": "Scheduling & Posting",
+        "description": "Fully automated publishing across all platforms at optimal times."
+      },
+      "performance": {
+        "title": "Performance Check",
+        "description": "Human analysis of metrics with strategic insights and recommendations."
+      }
+    }
+  },
   "metadata": {
     "blog": {
       "title": "BlogEN - Orvix",

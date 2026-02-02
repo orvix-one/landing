@@ -3,6 +3,7 @@
 import CalendarIcon from '@icons/calendar.svg';
 import { Button } from 'primereact/button';
 import { useTranslation } from 'react-i18next';
+import { OrbitalSystem } from '@/shared/components/OrbitalSystem';
 
 export default function MainIndex() {
   const { t } = useTranslation();
@@ -14,8 +15,8 @@ export default function MainIndex() {
         <p className="home-hero__subheader">{t('hero.subheader')}</p>
       </section>
 
-      <section className="home-sphere" aria-hidden>
-        <div className="home-sphere__orb" />
+      <section className="home-orbital" aria-label="Marketing Automation Process">
+        <OrbitalSystem />
       </section>
 
       <section className="home-cta" aria-label="Call to action">

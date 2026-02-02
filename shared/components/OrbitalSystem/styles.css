@@ -1,0 +1,381 @@
+/* ==========================================================================
+   ORBITAL SYSTEM - Desktop View
+   ========================================================================== */
+
+.orbital-system {
+  position: relative;
+  width: 860px;
+  height: 860px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbital-system__rings {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.orbital-ring {
+  fill: none;
+  stroke: rgba(110, 93, 242, 0.4);
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+  filter: drop-shadow(0 0 4px rgba(110, 93, 242, 0.3));
+}
+
+/* ==========================================================================
+   CORE SPHERE - Larger with labels inside
+   ========================================================================== */
+
+.orbital-core {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.orbital-core__inner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-active) 0%, #8b7cf7 50%, #a594f9 100%);
+  box-shadow:
+    0 0 60px rgba(110, 93, 242, 0.6),
+    0 0 100px rgba(110, 93, 242, 0.3),
+    inset 0 -15px 40px rgba(0, 0, 0, 0.3),
+    inset 0 15px 40px rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  overflow: hidden;
+}
+
+.orbital-core__glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(110, 93, 242, 0.5) 0%,
+    rgba(110, 93, 242, 0.2) 40%,
+    transparent 70%
+  );
+  animation: coreGlowPulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes coreGlowPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.orbital-core__label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  line-height: 1.2;
+  animation: labelFloat 4s ease-in-out infinite;
+}
+
+@keyframes labelFloat {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+/* ==========================================================================
+   ORBITAL NODES - Larger with titles
+   ========================================================================== */
+
+.orbital-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) translate(0, 0) scale(0);
+  z-index: 5;
+  opacity: 0;
+}
+
+.orbital-node--visible {
+  animation: nodeAppear 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes nodeAppear {
+  0% {
+    transform: translate(-50%, -50%) translate(0, 0) scale(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(var(--x), var(--y)) scale(1);
+    opacity: 1;
+  }
+}
+
+/* After all animations complete, enable smooth transitions */
+.orbital-node--ready {
+  animation: none !important;
+  transform: translate(-50%, -50%) translate(var(--x), var(--y)) scale(1);
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.orbital-node--active {
+  z-index: 20;
+}
+
+.orbital-node--active .orbital-node__badge {
+  transform: scale(1.1);
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.5),
+    0 0 40px color-mix(in srgb, var(--node-color) 60%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.orbital-node--faded {
+  opacity: 0.5;
+}
+
+/* Node Badge */
+.orbital-node__badge {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(30, 30, 40, 0.95) 0%, rgba(20, 20, 30, 0.98) 100%);
+  border: 2px solid var(--node-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  box-shadow:
+    0 4px 25px rgba(0, 0, 0, 0.5),
+    0 0 25px color-mix(in srgb, var(--node-color) 35%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.orbital-node__badge:hover {
+  box-shadow:
+    0 8px 35px rgba(0, 0, 0, 0.6),
+    0 0 35px color-mix(in srgb, var(--node-color) 50%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.orbital-node__title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--color);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Node Detail Card */
+.orbital-node__card {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 15px);
+  transform: translateY(-50%) translateX(-10px);
+  width: 220px;
+  background: rgba(20, 20, 30, 0.95);
+  border: 1px solid rgba(110, 93, 242, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+.orbital-node__card.visible {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+  pointer-events: auto;
+}
+
+/* Adjust card position for left-side nodes */
+.orbital-node__card--left {
+  left: auto;
+  right: calc(100% + 15px);
+  transform: translateY(-50%) translateX(10px);
+}
+
+.orbital-node__card--left.visible {
+  transform: translateY(-50%) translateX(0);
+}
+
+.orbital-node__card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color);
+  margin: 0 0 0.5rem;
+}
+
+.orbital-node__card-description {
+  font-size: 0.8rem;
+  color: rgba(246, 246, 246, 0.8);
+  line-height: 1.4;
+  margin: 0 0 0.75rem;
+}
+
+.orbital-node__card-automation {
+  margin: 0;
+}
+
+.orbital-node__card-badge {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #000;
+}
+
+/* ==========================================================================
+   MOBILE VIEW
+   ========================================================================== */
+
+.orbital-mobile {
+  padding: 2rem 1rem;
+}
+
+.orbital-mobile__core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.orbital-mobile__core-inner {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-active) 0%, #8b7cf7 50%, #a594f9 100%);
+  box-shadow:
+    0 0 60px rgba(110, 93, 242, 0.5),
+    inset 0 -10px 30px rgba(0, 0, 0, 0.3),
+    inset 0 10px 30px rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  position: relative;
+}
+
+.orbital-mobile__core-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  line-height: 1.2;
+}
+
+/* Mobile Cards */
+.orbital-mobile__nodes {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.orbital-mobile__card {
+  background: rgba(20, 20, 30, 0.9);
+  border: 1px solid rgba(110, 93, 242, 0.15);
+  border-left: 3px solid var(--node-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.orbital-mobile__card:active {
+  transform: scale(0.98);
+}
+
+.orbital-mobile__card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color);
+  margin: 0 0 0.5rem;
+}
+
+.orbital-mobile__card-description {
+  font-size: 0.85rem;
+  color: rgba(246, 246, 246, 0.75);
+  line-height: 1.5;
+  margin: 0 0 0.75rem;
+}
+
+.orbital-mobile__card-automation {
+  display: flex;
+}
+
+.orbital-mobile__card-badge {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #000;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .orbital-system {
+    width: 500px;
+    height: 500px;
+    transform: scale(0.75);
+    transform-origin: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .orbital-mobile__card {
+    padding: 1rem;
+  }
+
+  .orbital-mobile__core-inner {
+    width: 120px;
+    height: 120px;
+  }
+}

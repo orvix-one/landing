@@ -22,24 +22,22 @@
   opacity: 0.95;
 }
 
-/* Sphere section: large color-active sphere in center */
-.home-sphere {
+.home-orbital {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 4rem 1rem;
-  min-height: 280px;
+  min-height: 750px;
+  overflow: visible;
 }
 
-.home-sphere__orb {
-  width: min(240px, 60vw);
-  height: min(240px, 60vw);
-  border-radius: 50%;
-  background: var(--color-active);
-  box-shadow: 0 0 80px rgba(110, 93, 242, 0.5);
+@media (max-width: 768px) {
+  .home-orbital {
+    min-height: auto;
+    padding: 2rem 1rem;
+  }
 }
 
-/* CTA section */
 .home-cta {
   padding: 3rem 1rem 4rem;
   display: flex;
