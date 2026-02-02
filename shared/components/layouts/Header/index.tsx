@@ -1,25 +1,41 @@
-"use client";
+'use client';
 
-import CalendarIcon from "@icons/calendar.svg";
-import MenuIcon from "@icons/menu_book.svg";
-import clsx from "clsx";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Button } from "primereact/button";
-import { useTranslation } from "react-i18next";
-import useMediaQueryListener from "@/shared/hooks/useMediaQuery";
-import LanguageSwitcher from "@/shared/components/LanguageSwitcher";
-import { useLayoutStore } from "@/shared/store/layout";
-import "./styles.css";
+import './styles.css';
+
+import Image from 'next/image';
+import Link from 'next/link';
+import CalendarIcon from '@icons/calendar.svg';
+import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
+import LanguageSwitcher from '@/shared/components/LanguageSwitcher';
+import { useLayoutStore } from '@/shared/store/layout';
+
 type Props = {
   className?: string;
   isScrolled: boolean;
 };
 
-export default function Header({ className = "", isScrolled }: Props) {
-  const { matches } = useMediaQueryListener('sm');
+function NavLinks({ className = '' }: { className?: string }) {
   const { t } = useTranslation();
-  const currentPath = usePathname();
+  return (
+    <>
+      <Link className={clsx('header__nav-link', className)} href="/#marketing-automation">
+        {t('navigation.marketingAutomation')}
+      </Link>
+      <Link
+        className={clsx('header__nav-link', 'header__nav-link--contact', className)}
+        href="/#contacto"
+      >
+        <CalendarIcon className="header__nav-icon" aria-hidden />
+        {t('navigation.contact')}
+      </Link>
+      <LanguageSwitcher className="header__lang" />
+    </>
+  );
+}
+
+export default function Header({ className = '', isScrolled }: Props) {
+  const { t } = useTranslation();
   const isHeaderVisible = useLayoutStore((state) => state.isHeaderVisible);
 
   if (!isHeaderVisible) {
@@ -29,48 +45,25 @@ export default function Header({ className = "", isScrolled }: Props) {
   if (isScrolled) {
     return (
       <div
-        className={clsx("header__movil", { "header__movil--scrolled": isScrolled })}
+        className={clsx('header__movil', {
+          'header__movil--scrolled': isScrolled,
+        })}
       >
         <div className="header__movil__container">
-          <Link href="/blog" style={{ cursor: "pointer" }}>
-            <MenuIcon
-              style={{
-                width: "20px",
-                height: "20px",
-                color: currentPath === "/blog" ? "var(--color-active)" : "var(--color)",
-              }}
-            />
-          </Link>
-          <LanguageSwitcher />
+          <NavLinks />
         </div>
       </div>
     );
   }
 
   return (
-    <div className={clsx("header", className)}>
+    <div className={clsx('header', 'header--minimal', className)}>
       <div className="header__container">
-        <Link className="header__container__brand" href="/">
-          <span className="header__container__brand-text">{t('common.brand')}</span>
+        <Link className="header__logo-link" href="/" aria-label={t('common.brand')}>
+          <Image src="/logo.png" alt="" width={56} height={56} className="header__logo" priority />
         </Link>
-
-        <nav className="header__container__navigation">
-          {matches && (
-            <>
-              <Link
-                className={`header__container__navigation__link ${currentPath === '/blog' ? 'header__container__navigation__link--active' : ''}`}
-                href="/blog"
-              >
-                {t('navigation.blog')}
-              </Link>
-            </>
-          )}
-
-          <Button outlined className="header__container__navigation__contact">
-            <CalendarIcon style={{ width: 30, height: 30, color: "white" }} />
-            {t('navigation.contact')}
-          </Button>
-          <LanguageSwitcher />
+        <nav className="header__nav" aria-label="Main">
+          <NavLinks />
         </nav>
       </div>
     </div>

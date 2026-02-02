@@ -1,20 +1,15 @@
-"use client";
+'use client';
 
-import CalendarIcon from "@icons/calendar.svg";
-import FacebookIcon from "@icons/social_media/facebook.svg";
-import InstagramIcon from "@icons/social_media/instagram.svg";
-import LinkedInIcon from "@icons/social_media/linkedin.svg";
-import Link from "next/link";
-import { Button } from "primereact/button";
-import { useTranslation } from "react-i18next";
-import { useLayoutStore } from "@/shared/store/layout";
-import "./styles.css";
+import './styles.css';
+
+import { useTranslation } from 'react-i18next';
+import { useLayoutStore } from '@/shared/store/layout';
 
 type Props = {
   className?: string;
 };
 
-export default function Footer({ className = "" }: Props) {
+export default function Footer({ className = '' }: Props) {
   const { t } = useTranslation();
   const isFooterVisible = useLayoutStore((state) => state.isFooterVisible);
 
@@ -23,76 +18,9 @@ export default function Footer({ className = "" }: Props) {
   }
 
   return (
-    <footer className={`footer ${className}`} id="contacto">
-      <div className="footer__container">
-        {/* Hero Section */}
-        <div className="footer__hero">
-          <div className="footer__hero-content">
-            <h2 className="footer__hero-title">{t('footer.hero.title')}</h2>
-            <p className="footer__hero-subtitle">{t('footer.hero.subtitle')}</p>
-            <Button className="footer__hero__button">
-              <CalendarIcon style={{ width: 30, height: 30, color: "white" }} />
-              {t('footer.hero.button')}
-            </Button>
-          </div>
-          <div className="footer__hero-description">
-            <p>{t('footer.hero.description1')}</p>
-            <p>{t('footer.hero.description2')}</p>
-          </div>
-        </div>
-
-        {/* Links Section */}
-        <div className="footer__links">
-          <div className="footer__links-section">
-            <h3 className="footer__links-title">{t('footer.sections.navigation')}</h3>
-            <ul className="footer__links-list">
-              <li>
-                <Link href="/blog" className="footer__links-item">
-                  {t('navigation.blog')}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="footer__links-section">
-            <h3 className="footer__links-title">{t('footer.sections.connect')}</h3>
-            <ul className="footer__links-list">
-              <li>
-                <a href="#" className="footer__links-item">
-                  <FacebookIcon style={{ width: "20px", height: "20px" }} />{" "}
-                  {t('footer.social.facebook')}
-                </a>
-              </li>
-              <li>
-                <a href="#" className="footer__links-item">
-                  <InstagramIcon style={{ width: "20px", height: "20px", color: "white" }} />{" "}
-                  {t('footer.social.instagram')}
-                </a>
-              </li>
-              <li>
-                <a href="#" className="footer__links-item">
-                  <LinkedInIcon style={{ width: "20px", height: "20px" }} />
-                  {t('footer.social.linkedin')}
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="footer__links-section">
-            <h3 className="footer__links-title">{t('footer.sections.contact')}</h3>
-            <div className="footer__contact-info">
-              <p className="footer__contact-email">{t('footer.contact.email')}</p>
-              <p className="footer__contact-location">{t('footer.contact.location')}</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Copyright */}
-        <div className="footer__copyright">
-          <p>{t('footer.copyright.design')}</p>
-          <p>{t('footer.copyright.rights')}</p>
-        </div>
-      </div>
+    <footer className={`footer ${className}`}>
+      <span className="footer__design">{t('footer.copyright.design')}</span>
+      <span className="footer__location">{t('footer.contact.location')}</span>
     </footer>
   );
 }

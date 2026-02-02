@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { ReactNode, useEffect, useState } from "react";
-import clsx from "clsx";
-import dynamic from "next/dynamic";
+import dynamic from 'next/dynamic';
+import { ReactNode, useEffect, useState } from 'react';
+import clsx from 'clsx';
 
-const Header = dynamic(() => import("@/shared/components/layouts/Header"), { ssr: false });
-const Footer = dynamic(() => import("@/shared/components/layouts/Footer"), { ssr: false });
+const Header = dynamic(() => import('@/shared/components/layouts/Header'), { ssr: false });
+const Footer = dynamic(() => import('@/shared/components/layouts/Footer'), { ssr: false });
 
 type Props = {
   children: ReactNode;
@@ -19,19 +19,21 @@ export default function MainLayout({ children }: Props) {
       setIsScrolled(window.scrollY > 0);
     };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <div className={clsx("layout")}>
-      <Header isScrolled={isScrolled} />
-      <div
-        className={clsx("layout__content", {
-          "landing_layout__content--scrolled": isScrolled,
-        })}
-      >
-        {children}
+    <div className={clsx('layout')}>
+      <div className="layout__gradient">
+        <Header isScrolled={isScrolled} />
+        <div
+          className={clsx('layout__content', {
+            'landing_layout__content--scrolled': isScrolled,
+          })}
+        >
+          {children}
+        </div>
       </div>
       <Footer />
     </div>

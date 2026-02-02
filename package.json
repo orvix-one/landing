@@ -34,6 +34,8 @@
     "zustand": "^4.5.5"
   },
   "devDependencies": {
+    "husky": "^9",
+    "lint-staged": "^15",
     "@tailwindcss/postcss": "^4",
     "@svgr/webpack": "^8.1.0",
     "@types/node": "^20",

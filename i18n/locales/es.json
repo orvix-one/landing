@@ -2,8 +2,12 @@
   "common": {
     "brand": "Orvix"
   },
+  "hero": {
+    "title": "ORVIX",
+    "subheader": "Descubrimos lo siguiente para automatizar tu estrategia de marketing"
+  },
   "navigation": {
-    "blog": "Blog",
+    "marketingAutomation": "Automatización de marketing",
     "contact": "Contacto"
   },
   "metadata": {
@@ -31,8 +35,8 @@
       "linkedin": "LinkedIn"
     },
     "contact": {
-      "email": "hola@orbis.lat",
-      "location": "Cochabamba, Bolivia"
+      "email": "próximamente",
+      "location": "Santa Cruz, Bolivia"
     },
     "copyright": {
       "design": "Diseñado por Orvix",
