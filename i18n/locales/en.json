@@ -11,6 +11,12 @@
     "contact": "Contact"
   },
   "orbital": {
+    "core": {
+      "ordinalLabel": "CENTER",
+      "titleLine1": "BRAND &",
+      "titleLine2": "STRATEGY",
+      "description": "The core of your marketing: your company's values and principles, target audience, content pillars and brand profile."
+    },
     "coreTooltip": "Your brand & strategy foundation",
     "learnMore": "Learn more",
     "nodes": {

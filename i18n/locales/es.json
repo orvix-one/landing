@@ -11,6 +11,12 @@
     "contact": "Contacto"
   },
   "orbital": {
+    "core": {
+      "ordinalLabel": "CENTRO",
+      "titleLine1": "MARCA y",
+      "titleLine2": "ESTRATEGIA",
+      "description": "El núcleo de tu marketing: los valores y principios de tu empresa, audiencia objetivo, pilares de contenido y perfil de marca."
+    },
     "coreTooltip": "Tu marca y estrategia como base",
     "learnMore": "Saber más",
     "nodes": {
@@ -27,7 +33,7 @@
         "description": "Narrativas y textos convincentes creados por IA, pulidos con creatividad humana."
       },
       "assets": {
-        "title": "Creación de Assets",
+        "title": "Creación de Contenido",
         "description": "Generación automatizada de gráficos, imágenes y contenido visual a escala."
       },
       "video": {

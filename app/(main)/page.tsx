@@ -20,7 +20,11 @@ export default function MainIndex() {
       </section>
 
       <section className="home-cta" aria-label="Call to action">
-        <Button className="home-cta__button" outlined>
+        <Button
+          className="home-cta__button"
+          outlined
+          onClick={() => window.open('https://wa.me/59165510510', '_blank', 'noopener,noreferrer')}
+        >
           <CalendarIcon style={{ width: 30, height: 30, color: 'white' }} />
           {t('footer.hero.button')}
         </Button>

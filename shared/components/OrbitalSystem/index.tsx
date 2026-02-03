@@ -9,24 +9,21 @@ type AutomationLevel = 'full' | 'ai-human' | 'human';
 
 interface OrbitalNode {
   id: string;
-  orbit: 1 | 2 | 3;
-  position: number; // Clock position (1-12)
+  orbit: 1 | 2; // 1 = current (assets), 2 = what's next
+  position: number; // Clock position (1-12) for angle
   automationLevel: AutomationLevel;
 }
 
+const ORBIT_RADII = { 1: 200, 2: 280 } as const;
+
+// Orbit 1 = current work (assets). Orbit 2 = what's next. Sorted: orbit 1 first, then orbit 2 by clock position (12→1→2→…).
 const orbitalNodes: OrbitalNode[] = [
-  // Orbit 1 - Planning (Closest)
-  { id: 'calendar', orbit: 1, position: 12, automationLevel: 'ai-human' },
-
-  // Orbit 2 - Creation (Middle)
+  { id: 'calendar', orbit: 2, position: 12, automationLevel: 'ai-human' },
   { id: 'brainstorming', orbit: 2, position: 2, automationLevel: 'ai-human' },
-  { id: 'copywriting', orbit: 2, position: 5, automationLevel: 'ai-human' },
-  { id: 'assets', orbit: 2, position: 8, automationLevel: 'full' },
-  { id: 'video', orbit: 2, position: 10, automationLevel: 'human' },
-
-  // Orbit 3 - Execution (Outer)
-  { id: 'scheduling', orbit: 3, position: 3, automationLevel: 'full' },
-  { id: 'performance', orbit: 3, position: 9, automationLevel: 'human' },
+  { id: 'copywriting', orbit: 2, position: 4, automationLevel: 'ai-human' },
+  { id: 'assets', orbit: 1, position: 6, automationLevel: 'full' },
+  { id: 'scheduling', orbit: 2, position: 8, automationLevel: 'full' },
+  { id: 'performance', orbit: 2, position: 10, automationLevel: 'ai-human' },
 ];
 
 const automationColors: Record<AutomationLevel, string> = {
@@ -41,10 +38,9 @@ const automationLabels: Record<AutomationLevel, { en: string; es: string }> = {
   human: { en: 'Human-driven', es: 'Dirigido por humanos' },
 };
 
-// Convert clock position (1-12) to angle in degrees
-function clockToAngle(position: number): number {
-  // 12 o'clock = -90 degrees (top), then clockwise
-  return (position - 3) * 30;
+// Clock position (1–12) → angle in degrees. 12 = top (270°), 3 = right (0°), 6 = bottom (90°), 9 = left (180°). 30° per hour.
+function clockToAngleDeg(position: number): number {
+  return (((position * 30 - 90) % 360) + 360) % 360;
 }
 
 export function OrbitalSystem() {
@@ -61,12 +57,9 @@ export function OrbitalSystem() {
 
     checkMobile();
     window.addEventListener('resize', checkMobile);
-
-    // Trigger load animation
     const timer = setTimeout(() => setIsLoaded(true), 100);
-
-    // Mark animations as complete after all nodes have appeared
-    const maxDelay = 800 + 2 * 400 + (12 / 12) * 200 + 800; // ~2800ms
+    const nodeCount = orbitalNodes.length;
+    const maxDelay = 400 + (nodeCount - 1) * 120 + 800;
     const completeTimer = setTimeout(() => setAnimationsComplete(true), maxDelay);
 
     return () => {
@@ -80,25 +73,16 @@ export function OrbitalSystem() {
     setActiveNode(nodeId);
   }, []);
 
-  const getOrbitRadius = (orbit: 1 | 2 | 3): number => {
-    const radii = { 1: 170, 2: 270, 3: 370 };
-    return radii[orbit];
-  };
-
   const getNodePosition = (node: OrbitalNode) => {
-    const angle = clockToAngle(node.position);
-    const radius = getOrbitRadius(node.orbit);
-    const x = Math.cos((angle * Math.PI) / 180) * radius;
-    const y = Math.sin((angle * Math.PI) / 180) * radius;
+    const angleDeg = clockToAngleDeg(node.position);
+    const angleRad = (angleDeg * Math.PI) / 180;
+    const radius = ORBIT_RADII[node.orbit];
+    const x = Math.cos(angleRad) * radius;
+    const y = Math.sin(angleRad) * radius;
     return { x, y };
   };
 
-  const getAnimationDelay = (node: OrbitalNode): number => {
-    const baseDelay = 800;
-    const orbitDelay = (node.orbit - 1) * 400;
-    const positionDelay = (node.position / 12) * 200;
-    return baseDelay + orbitDelay + positionDelay;
-  };
+  const getAnimationDelay = (index: number) => 400 + index * 120;
 
   const currentLang = i18n.language?.startsWith('es') ? 'es' : 'en';
 
@@ -106,24 +90,25 @@ export function OrbitalSystem() {
     // Mobile: Stacked vertical view
     return (
       <div className="orbital-mobile">
-        {/* Core */}
         <div className="orbital-mobile__core">
           <div className="orbital-mobile__core-inner">
-            <span className="orbital-mobile__core-label">MARCA y</span>
-            <span className="orbital-mobile__core-label">ESTRATEGIA</span>
+            <span className="orbital-mobile__core-ordinal">{t('orbital.core.ordinalLabel')}</span>
+            <span className="orbital-mobile__core-label">{t('orbital.core.titleLine1')}</span>
+            <span className="orbital-mobile__core-label">{t('orbital.core.titleLine2')}</span>
           </div>
         </div>
 
-        {/* Nodes as cards */}
+        {/* Nodes as cards - same list order */}
         <div className="orbital-mobile__nodes">
-          {orbitalNodes.map((node) => (
+          {orbitalNodes.map((node, index) => (
             <div
               key={node.id}
-              className="orbital-mobile__card"
+              className={`orbital-mobile__card orbital-mobile__card--orbit-${node.orbit}`}
               style={
                 { '--node-color': automationColors[node.automationLevel] } as React.CSSProperties
               }
             >
+              <span className="orbital-mobile__card-ordinal">#{index + 1}</span>
               <h3 className="orbital-mobile__card-title">{t(`orbital.nodes.${node.id}.title`)}</h3>
               <p className="orbital-mobile__card-description">
                 {t(`orbital.nodes.${node.id}.description`)}
@@ -145,34 +130,40 @@ export function OrbitalSystem() {
 
   return (
     <div className="orbital-system">
-      {/* Orbit rings */}
+      {/* Orbit rings: 1 = current (assets), 2 = what's next */}
       <svg className="orbital-system__rings" viewBox="-430 -430 860 860">
-        <circle className="orbital-ring" cx="0" cy="0" r="170" />
-        <circle className="orbital-ring" cx="0" cy="0" r="270" />
-        <circle className="orbital-ring" cx="0" cy="0" r="370" />
+        <circle className="orbital-ring orbital-ring--1" cx="0" cy="0" r={ORBIT_RADII[1]} />
+        <circle className="orbital-ring orbital-ring--2" cx="0" cy="0" r={ORBIT_RADII[2]} />
       </svg>
 
-      {/* Core sphere */}
+      {/* Core sphere - hover reveals description like orbit node cards */}
       <div className="orbital-core">
         <div className="orbital-core__inner">
-          <span className="orbital-core__label">MARCA · ESTRATEGIA</span>
+          <div className="orbital-core__content">
+            <span className="orbital-core__ordinal">{t('orbital.core.ordinalLabel')}</span>
+            <span className="orbital-core__label">{t('orbital.core.titleLine1')}</span>
+            <span className="orbital-core__label">{t('orbital.core.titleLine2')}</span>
+          </div>
+          <div className="orbital-core__card">
+            <p className="orbital-core__card-text">{t('orbital.core.description')}</p>
+          </div>
         </div>
         <div className="orbital-core__glow" />
       </div>
 
-      {/* Orbital nodes */}
-      {orbitalNodes.map((node) => {
+      {/* Orbital nodes - appear in list order */}
+      {orbitalNodes.map((node, index) => {
         const { x, y } = getNodePosition(node);
-        const delay = getAnimationDelay(node);
+        const delay = getAnimationDelay(index);
         const isActive = activeNode === node.id;
         const isFaded = activeNode !== null && !isActive;
-        // Cards appear on left for nodes on left side of orbit (positions 7-11)
         const isLeftSide = node.position >= 7 && node.position <= 11;
+        const ordinal = index + 1;
 
         return (
           <div
             key={node.id}
-            className={`orbital-node ${isLoaded ? 'orbital-node--visible' : ''} ${animationsComplete ? 'orbital-node--ready' : ''} ${isActive ? 'orbital-node--active' : ''} ${isFaded ? 'orbital-node--faded' : ''}`}
+            className={`orbital-node orbital-node--orbit-${node.orbit} ${isLoaded ? 'orbital-node--visible' : ''} ${animationsComplete ? 'orbital-node--ready' : ''} ${isActive ? 'orbital-node--active' : ''} ${isFaded ? 'orbital-node--faded' : ''}`}
             style={
               {
                 '--x': `${x}px`,
@@ -185,10 +176,10 @@ export function OrbitalSystem() {
             onMouseLeave={() => handleNodeHover(null)}
           >
             <div className="orbital-node__badge">
+              <span className="orbital-node__ordinal">#{ordinal}</span>
               <span className="orbital-node__title">{t(`orbital.nodes.${node.id}.title`)}</span>
             </div>
 
-            {/* Detail card */}
             <div
               className={`orbital-node__card ${isLeftSide ? 'orbital-node__card--left' : ''} ${isActive ? 'visible' : ''}`}
             >
