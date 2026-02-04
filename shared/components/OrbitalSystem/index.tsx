@@ -18,10 +18,12 @@ const ORBIT_RADII = { 1: 200, 2: 280 } as const;
 
 // Orbit 1 = current work (assets). Orbit 2 = what's next. Sorted: orbit 1 first, then orbit 2 by clock position (12→1→2→…).
 const orbitalNodes: OrbitalNode[] = [
-  { id: 'calendar', orbit: 2, position: 12, automationLevel: 'ai-human' },
-  { id: 'brainstorming', orbit: 2, position: 2, automationLevel: 'ai-human' },
-  { id: 'copywriting', orbit: 2, position: 4, automationLevel: 'ai-human' },
-  { id: 'assets', orbit: 1, position: 6, automationLevel: 'full' },
+  // { id: 'calendar', orbit: 2, position: 12, automationLevel: 'ai-human' },
+  { id: 'market-analysis', orbit: 1, position: 12, automationLevel: 'full' },
+  { id: 'brainstorming', orbit: 1, position: 2, automationLevel: 'ai-human' },
+  { id: 'copywriting', orbit: 2, position: 3, automationLevel: 'ai-human' },
+  { id: 'assets', orbit: 1, position: 5, automationLevel: 'full' },
+  { id: 'video', orbit: 2, position: 7, automationLevel: 'human' },
   { id: 'scheduling', orbit: 2, position: 8, automationLevel: 'full' },
   { id: 'performance', orbit: 2, position: 10, automationLevel: 'ai-human' },
 ];

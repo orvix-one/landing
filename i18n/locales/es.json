@@ -4,7 +4,7 @@
   },
   "hero": {
     "title": "ORVIX",
-    "subheader": "Descubrimos lo siguiente para automatizar tu estrategia de marketing"
+    "subheader": "Inteligencia que asiste tu estrategia de marketing"
   },
   "navigation": {
     "marketingAutomation": "Automatización de marketing",
@@ -24,6 +24,10 @@
         "title": "Planificación de Calendario",
         "description": "Planificación potenciada por IA con programación estratégica basada en insights de tu audiencia."
       },
+      "market-analysis": {
+        "title": "Análisis de Mercado",
+        "description": "Análisis de mercado con IA para identificar oportunidades y amenazas."
+      },
       "brainstorming": {
         "title": "Lluvia de Ideas",
         "description": "Genera conceptos creativos con asistencia de IA, refinados por la experiencia de tu equipo."
@@ -33,7 +37,7 @@
         "description": "Narrativas y textos convincentes creados por IA, pulidos con creatividad humana."
       },
       "assets": {
-        "title": "Creación de Contenido",
+        "title": "Generación de Contenido",
         "description": "Generación automatizada de gráficos, imágenes y contenido visual a escala."
       },
       "video": {

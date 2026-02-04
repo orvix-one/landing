@@ -4,7 +4,7 @@
   },
   "hero": {
     "title": "ORVIX",
-    "subheader": "We discover what's next to automate your marketing strategy"
+    "subheader": "Intelligence that assists your marketing strategy"
   },
   "navigation": {
     "marketingAutomation": "Marketing automation",
@@ -23,6 +23,10 @@
       "calendar": {
         "title": "Content Calendar Planning",
         "description": "AI-powered planning with strategic scheduling based on your audience insights."
+      },
+      "market-analysis": {
+        "title": "Market Analysis",
+        "description": "Market analysis, trends, competition, opportunities and threats."
       },
       "brainstorming": {
         "title": "Idea Brainstorming",
