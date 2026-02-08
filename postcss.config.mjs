@@ -18,6 +18,7 @@ const config = {
         return path.resolve(basedir, id);
       },
     },
+    "postcss-mixins": {},
     "postcss-media-minmax": {},
     "postcss-nested": {},
     "postcss-preset-env": {

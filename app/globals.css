@@ -3,7 +3,6 @@
 @import "@postcss/_theme.css";
 @import "@postcss/_base.css";
 @import "@styles/layout.css";
-@import "@styles/home.css";
 @import "@styles/not-found.css";
 
 :root {

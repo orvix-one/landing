@@ -24,10 +24,12 @@ function NavLinks({ className = '' }: { className?: string }) {
       </Link>
       <Link
         className={clsx('header__nav-link', 'header__nav-link--contact', className)}
-        href="/#contacto"
+        href="https://wa.me/59165510510"
+        target="_blank"
+        rel="noopener noreferrer"
       >
         <CalendarIcon className="header__nav-icon" aria-hidden />
-        {t('navigation.contact')}
+        {t('footer.hero.button')}
       </Link>
       <LanguageSwitcher className="header__lang" />
     </>
