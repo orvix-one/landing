@@ -60,6 +60,16 @@
       "description": "Discover the latest news and articles about technology, innovation, and development at Orvix."
     }
   },
+  "waitingList": {
+    "title": "Join the waiting list",
+    "subtitle": "Get early access and free trials.",
+    "placeholderEmail": "Email",
+    "placeholderWhatsApp": "WhatsApp",
+    "submit": "Join",
+    "success": "You're already on the list, we'll be in touch.",
+    "error": "Something went wrong. Please try again.",
+    "errorAtLeastOne": "Please enter your email or WhatsApp number."
+  },
   "footer": {
     "hero": {
       "title": "Let's talk about your project",

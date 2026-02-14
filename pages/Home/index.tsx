@@ -2,10 +2,9 @@
 
 import './styles.css';
 
-import CalendarIcon from '@icons/calendar.svg';
-import { Button } from 'primereact/button';
 import { useTranslation } from 'react-i18next';
 import { OrbitalSystem } from '@/shared/components/OrbitalSystem';
+import { WaitingListForm } from '@/shared/components/WaitingListForm';
 
 type Props = {
   className?: string;
@@ -27,16 +26,7 @@ export default function Home({ className = '' }: Props) {
         </section>
 
         <section className="home-cta" aria-label="Call to action">
-          <Button
-            className="home-cta__button"
-            outlined
-            onClick={() =>
-              window.open('https://wa.me/59165510510', '_blank', 'noopener,noreferrer')
-            }
-          >
-            <CalendarIcon style={{ width: 30, height: 30, color: 'white' }} />
-            {t('footer.hero.button')}
-          </Button>
+          <WaitingListForm />
         </section>
       </main>
     </div>
