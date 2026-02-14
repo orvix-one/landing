@@ -17,7 +17,7 @@ export async function joinWaitingList(contact: {
 
   const payload: WaitingListPayload = {};
   if (email) payload.email = email;
-  if (whatsapp) payload.whatsapp_number = whatsapp;
+  if (whatsapp) payload.whatsapp = whatsapp;
   console.log('payload', payload);
 
   const result = await submitWaitingList(payload);

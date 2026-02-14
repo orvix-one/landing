@@ -8,7 +8,7 @@ const getBaseUrl = () => {
 
 export type WaitingListPayload = {
   email?: string;
-  whatsapp_number?: string;
+  whatsapp?: string;
 };
 
 export async function submitWaitingList(
@@ -16,7 +16,7 @@ export async function submitWaitingList(
 ): Promise<{ ok: boolean; error?: string }> {
   const body = { ...payload };
   if (body.email === '') delete body.email;
-  if (body.whatsapp_number === '') delete body.whatsapp_number;
+  if (body.whatsapp === '') delete body.whatsapp;
 
   const baseUrl = getBaseUrl();
   const res = await fetch(`${baseUrl}/api/public/waiting-list`, {
