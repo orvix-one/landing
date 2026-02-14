@@ -49,5 +49,6 @@
     "postcss-nested": "^6.2.0",
     "postcss-preset-env": "^10.3.1",
     "typescript": "^5"
-  }
+  },
+  "packageManager": "pnpm@9.14.2"
 }

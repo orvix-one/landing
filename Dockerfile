@@ -7,6 +7,7 @@ RUN corepack enable
 FROM base AS builder
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
+RUN corepack prepare pnpm@9 --activate
 ENV HUSKY=0
 RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY . .
