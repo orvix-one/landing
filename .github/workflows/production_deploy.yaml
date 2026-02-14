@@ -40,6 +40,7 @@ jobs:
           tags: "${{ env.GAR_LOCATION }}/${{ env.PROJECT_ID }}/${{ env.REPO_NAME }}/${{ env.APP_NAME }}:${{ github.sha }}"
           build-args: |
             NODE_ENV=production
+            ORVIX_BASE_URL=https://api.orvix.one
             
 
   deploy:
@@ -66,6 +67,7 @@ jobs:
           revision_traffic: "LATEST=100"
           env_vars: |
             NODE_ENV=production
+            ORVIX_BASE_URL=https://api.orvix.one
             
 
       - name: Health Check

@@ -11,6 +11,11 @@ ENV HUSKY=0
 RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY . .
 
+ARG NODE_ENV=production
+ARG ORVIX_BASE_URL
+ENV NODE_ENV=$NODE_ENV
+ENV ORVIX_BASE_URL=$ORVIX_BASE_URL
+
 ENV NEXT_DISABLE_TURBOPACK=1
 RUN pnpm exec next build --webpack
 
