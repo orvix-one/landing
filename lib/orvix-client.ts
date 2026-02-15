@@ -19,7 +19,7 @@ export async function submitWaitingList(
   if (body.whatsapp === '') delete body.whatsapp;
 
   const baseUrl = getBaseUrl();
-  const res = await fetch(`${baseUrl}/api/public/waiting-list`, {
+  const res = await fetch(`${baseUrl}/public/waiting-list`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),

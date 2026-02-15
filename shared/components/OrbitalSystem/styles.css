@@ -210,7 +210,7 @@
 
 @keyframes nodeAppear {
   0% {
-    transform: translate(-50%, -50%) rotate(var(--angle)) translateX(0) scale(0);
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateX(var(--radius)) scale(0);
     opacity: 0;
   }
   50% {
@@ -247,6 +247,7 @@
 
 .orbital-node__content {
   animation: none;
+  transform: rotate(calc(-1 * var(--angle)));
 }
 
 .orbital-node--ready .orbital-node__content {
