@@ -75,15 +75,6 @@ export function OrbitalSystem() {
     setActiveNode(nodeId);
   }, []);
 
-  const getNodePosition = (node: OrbitalNode) => {
-    const angleDeg = clockToAngleDeg(node.position);
-    const angleRad = (angleDeg * Math.PI) / 180;
-    const radius = ORBIT_RADII[node.orbit];
-    const x = Math.cos(angleRad) * radius;
-    const y = Math.sin(angleRad) * radius;
-    return { x, y };
-  };
-
   const getAnimationDelay = (index: number) => 400 + index * 120;
 
   const currentLang = i18n.language?.startsWith('es') ? 'es' : 'en';
@@ -155,7 +146,8 @@ export function OrbitalSystem() {
 
       {/* Orbital nodes - appear in list order */}
       {orbitalNodes.map((node, index) => {
-        const { x, y } = getNodePosition(node);
+        const angle = clockToAngleDeg(node.position);
+        const radius = ORBIT_RADII[node.orbit];
         const delay = getAnimationDelay(index);
         const isActive = activeNode === node.id;
         const isFaded = activeNode !== null && !isActive;
@@ -168,34 +160,37 @@ export function OrbitalSystem() {
             className={`orbital-node orbital-node--orbit-${node.orbit} ${isLoaded ? 'orbital-node--visible' : ''} ${animationsComplete ? 'orbital-node--ready' : ''} ${isActive ? 'orbital-node--active' : ''} ${isFaded ? 'orbital-node--faded' : ''}`}
             style={
               {
-                '--x': `${x}px`,
-                '--y': `${y}px`,
+                '--angle': `${angle}deg`,
+                '--radius': `${radius}px`,
                 '--delay': `${delay}ms`,
                 '--node-color': automationColors[node.automationLevel],
+                '--orbit-duration': '120s',
               } as React.CSSProperties
             }
             onMouseEnter={() => handleNodeHover(node.id)}
             onMouseLeave={() => handleNodeHover(null)}
           >
-            <div className="orbital-node__badge">
-              <span className="orbital-node__ordinal">#{ordinal}</span>
-              <span className="orbital-node__title">{t(`orbital.nodes.${node.id}.title`)}</span>
-            </div>
+            <div className="orbital-node__content">
+              <div className="orbital-node__badge">
+                <span className="orbital-node__ordinal">#{ordinal}</span>
+                <span className="orbital-node__title">{t(`orbital.nodes.${node.id}.title`)}</span>
+              </div>
 
-            <div
-              className={`orbital-node__card ${isLeftSide ? 'orbital-node__card--left' : ''} ${isActive ? 'visible' : ''}`}
-            >
-              <h4 className="orbital-node__card-title">{t(`orbital.nodes.${node.id}.title`)}</h4>
-              <p className="orbital-node__card-description">
-                {t(`orbital.nodes.${node.id}.description`)}
-              </p>
-              <div className="orbital-node__card-automation">
-                <span
-                  className="orbital-node__card-badge"
-                  style={{ backgroundColor: automationColors[node.automationLevel] }}
-                >
-                  {automationLabels[node.automationLevel][currentLang]}
-                </span>
+              <div
+                className={`orbital-node__card ${isLeftSide ? 'orbital-node__card--left' : ''} ${isActive ? 'visible' : ''}`}
+              >
+                <h4 className="orbital-node__card-title">{t(`orbital.nodes.${node.id}.title`)}</h4>
+                <p className="orbital-node__card-description">
+                  {t(`orbital.nodes.${node.id}.description`)}
+                </p>
+                <div className="orbital-node__card-automation">
+                  <span
+                    className="orbital-node__card-badge"
+                    style={{ backgroundColor: automationColors[node.automationLevel] }}
+                  >
+                    {automationLabels[node.automationLevel][currentLang]}
+                  </span>
+                </div>
               </div>
             </div>
           </div>

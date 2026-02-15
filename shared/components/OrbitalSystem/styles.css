@@ -197,7 +197,8 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%) translate(0, 0) scale(0);
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateX(0) scale(0);
+  transform-origin: center;
   z-index: 5;
   opacity: 0;
 }
@@ -209,22 +210,21 @@
 
 @keyframes nodeAppear {
   0% {
-    transform: translate(-50%, -50%) translate(0, 0) scale(0);
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateX(0) scale(0);
     opacity: 0;
   }
   50% {
     opacity: 1;
   }
   100% {
-    transform: translate(-50%, -50%) translate(var(--x), var(--y)) scale(1);
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateX(var(--radius)) scale(1);
     opacity: 1;
   }
 }
 
 /* After all animations complete, enable smooth transitions */
 .orbital-node--ready {
-  animation: none !important;
-  transform: translate(-50%, -50%) translate(var(--x), var(--y)) scale(1);
+  animation: orbitSpin var(--orbit-duration, 48s) linear infinite;
   opacity: 1;
   transition: opacity 0.3s ease;
 }
@@ -243,6 +243,33 @@
 
 .orbital-node--faded {
   opacity: 0.5;
+}
+
+.orbital-node__content {
+  animation: none;
+}
+
+.orbital-node--ready .orbital-node__content {
+  animation: orbitCounterSpin var(--orbit-duration, 48s) linear infinite;
+}
+
+@keyframes orbitSpin {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateX(var(--radius)) scale(1);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(calc(var(--angle) + 360deg)) translateX(var(--radius))
+      scale(1);
+  }
+}
+
+@keyframes orbitCounterSpin {
+  0% {
+    transform: rotate(calc(-1 * var(--angle)));
+  }
+  100% {
+    transform: rotate(calc(-1 * (var(--angle) + 360deg)));
+  }
 }
 
 /* Node Badge - orbit 1 (current) slightly bigger, orbit 2 (what's next) slightly smaller */
@@ -552,5 +579,17 @@
   .orbital-mobile__core-inner {
     width: 120px;
     height: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbital-node--ready {
+    animation: none;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateX(var(--radius)) scale(1);
+  }
+
+  .orbital-node--ready .orbital-node__content {
+    animation: none;
+    transform: none;
   }
 }
