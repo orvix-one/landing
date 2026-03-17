@@ -1,17 +1,19 @@
 {
-  "common": {
-    "brand": "Orvix"
+  "navigation": {
+    "problem": "Problema",
+    "solution": "Solución"
   },
   "hero": {
     "title": "ORVIX",
     "subheader": "El agente de marketing inteligente para tu marca",
     "cta": "Quiero acceso anticipado"
   },
-  "navigation": {
-    "marketingAutomation": "Automatización de marketing",
-    "problem": "Problema",
-    "solution": "Solución",
-    "contact": "Contacto"
+  "problem": {
+    "eyebrow": "EL VERDADERO PROBLEMA",
+    "headlineLine1": "Sigues publicando.",
+    "headlineLine2": "Y aún se siente como adivinar.",
+    "bodyLine1": "Haces el trabajo duro, pero igual se siente pesado y sin resultados.",
+    "bodyLine2": "Inviertes horas en contenido, y las métricas dejan más duda que dirección."
   },
   "orbital": {
     "eyebrow": "Tu marca es el centro",
@@ -21,13 +23,7 @@
       "titleLine2": "ESTRATEGIA",
       "description": "El núcleo de tu marketing: los valores y principios de tu empresa, audiencia objetivo, pilares de contenido y perfil de marca."
     },
-    "coreTooltip": "Tu marca y estrategia como base",
-    "learnMore": "Saber más",
     "nodes": {
-      "calendar": {
-        "title": "Planificación de Calendario",
-        "description": "Planificación potenciada por IA con programación estratégica basada en insights de tu audiencia."
-      },
       "market-analysis": {
         "title": "Análisis de Mercado",
         "description": "Análisis de mercado con IA para identificar oportunidades y amenazas."
@@ -58,22 +54,10 @@
       }
     }
   },
-  "problem": {
-    "eyebrow": "EL VERDADERO PROBLEMA",
-    "headlineLine1": "Sigues publicando.",
-    "headlineLine2": "Y aún se siente como adivinar.",
-    "bodyLine1": "Haces el trabajo duro, pero igual se siente pesado y sin claridad.",
-    "bodyLine2": "Inviertes horas en contenido, y las métricas solo dejan más duda que dirección."
-  },
-  "metadata": {
-    "blog": {
-      "title": "BlogES - Orvix",
-      "description": "Descubre las últimas noticias y artículos sobre tecnología, innovación y desarrollo en Orvix."
-    }
-  },
   "waitingList": {
     "eyebrow": "Lista de espera",
     "title": "Obtén acceso gratuito cuando lancemos.",
+    "subtitle": "Déjanos tu correo y/o WhatsApp. Solo enviaremos lo que necesitas.",
     "placeholderEmail": "Email",
     "placeholderWhatsApp": "WhatsApp",
     "submit": "Obtener acceso",
@@ -82,30 +66,11 @@
     "errorAtLeastOne": "Ingresa tu email o número de WhatsApp."
   },
   "footer": {
-    "hero": {
-      "title": "Hablemos de tu proyecto",
-      "subtitle": "Estamos listos para ayudarte.",
-      "button": "Agenda una llamada",
-      "description1": "Cuéntanos qué necesitas y te respondemos rápido.",
-      "description2": "Trabajamos con equipos y empresas de todos los tamaños."
-    },
-    "sections": {
-      "navigation": "Navegación",
-      "connect": "Conecta",
-      "contact": "Contacto"
-    },
-    "social": {
-      "facebook": "Facebook",
-      "instagram": "Instagram",
-      "linkedin": "LinkedIn"
+    "copyright": {
+      "design": "Diseñado por Orvix"
     },
     "contact": {
-      "email": "próximamente",
       "location": "Santa Cruz, Bolivia"
-    },
-    "copyright": {
-      "design": "Diseñado por Orvix",
-      "rights": "Todos los derechos reservados."
     }
   }
 }

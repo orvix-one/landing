@@ -54,7 +54,7 @@ export default function Header({ className = '', isScrolled }: Props) {
   return (
     <div className={clsx('header', 'header--minimal', className)}>
       <div className="header__container">
-        <Link className="header__logo-link" href="/" aria-label={t('common.brand')}>
+        <Link className="header__logo-link" href="/" aria-label="Orvix">
           <Image
             src="/logo-mark-white.svg"
             alt=""

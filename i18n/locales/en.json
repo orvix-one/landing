@@ -1,17 +1,19 @@
 {
-  "common": {
-    "brand": "Orvix"
+  "navigation": {
+    "problem": "Problem",
+    "solution": "Solution"
   },
   "hero": {
     "title": "ORVIX",
-    "subheader": "Intelligence that assists your marketing strategy",
+    "subheader": "Your Brand's Intelligent Marketing Agent",
     "cta": "I want early access"
   },
-  "navigation": {
-    "marketingAutomation": "Marketing automation",
-    "problem": "Problem",
-    "solution": "Solution",
-    "contact": "Contact"
+  "problem": {
+    "eyebrow": "THE REAL PROBLEM",
+    "headlineLine1": "You keep posting.",
+    "headlineLine2": "It still feels like guesswork.",
+    "bodyLine1": "You are doing the work, but it still feels heavy and unclear.",
+    "bodyLine2": "Hours go into content, and the numbers only leave more doubt than direction."
   },
   "orbital": {
     "eyebrow": "You brand is the center",
@@ -21,13 +23,7 @@
       "titleLine2": "STRATEGY",
       "description": "The core of your marketing: your company's values and principles, target audience, content pillars and brand profile."
     },
-    "coreTooltip": "Your brand & strategy foundation",
-    "learnMore": "Learn more",
     "nodes": {
-      "calendar": {
-        "title": "Content Calendar Planning",
-        "description": "AI-powered planning with strategic scheduling based on your audience insights."
-      },
       "market-analysis": {
         "title": "Market Analysis",
         "description": "Market analysis, trends, competition, opportunities and threats."
@@ -58,22 +54,10 @@
       }
     }
   },
-  "problem": {
-    "eyebrow": "THE REAL PROBLEM",
-    "headlineLine1": "You keep posting.",
-    "headlineLine2": "It still feels like guesswork.",
-    "bodyLine1": "You are doing the work, but it still feels heavy and unclear.",
-    "bodyLine2": "Hours go into content, and the numbers only leave more doubt than direction."
-  },
-  "metadata": {
-    "blog": {
-      "title": "BlogEN - Orvix",
-      "description": "Discover the latest news and articles about technology, innovation, and development at Orvix."
-    }
-  },
   "waitingList": {
     "eyebrow": "EARLY ACCESS",
     "title": "Get on the Orvix waitlist.",
+    "subtitle": "Add your email, WhatsApp, or both so we can reach you.",
     "placeholderEmail": "Email",
     "placeholderWhatsApp": "WhatsApp",
     "submit": "Get early access",
@@ -82,30 +66,11 @@
     "errorAtLeastOne": "Please enter your email or WhatsApp number."
   },
   "footer": {
-    "hero": {
-      "title": "Let's talk about your project",
-      "subtitle": "We're ready to help.",
-      "button": "Schedule a call",
-      "description1": "Tell us what you need and we'll reply quickly.",
-      "description2": "We work with teams and companies of all sizes."
-    },
-    "sections": {
-      "navigation": "Navigation",
-      "connect": "Connect",
-      "contact": "Contact"
-    },
-    "social": {
-      "facebook": "Facebook",
-      "instagram": "Instagram",
-      "linkedin": "LinkedIn"
+    "copyright": {
+      "design": "Designed by Orvix"
     },
     "contact": {
-      "email": "coming soon",
       "location": "Santa Cruz, Bolivia"
-    },
-    "copyright": {
-      "design": "Designed by Orvix",
-      "rights": "All rights reserved."
     }
   }
 }

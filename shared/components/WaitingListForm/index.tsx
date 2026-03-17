@@ -39,6 +39,7 @@ export function WaitingListForm() {
     <section className="waiting-list" aria-label={t('waitingList.title')}>
       <p className="waiting-list__eyebrow">{t('waitingList.eyebrow')}</p>
       <h2 className="waiting-list__title">{t('waitingList.title')}</h2>
+      <p className="waiting-list__subtitle">{t('waitingList.subtitle')}</p>
       <form className="waiting-list__form" onSubmit={handleSubmit}>
         <input
           type="email"
