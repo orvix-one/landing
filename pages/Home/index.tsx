@@ -1,9 +1,10 @@
 'use client';
 
 import './styles.css';
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { OrbitalSystem } from '@/shared/components/OrbitalSystem';
+import { Solution } from '@/shared/components/Solution';
 import { WaitingListForm } from '@/shared/components/WaitingListForm';
 
 type Props = {
@@ -13,25 +14,6 @@ type Props = {
 export default function Home({ className = '' }: Props) {
   const { t } = useTranslation();
   const problemRef = useRef<HTMLElement | null>(null);
-  const [problemVisible, setProblemVisible] = useState(false);
-
-  useEffect(() => {
-    if (!problemRef.current) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setProblemVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(problemRef.current);
-
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <div className={`home ${className}`.trim()}>
@@ -47,7 +29,7 @@ export default function Home({ className = '' }: Props) {
         <section
           ref={problemRef}
           id="problem"
-          className={`home-problem fade-in-up ${problemVisible ? 'fade-in-up--visible' : ''}`.trim()}
+          className="home-problem"
           aria-label={t('problem.eyebrow')}
         >
           <div className="home-problem__inner">
@@ -63,8 +45,14 @@ export default function Home({ className = '' }: Props) {
           </div>
         </section>
 
-        <section id="solution" className="home-orbital" aria-label="Marketing Automation Process">
+        <section id="solution" className="home-solution" aria-label="Solution">
+          <p className="home-solution__eyebrow">{t('solution.eyebrow')}</p>
+          <Solution />
+        </section>
+
+        <section id="future" className="home-orbital" aria-label="Marketing Automation Process">
           <p className="home-orbital__eyebrow">{t('orbital.eyebrow')}</p>
+          <p className="home-orbital__subheader">{t('orbital.subheader')}</p>
           <OrbitalSystem />
         </section>
 

@@ -33,13 +33,48 @@
   opacity: 0.8;
 }
 
+.waiting-list__views {
+  position: relative;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.waiting-list__view {
+  transition:
+    opacity 0.28s ease-out,
+    transform 0.28s ease-out;
+  transform: translateY(0);
+}
+
+.waiting-list__view--form {
+  opacity: 1;
+}
+
+.waiting-list__view--fff {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.waiting-list--success-mode .waiting-list__view--form {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.waiting-list--success-mode .waiting-list__view--fff {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
 .waiting-list__form {
   display: grid;
   gap: 0.75rem;
   justify-content: center;
   align-items: stretch;
-  max-width: 480px;
-  margin-inline: auto;
   grid-template-columns: 1fr 1fr auto;
 }
 
@@ -88,6 +123,7 @@
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 10px;
   cursor: pointer;
+  text-align: center;
   transition:
     background 0.2s ease,
     color 0.2s ease,
@@ -116,4 +152,57 @@
 
 .waiting-list__message--error {
   color: var(--red-300);
+}
+
+.waiting-list__fff {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.waiting-list__fff-cta {
+  width: 100%;
+  max-width: 350px;
+  padding: 1.1rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(79, 209, 197, 0.16), transparent 55%),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.8));
+  color: rgba(226, 232, 240, 0.98);
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem;
+  transition:
+    background 0.2s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.waiting-list__fff-cta:hover {
+  transform: translateY(-1px);
+  background: rgba(15, 23, 42, 1);
+  border-color: rgba(226, 232, 240, 1);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+}
+
+.waiting-list__fff-cta:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.9);
+}
+
+.waiting-list__fff-cta-label {
+  white-space: nowrap;
+}
+
+@media (max-width: 540px) {
+  .waiting-list__fff-cta {
+    border-radius: 18px;
+  }
 }

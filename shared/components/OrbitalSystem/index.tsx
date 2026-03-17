@@ -22,7 +22,7 @@ const orbitalNodes: OrbitalNode[] = [
   { id: 'market-analysis', orbit: 1, position: 12, automationLevel: 'full' },
   { id: 'brainstorming', orbit: 1, position: 2, automationLevel: 'ai-human' },
   { id: 'copywriting', orbit: 2, position: 3, automationLevel: 'ai-human' },
-  { id: 'assets', orbit: 1, position: 5, automationLevel: 'full' },
+  { id: 'assets', orbit: 2, position: 5, automationLevel: 'full' },
   { id: 'video', orbit: 2, position: 7, automationLevel: 'human' },
   { id: 'scheduling', orbit: 2, position: 8, automationLevel: 'full' },
   { id: 'performance', orbit: 2, position: 10, automationLevel: 'ai-human' },
@@ -85,9 +85,7 @@ export function OrbitalSystem() {
       <div className="orbital-mobile">
         <div className="orbital-mobile__core">
           <div className="orbital-mobile__core-inner">
-            <span className="orbital-mobile__core-ordinal">{t('orbital.core.ordinalLabel')}</span>
-            <span className="orbital-mobile__core-label">{t('orbital.core.titleLine1')}</span>
-            <span className="orbital-mobile__core-label">{t('orbital.core.titleLine2')}</span>
+            <span className="orbital-mobile__core-label">{t('orbital.core.title')}</span>
           </div>
         </div>
 
@@ -133,9 +131,7 @@ export function OrbitalSystem() {
       <div className="orbital-core">
         <div className="orbital-core__inner">
           <div className="orbital-core__content">
-            <span className="orbital-core__ordinal">{t('orbital.core.ordinalLabel')}</span>
-            <span className="orbital-core__label">{t('orbital.core.titleLine1')}</span>
-            <span className="orbital-core__label">{t('orbital.core.titleLine2')}</span>
+            <span className="orbital-core__label">{t('orbital.core.title')}</span>
           </div>
           <div className="orbital-core__card">
             <p className="orbital-core__card-text">{t('orbital.core.description')}</p>

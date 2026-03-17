@@ -1,7 +1,8 @@
 {
   "navigation": {
     "problem": "Problema",
-    "solution": "Solución"
+    "solution": "Solución",
+    "future": "Futuro"
   },
   "hero": {
     "title": "ORVIX",
@@ -15,12 +16,35 @@
     "bodyLine1": "Haces el trabajo duro, pero igual se siente pesado y sin resultados.",
     "bodyLine2": "Inviertes horas en contenido, y las métricas dejan más duda que dirección."
   },
+  "solution": {
+    "eyebrow": "La solución",
+    "steps": {
+      "ariaLabel": "Flujo de solución en tres pasos",
+      "step1": {
+        "label": "PASO 1 - Materia prima",
+        "headline": "Ingresa tu Instagram",
+        "description": "Diseño sin fricción, un solo campo. Solo tu nombre de usuario público de Instagram.",
+        "microDetail": "\u2192 Simplicidad"
+      },
+      "step2": {
+        "label": "PASO 2 \u2014 Inteligencia",
+        "headline": "Análisis agéntico",
+        "description": "El agente experto trabaja en el fondo, escanea y analiza tu marca automáticamente.",
+        "microDetail": "\u2192 Usamos los modelos más avanzados."
+      },
+      "step3": {
+        "label": "PASO 03 - Dirección",
+        "headline": "Recibe tu reporte de marca",
+        "description": "Generamos un reporte completo listo para accionar. Sin adivinar. Solo claridad.",
+        "microDetail": "\u2192 Incluye tus siguientes ideas de contenido"
+      }
+    }
+  },
   "orbital": {
-    "eyebrow": "Tu marca es el centro",
+    "eyebrow": "Tu marca como centro",
+    "subheader": "Construimos para ser el asistente de cobertura 360° para tu negocio.",
     "core": {
-      "ordinalLabel": "CENTRO",
-      "titleLine1": "MARCA y",
-      "titleLine2": "ESTRATEGIA",
+      "title": "TU MARCA",
       "description": "El núcleo de tu marketing: los valores y principios de tu empresa, audiencia objetivo, pilares de contenido y perfil de marca."
     },
     "nodes": {
@@ -63,7 +87,13 @@
     "submit": "Obtener acceso",
     "success": "Ya estás en la lista, te contactaremos.",
     "error": "Algo salió mal. Intenta de nuevo.",
-    "errorAtLeastOne": "Ingresa tu email o número de WhatsApp."
+    "errorAtLeastOne": "Ingresa tu email o número de WhatsApp.",
+    "fff": {
+      "eyebrow": "ACCESO FFF",
+      "title": "Recompensamos a los early adopters. Ya estás dentro.",
+      "subtitle": "Disfruta acceso anticipado a Orvix antes del lanzamiento público.",
+      "buttonLabel": "ABRIR ORVIX"
+    }
   },
   "footer": {
     "copyright": {

@@ -9,8 +9,6 @@ export async function joinWaitingList(contact: {
   const email = contact.email?.trim() ?? '';
   const whatsapp = contact.whatsapp?.trim() ?? '';
 
-  console.log('email', email);
-  console.log('whatsapp', whatsapp);
   if (!email && !whatsapp) {
     return { success: false, error: 'Please enter your email or WhatsApp number.' };
   }
@@ -18,10 +16,8 @@ export async function joinWaitingList(contact: {
   const payload: WaitingListPayload = {};
   if (email) payload.email = email;
   if (whatsapp) payload.whatsapp = whatsapp;
-  console.log('payload', payload);
 
   const result = await submitWaitingList(payload);
-  console.log('result', result);
   if (!result.ok) {
     return { success: false, error: result.error ?? 'Something went wrong.' };
   }
