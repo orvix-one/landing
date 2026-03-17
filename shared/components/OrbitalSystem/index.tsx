@@ -29,9 +29,9 @@ const orbitalNodes: OrbitalNode[] = [
 ];
 
 const automationColors: Record<AutomationLevel, string> = {
-  full: '#4ECDC4',
-  'ai-human': '#9B59B6',
-  human: '#E76F51',
+  full: 'var(--cyan-500)',
+  'ai-human': 'var(--support-violet)',
+  human: 'var(--orange-500)',
 };
 
 const automationLabels: Record<AutomationLevel, { en: string; es: string }> = {

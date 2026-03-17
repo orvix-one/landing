@@ -41,11 +41,6 @@
   --shadow-soft: rgba(0, 0, 0, 0.5);
   --shadow-strong: rgba(0, 0, 0, 0.9);
 
-  /* Legacy aliases (used across existing styles) */
-  --color: var(--color-text-primary);
-  --background-color: var(--color-bg-page);
-  --color-active: var(--color-primary);
-
   /* Brand scale mapped to Orvix / Dark */
   --main-100: #4e46b4;
   --main-200: #4e46b4;
@@ -56,20 +51,6 @@
   --main-700: #4e46b4;
   --main-800: #4e46b4;
   --main-900: #000000;
-
-  /* Neutral scale aligned with Orvix / Dark */
-  --gray-50: #ffffff;
-  --gray-100: #ffffff;
-  --gray-200: #595d62;
-  --gray-300: #595d62;
-  --gray-400: #444444;
-  --gray-500: #444444;
-  --gray-600: #1f1f1f;
-  --gray-700: #1f1f1f;
-  --gray-800: #0b0b0b;
-  --gray-900: #000000;
-  --gray-950: #000000;
-  --gray-d0: #595d62;
 
   --font-family:
     "__Montserrat_237071", "__Montserrat_Fallback_237071", "Montserrat", system-ui, sans-serif !important;
@@ -116,77 +97,113 @@
   --line-height: 22px;
   --contrast-button-color: #ffffff;
 
-  --red-50: #fef2f2;
-  --red-100: #fee2e2;
-  --red-200: #fecaca;
-  --red-300: #fca5a5;
-  --red-400: #f87171;
-  --red-500: #ef4444;
-  --red-600: #dc2626;
-  --red-700: #b91c1c;
-  --red-800: #991b1b;
-  --red-900: #7f1d1d;
-  --red-950: #450a0a;
+  /* Supportive / semantic single tones */
+  --support-blue: #1c73f6;
+  --support-brown: #472206;
+  --support-cyan: #8adaf5;
+  --support-green: #46bb2f;
+  --support-orange: #f0934c;
+  --support-pink: #d86487;
+  --support-purple: #3f3993;
+  --support-red: #e24132;
+  --support-violet: #9b59b6;
+  --support-yellow: #b28800;
 
-  --orange-50: #fff7ed;
-  --orange-100: #ffedd5;
-  --orange-200: #fed7aa;
-  --orange-300: #fdba74;
-  --orange-400: #fb923c;
-  --orange-500: #f97316;
-  --orange-600: #ea580c;
-  --orange-700: #c2410c;
-  --orange-800: #9a3412;
-  --orange-900: #7c2d12;
-  --orange-950: #431407;
+  /* Blue */
+  --blue-50: #f5f9ff;
+  --blue-100: #e6f0ff;
+  --blue-200: #cde1fe;
+  --blue-300: #b4d1fe;
+  --blue-400: #81b3fd;
+  --blue-500: #5698fa;
+  --blue-600: #1c73f6;
+  --blue-700: #0248b0;
+  --blue-800: #02337e;
+  --blue-900: #011f4b;
 
-  --amber-50: #fffbeb;
-  --amber-100: #fef3c7;
-  --amber-200: #fde68a;
-  --amber-300: #fcd34d;
-  --amber-400: #fbbf24;
-  --amber-500: #f59e0b;
-  --amber-600: #d97706;
-  --amber-700: #b45309;
-  --amber-800: #92400e;
-  --amber-900: #78350f;
-  --amber-950: #451a03;
+  /* Cyan */
+  --cyan-50: #f6fcfe;
+  --cyan-100: #e8f8fd;
+  --cyan-200: #d0f0fb;
+  --cyan-300: #b9e9f9;
+  --cyan-400: #8adaf5;
+  --cyan-500: #5fbedd;
+  --cyan-600: #3ba2c4;
+  --cyan-700: #25738d;
+  --cyan-800: #195367;
+  --cyan-900: #0e323f;
 
-  --yellow-50: #fefce8;
-  --yellow-100: #fef9c3;
-  --yellow-200: #fef08a;
-  --yellow-300: #fde047;
-  --yellow-400: #facc15;
-  --yellow-500: #eab308;
-  --yellow-600: #ca8a04;
-  --yellow-700: #a16207;
-  --yellow-800: #854d0e;
-  --yellow-900: #713f12;
-  --yellow-950: #422006;
+  /* Green */
+  --green-50: #f8fdf6;
+  --green-100: #edfbea;
+  --green-200: #daf7d4;
+  --green-300: #c8f2bf;
+  --green-400: #a3ea94;
+  --green-500: #73df5d;
+  --green-600: #43c02a;
+  --green-700: #2a8019;
+  --green-800: #1c5511;
+  --green-900: #0e2b08;
 
-  --green-50: #f0fdf4;
-  --green-100: #dcfce7;
-  --green-200: #bbf7d0;
-  --green-300: #86efac;
-  --green-400: #4ade80;
-  --green-500: #22c55e;
-  --green-600: #16a34a;
-  --green-700: #15803d;
-  --green-800: #166534;
-  --green-900: #14532d;
-  --green-950: #052e16;
+  /* Orange */
+  --orange-50: #fef9f6;
+  --orange-100: #fdf1e7;
+  --orange-200: #fbe3d0;
+  --orange-300: #f9d4b8;
+  --orange-400: #f5b889;
+  --orange-500: #f0934c;
+  --orange-600: #e26d12;
+  --orange-700: #a54f0d;
+  --orange-800: #76390a;
+  --orange-900: #472206;
 
-  --blue-50: #e8ecf0;
-  --blue-100: #c5cedc;
-  --blue-200: #a0afc4;
-  --blue-300: #a0afc4;
-  --blue-400: #5f779b;
-  --blue-500: #42618d;
-  --blue-600: #3b5984;
-  --blue-700: #334f78;
-  --blue-800: #2d456b;
-  --blue-900: #253452;
-  --blue-900-light: #1e48b5;
+  /* Pink */
+  --pink-50: #fef5f8;
+  --pink-100: #fee7ee;
+  --pink-200: #fccfdc;
+  --pink-300: #fbb6cb;
+  --pink-400: #f986a8;
+  --pink-500: #f5477b;
+  --pink-600: #e80d50;
+  --pink-700: #aa0939;
+  --pink-800: #790629;
+  --pink-900: #300310;
+
+  /* Purple */
+  --purple-50: #f8f8fc;
+  --purple-100: #ededf8;
+  --purple-200: #e3e2f4;
+  --purple-300: #c6c4e8;
+  --purple-400: #9c98d7;
+  --purple-500: #807bcc;
+  --purple-600: #4e46b4;
+  --purple-700: #3f3993;
+  --purple-800: #322e76;
+  --purple-900: #262258;
+
+  /* Red */
+  --red-50: #fef6f5;
+  --red-100: #fee9e7;
+  --red-200: #fcd2cf;
+  --red-300: #fbbcb6;
+  --red-400: #f98f86;
+  --red-500: #f55547;
+  --red-600: #f33221;
+  --red-700: #aa1609;
+  --red-800: #791006;
+  --red-900: #4f0b04;
+
+  /* Yellow */
+  --yellow-50: #fffdf5;
+  --yellow-100: #fff9e6;
+  --yellow-200: #fff3cc;
+  --yellow-300: #ffedb3;
+  --yellow-400: #ffe180;
+  --yellow-500: #ffd757;
+  --yellow-600: #f7c41e;
+  --yellow-700: #b28800;
+  --yellow-800: #806100;
+  --yellow-900: #332700;
 }
 
 /* Light theme hook – values to be filled when implementing light mode */

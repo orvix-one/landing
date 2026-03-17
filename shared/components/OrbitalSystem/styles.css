@@ -99,7 +99,7 @@
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.22em;
-  color: #1e1160;
+  color: var(--space-900);
   text-align: center;
   text-transform: uppercase;
   text-shadow:
@@ -437,7 +437,7 @@
   border-radius: 20px;
   font-size: 0.7rem;
   font-weight: 500;
-  color: #000;
+  color: var(--color-bg-page);
 }
 
 /* ==========================================================================
@@ -478,7 +478,7 @@
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.2em;
-  color: #fff8e7;
+  color: var(--color-text-primary);
   text-align: center;
   text-transform: uppercase;
   text-shadow:
@@ -493,7 +493,7 @@
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.15em;
-  color: #fff;
+  color: var(--color-text-primary);
   text-align: center;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   line-height: 1.2;
