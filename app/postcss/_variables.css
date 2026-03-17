@@ -2,7 +2,7 @@
 :root[data-theme="dark"] {
   /* Brand / accent colors ------------ */
   --color-primary: #4e46b4;
-  --color-primary-soft: #4e46b4; /* darker tint used for dark UI */
+  --color-primary-soft: #d5d3ee;
   --color-accent: #3ba2c4;
 
   /* Text / subtext neutrals ---------- */

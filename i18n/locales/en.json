@@ -4,13 +4,17 @@
   },
   "hero": {
     "title": "ORVIX",
-    "subheader": "Intelligence that assists your marketing strategy"
+    "subheader": "Intelligence that assists your marketing strategy",
+    "cta": "I want early access"
   },
   "navigation": {
     "marketingAutomation": "Marketing automation",
+    "problem": "Problem",
+    "solution": "Solution",
     "contact": "Contact"
   },
   "orbital": {
+    "eyebrow": "You brand is the center",
     "core": {
       "ordinalLabel": "CENTER",
       "titleLine1": "BRAND &",
@@ -54,6 +58,13 @@
       }
     }
   },
+  "problem": {
+    "eyebrow": "THE REAL PROBLEM",
+    "headlineLine1": "You keep posting.",
+    "headlineLine2": "It still feels like guesswork.",
+    "bodyLine1": "You are doing the work, but it still feels heavy and unclear.",
+    "bodyLine2": "Hours go into content, and the numbers only leave more doubt than direction."
+  },
   "metadata": {
     "blog": {
       "title": "BlogEN - Orvix",
@@ -61,11 +72,11 @@
     }
   },
   "waitingList": {
-    "title": "Join the waiting list",
-    "subtitle": "Get early access and free trials.",
+    "eyebrow": "EARLY ACCESS",
+    "title": "Get on the Orvix waitlist.",
     "placeholderEmail": "Email",
     "placeholderWhatsApp": "WhatsApp",
-    "submit": "Join",
+    "submit": "Get early access",
     "success": "You're already on the list, we'll be in touch.",
     "error": "Something went wrong. Please try again.",
     "errorAtLeastOne": "Please enter your email or WhatsApp number."

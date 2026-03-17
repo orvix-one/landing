@@ -4,7 +4,6 @@ import './styles.css';
 
 import Image from 'next/image';
 import Link from 'next/link';
-import CalendarIcon from '@icons/calendar.svg';
 import clsx from 'clsx';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '@/shared/components/LanguageSwitcher';
@@ -19,17 +18,11 @@ function NavLinks({ className = '' }: { className?: string }) {
   const { t } = useTranslation();
   return (
     <>
-      <Link className={clsx('header__nav-link', className)} href="/#marketing-automation">
-        {t('navigation.marketingAutomation')}
+      <Link className={clsx('header__nav-link', className)} href="/#problem">
+        {t('navigation.problem')}
       </Link>
-      <Link
-        className={clsx('header__nav-link', 'header__nav-link--contact', className)}
-        href="https://wa.me/59165510510"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <CalendarIcon className="header__nav-icon" aria-hidden />
-        {t('footer.hero.button')}
+      <Link className={clsx('header__nav-link', className)} href="/#solution">
+        {t('navigation.solution')}
       </Link>
       <LanguageSwitcher className="header__lang" />
     </>
@@ -62,7 +55,14 @@ export default function Header({ className = '', isScrolled }: Props) {
     <div className={clsx('header', 'header--minimal', className)}>
       <div className="header__container">
         <Link className="header__logo-link" href="/" aria-label={t('common.brand')}>
-          <Image src="/logo.png" alt="" width={56} height={56} className="header__logo" priority />
+          <Image
+            src="/logo-mark-white.svg"
+            alt=""
+            width={56}
+            height={56}
+            className="header__logo"
+            priority
+          />
         </Link>
         <nav className="header__nav" aria-label="Main">
           <NavLinks />

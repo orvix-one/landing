@@ -4,13 +4,17 @@
   },
   "hero": {
     "title": "ORVIX",
-    "subheader": "Inteligencia que asiste tu estrategia de marketing"
+    "subheader": "El agente de marketing inteligente para tu marca",
+    "cta": "Quiero acceso anticipado"
   },
   "navigation": {
     "marketingAutomation": "Automatización de marketing",
+    "problem": "Problema",
+    "solution": "Solución",
     "contact": "Contacto"
   },
   "orbital": {
+    "eyebrow": "Tu marca es el centro",
     "core": {
       "ordinalLabel": "CENTRO",
       "titleLine1": "MARCA y",
@@ -54,6 +58,13 @@
       }
     }
   },
+  "problem": {
+    "eyebrow": "EL VERDADERO PROBLEMA",
+    "headlineLine1": "Sigues publicando.",
+    "headlineLine2": "Y aún se siente como adivinar.",
+    "bodyLine1": "Haces el trabajo duro, pero igual se siente pesado y sin claridad.",
+    "bodyLine2": "Inviertes horas en contenido, y las métricas solo dejan más duda que dirección."
+  },
   "metadata": {
     "blog": {
       "title": "BlogES - Orvix",
@@ -61,11 +72,11 @@
     }
   },
   "waitingList": {
-    "title": "Únete a la lista de espera",
-    "subtitle": "Obtén acceso anticipado y prueba gratis.",
+    "eyebrow": "Lista de espera",
+    "title": "Obtén acceso gratuito cuando lancemos.",
     "placeholderEmail": "Email",
     "placeholderWhatsApp": "WhatsApp",
-    "submit": "Unirse",
+    "submit": "Obtener acceso",
     "success": "Ya estás en la lista, te contactaremos.",
     "error": "Algo salió mal. Intenta de nuevo.",
     "errorAtLeastOne": "Ingresa tu email o número de WhatsApp."
