@@ -1,26 +1,19 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import Providers from "./providers";
+import { Figtree } from 'next/font/google';
+import type { Metadata } from 'next';
+import './globals.css';
+import Providers from './providers';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const figtree = Figtree({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  style: ['normal', 'italic'],
 });
 
 export const metadata: Metadata = {
-  title: "Orvix",
-  description:
-    "Transformamos desafíos complejos en soluciones elegantes",
+  title: 'Orvix',
+  description: 'Transformamos desafíos complejos en soluciones elegantes',
   icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-    ],
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
   },
 };
 
@@ -31,9 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${figtree.className} antialiased`}>
         <Providers>{children}</Providers>
       </body>
     </html>

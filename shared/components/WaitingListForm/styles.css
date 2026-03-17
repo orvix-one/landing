@@ -73,7 +73,7 @@
   font-weight: 500;
   font-family: inherit;
   color: var(--color-bg-page);
-  background: var(--space-300);
+  background: var(--contrast-button-color);
   border: none;
   border-radius: 10px;
   cursor: pointer;

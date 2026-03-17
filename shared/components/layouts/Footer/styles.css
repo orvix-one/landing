@@ -11,6 +11,15 @@
   opacity: 0.7;
 }
 
+.footer__logo {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .footer__design,
 .footer__location {
   margin: 0;

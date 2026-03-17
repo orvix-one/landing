@@ -2,6 +2,7 @@
 
 import './styles.css';
 
+import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
 import { useLayoutStore } from '@/shared/store/layout';
 
@@ -20,6 +21,7 @@ export default function Footer({ className = '' }: Props) {
   return (
     <footer className={`footer ${className}`}>
       <span className="footer__design">{t('footer.copyright.design')}</span>
+      <Image src="/logo-mark-white.svg" alt="" width={40} height={40} className="footer__logo" />
       <span className="footer__location">{t('footer.contact.location')}</span>
     </footer>
   );
