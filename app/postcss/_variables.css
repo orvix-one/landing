@@ -1,7 +1,75 @@
-:root {
-  --color: #f6f6f6;
-  --background-color: #000;
-  --color-active: #6E5DF2;
+:root,
+:root[data-theme="dark"] {
+  --color-primary: #4e46b4;
+  --color-primary-soft: #4e46b4; /* darker tint used for dark UI */
+  --color-accent: #3ba2c4;
+
+  /* Text / subtext neutrals */
+  --space-50: #f7f7f7;
+  --space-100: #f5f5f5;
+  --space-200: #f2f2f2;
+  --space-300: #d9d9d9;
+  --space-400: #bfbfbf;
+  --space-500: #999999;
+  --space-600: #737373;
+  --space-700: #595959;
+  --space-800: #404040;
+  --space-900: #1a1a1a;
+
+  --steel-50: #fafafa;
+  --steel-100: #e3e5e7;
+  --steel-200: #d6d9dc;
+  --steel-300: #bbbfc4;
+  --steel-400: #9fa5ac;
+  --steel-500: #737f8c;
+  --steel-600: #586574;
+  --steel-700: #3e4b5b;
+  --steel-800: #243242;
+  --steel-900: #0c1927;
+
+  --color-bg-page: #000000;
+  --color-bg-surface: #1f1f1f;
+  --color-bg-subtle: #0b0b0b;
+  --color-border-subtle: #444444;
+  --color-border-strong: #999999;
+
+  --color-text-primary: var(--space-50);
+  --color-text-secondary: var(--space-400);
+  --color-text-muted: var(--space-600);
+  --color-text-on-primary: #ffffff;
+
+  --shadow-soft: rgba(0, 0, 0, 0.5);
+  --shadow-strong: rgba(0, 0, 0, 0.9);
+
+  /* Legacy aliases (used across existing styles) */
+  --color: var(--color-text-primary);
+  --background-color: var(--color-bg-page);
+  --color-active: var(--color-primary);
+
+  /* Brand scale mapped to Orvix / Dark */
+  --main-100: #4e46b4;
+  --main-200: #4e46b4;
+  --main-300: #3ba2c4;
+  --main-400: #3ba2c4;
+  --main-500: #4e46b4;
+  --main-600: #4e46b4;
+  --main-700: #4e46b4;
+  --main-800: #4e46b4;
+  --main-900: #000000;
+
+  /* Neutral scale aligned with Orvix / Dark */
+  --gray-50: #ffffff;
+  --gray-100: #ffffff;
+  --gray-200: #595d62;
+  --gray-300: #595d62;
+  --gray-400: #444444;
+  --gray-500: #444444;
+  --gray-600: #1f1f1f;
+  --gray-700: #1f1f1f;
+  --gray-800: #0b0b0b;
+  --gray-900: #000000;
+  --gray-950: #000000;
+  --gray-d0: #595d62;
 
   --font-family:
     "__Montserrat_237071", "__Montserrat_Fallback_237071", "Montserrat", system-ui, sans-serif !important;
@@ -46,32 +114,7 @@
   --z-index-1000: 1000;
 
   --line-height: 22px;
-
-  /* Modify Variables in CMS and/or Tenancy file */
-  --contrast-button-color: #ffa400;
-
-  --main-100: #ffebe1;
-  --main-200: #ffebe1;
-  --main-300: #ff9500;
-  --main-400: rgba(234, 88, 12, 1);
-  --main-500: #ea592d;
-  --main-600: #ea592d;
-  --main-700: #ea592d;
-  --main-800: #ea592d;
-  --main-900: #ea592d;
-
-  --gray-50: #f9fafb;
-  --gray-100: #f3f4f6;
-  --gray-200: #e5e7eb;
-  --gray-300: #d1d5db;
-  --gray-400: #9ca3af;
-  --gray-500: #6b7280;
-  --gray-600: #4b5563;
-  --gray-700: #374151;
-  --gray-800: #1f2937;
-  --gray-900: #111827;
-  --gray-950: #030712;
-  --gray-d0: #6b6c7e;
+  --contrast-button-color: #ffffff;
 
   --red-50: #fef2f2;
   --red-100: #fee2e2;
@@ -145,3 +188,10 @@
   --blue-900: #253452;
   --blue-900-light: #1e48b5;
 }
+
+/* Light theme hook – values to be filled when implementing light mode */
+/* :root[data-theme='light'] {
+  --color-primary: #4e46b4;
+  --color-primary-soft: #d5d3ee;
+  --color-accent: #3ba2c4;
+} */

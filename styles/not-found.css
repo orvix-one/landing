@@ -15,12 +15,12 @@
     font-size: 4rem;
     font-weight: 700;
     margin-bottom: 1rem;
-    color: var(--color);
+    color: var(--color-text-primary);
   }
 
   &__message {
     font-size: 1.25rem;
-    color: var(--color);
+    color: var(--color-text-secondary);
     margin-bottom: 1.5rem;
   }
 }

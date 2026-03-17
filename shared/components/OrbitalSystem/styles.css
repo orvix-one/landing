@@ -59,7 +59,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-active) 0%, #8b7cf7 50%, #a594f9 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, #8b7cf7 50%, #a594f9 100%);
   box-shadow:
     0 0 60px rgba(110, 93, 242, 0.6),
     0 0 100px rgba(110, 93, 242, 0.3),
@@ -367,7 +367,7 @@
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
-  color: var(--color);
+  color: var(--color-text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
@@ -416,7 +416,7 @@
 .orbital-node__card-title {
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--color);
+  color: var(--color-text-primary);
   margin: 0 0 0.5rem;
 }
 
@@ -459,7 +459,7 @@
   width: 140px;
   height: 140px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-active) 0%, #8b7cf7 50%, #a594f9 100%);
+  background: linear-gradient(135deg, var(--color-primary) 0%, #8b7cf7 50%, #a594f9 100%);
   box-shadow:
     0 0 60px rgba(110, 93, 242, 0.5),
     inset 0 -10px 30px rgba(0, 0, 0, 0.3),
@@ -535,7 +535,7 @@
 .orbital-mobile__card-title {
   font-size: 1rem;
   font-weight: 600;
-  color: var(--color);
+  color: var(--color-text-primary);
   margin: 0 0 0.5rem;
 }
 

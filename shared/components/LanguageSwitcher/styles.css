@@ -3,7 +3,7 @@
   gap: 0.25rem;
   align-items: center;
   border: none;
-  color: var(--color);
+  color: var(--color-text-secondary);
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -12,7 +12,7 @@
     background: transparent;
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 0;
-    color: var(--color);
+    color: var(--color-text-secondary);
     cursor: pointer;
     font-size: 0.5rem;
     font-weight: 500;
@@ -29,11 +29,11 @@
 
   &__button:hover {
     background: rgba(255, 255, 255, 0.1);
-    border-color: var(--color);
+    border-color: var(--color-text-secondary);
   }
 
   &__button--active {
-    color: var(--color-active);
+    color: var(--color-primary);
     font-weight: 600;
   }
 }

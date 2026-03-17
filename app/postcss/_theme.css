@@ -32,31 +32,36 @@
 .p-button {
   justify-content: center;
   gap: 1rem;
-  background: linear-gradient(270deg, var(--color) 0%, var(--color) 0%, var(--color-active) 75%);
+  background: linear-gradient(
+    270deg,
+    var(--color-text-primary) 0%,
+    var(--color-text-primary) 0%,
+    var(--color-primary) 75%
+  );
 
   &-outlined {
-    border: solid 1px var(--color-active) !important;
+    border: solid 1px var(--color-primary) !important;
     background: transparent;
-    color: var(--color);
+    color: var(--color-text-primary);
 
     span {
-      color: var(--gray-600);
+      color: var(--color-text-muted);
     }
   }
 
   &-text {
-    color: var(--main-500);
+    color: var(--color-primary);
     background: transparent;
   }
 
   &-link {
-    color: var(--gray-500);
+    color: var(--color-text-secondary);
     text-decoration: underline;
     background: transparent;
   }
 
   &.p-disabled {
-    background: var(--main-500);
+    background: var(--color-primary);
     color: white;
   }
 
@@ -69,12 +74,12 @@
 .p-checkbox {
   &:not(.p-disabled) {
     .p-checkbox-box {
-      border-color: var(--main-500);
+      border-color: var(--color-primary);
       border-radius: 4px;
 
       .p-highlight {
         & {
-          background-color: var(--main-500);
+          background-color: var(--color-primary);
         }
       }
     }
@@ -89,10 +94,10 @@
 
 .p-inputswitch-slider {
   background-color: white;
-  border: solid 1px var(--main-500);
+  border: solid 1px var(--color-primary);
 }
 .p-inputswitch-slider:before {
-  background-color: var(--main-500);
+  background-color: var(--color-primary);
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
 }
 
