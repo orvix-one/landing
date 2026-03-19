@@ -13,12 +13,12 @@ export function WaitingListForm() {
   const [message, setMessage] = useState('');
   const [showFffCta, setShowFffCta] = useState(false);
 
-  const hasContact = email.trim() || whatsapp.trim();
+  const hasEmail = email.trim().length > 0;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setShowFffCta(false);
-    if (!hasContact) {
+    if (!hasEmail) {
       setMessage(t('waitingList.errorAtLeastOne'));
       setStatus('error');
       return;
@@ -87,7 +87,7 @@ export function WaitingListForm() {
           <button
             type="submit"
             className="waiting-list__submit"
-            disabled={status === 'loading' || !hasContact}
+            disabled={status === 'loading' || !hasEmail}
           >
             {status === 'loading' ? '…' : t('waitingList.submit')}
           </button>

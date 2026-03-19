@@ -11,10 +11,10 @@
   },
   "problem": {
     "eyebrow": "THE REAL PROBLEM",
-    "headlineLine1": "You keep posting.",
-    "headlineLine2": "It still feels like guesswork.",
-    "bodyLine1": "You are doing the work, but it still feels heavy and unclear.",
-    "bodyLine2": "Hours go into content, and the numbers only leave more doubt than direction."
+    "headlineLine1": "You keep posting",
+    "headlineLine2": "It still feels like guesswork",
+    "bodyLine1": "You are doing the work, but it still feels heavy and unclear",
+    "bodyLine2": "Hours go into content, and the numbers only leave more doubt than direction"
   },
   "solution": {
     "eyebrow": "The solution",
@@ -23,75 +23,75 @@
       "step1": {
         "label": "STEP 1 \u2014 Raw material",
         "headline": "Enter your Instagram",
-        "description": "A frictionless, single-field design. Just your public Instagram username.",
+        "description": "A frictionless, single-field design. Just your public Instagram username",
         "microDetail": "\u2192 Simplicity"
       },
       "step2": {
         "label": "STEP 2 \u2014 Intelligence",
         "headline": "Agentic analysis",
-        "description": "The expert agent works in the background, scanning and analyzing your brand automatically.",
-        "microDetail": "\u2192 We use the most advanced models."
+        "description": "The expert agent works in the background, scanning and analyzing your brand automatically",
+        "microDetail": "\u2192 We use the most advanced models"
       },
       "step3": {
         "label": "STEP 3 \u2014 Direction",
         "headline": "Get your brand report",
-        "description": "We generate a complete, action-ready report. No guessing. Just clarity.",
+        "description": "We generate a complete, action-ready report. No guessing. Just clarity",
         "microDetail": "\u2192 Includes your next content ideas"
       }
     }
   },
   "orbital": {
     "eyebrow": "You brand as the center",
-    "subheader": "We're building to become your 360° marketing assistant.",
+    "subheader": "We're building to become your 360° marketing assistant",
     "core": {
       "title": "YOUR BRAND",
-      "description": "The core of your marketing: your company's values and principles, target audience, content pillars and brand profile."
+      "description": "The core of your marketing: your company's values and principles, target audience, content pillars and brand profile"
     },
     "nodes": {
       "market-analysis": {
         "title": "Market Analysis",
-        "description": "Market analysis, trends, competition, opportunities and threats."
+        "description": "Market analysis, trends, competition, opportunities and threats"
       },
       "brainstorming": {
         "title": "Idea Brainstorming",
-        "description": "Generate creative concepts with AI assistance, refined by your team's expertise."
+        "description": "Generate creative concepts with AI assistance, refined by your team's expertise"
       },
       "copywriting": {
         "title": "Script & Copywriting",
-        "description": "Compelling narratives and copy crafted by AI, polished with human creativity."
+        "description": "Compelling narratives and copy crafted by AI, polished with human creativity"
       },
       "assets": {
         "title": "Asset Creation",
-        "description": "Automated generation of graphics, images, and visual content at scale."
+        "description": "Automated generation of graphics, images, and visual content at scale"
       },
       "video": {
         "title": "Video Editing",
-        "description": "Human-crafted video production with creative direction and storytelling."
+        "description": "Human-crafted video production with creative direction and storytelling"
       },
       "scheduling": {
         "title": "Scheduling & Posting",
-        "description": "Fully automated publishing across all platforms at optimal times."
+        "description": "Fully automated publishing across all platforms at optimal times"
       },
       "performance": {
         "title": "Performance Check",
-        "description": "Human analysis of metrics with strategic insights and recommendations."
+        "description": "Human analysis of metrics with strategic insights and recommendations"
       }
     }
   },
   "waitingList": {
     "eyebrow": "EARLY ACCESS",
-    "title": "Get on the Orvix waitlist.",
-    "subtitle": "Add your email, WhatsApp, or both so we can reach you.",
+    "title": "Get on the Orvix waitlist",
+    "subtitle": "Add your contact info, we'll only send you what you need",
     "placeholderEmail": "Email",
-    "placeholderWhatsApp": "WhatsApp",
+    "placeholderWhatsApp": "WhatsApp (optional)",
     "submit": "Get early access",
-    "success": "You're already on the list, we'll be in touch.",
-    "error": "Something went wrong. Please try again.",
-    "errorAtLeastOne": "Please enter your email or WhatsApp number.",
+    "success": "You're already on the list, we'll be in touch",
+    "error": "Something went wrong. Please try again",
+    "errorAtLeastOne": "Please enter your email",
     "fff": {
       "eyebrow": "FFF ACCESS",
-      "title": "We reward early adopters. You're in.",
-      "subtitle": "Enjoy early access to Orvix before the public launch.",
+      "title": "We reward early adopters. You're in",
+      "subtitle": "Enjoy early access to Orvix before the public launch",
       "buttonLabel": "OPEN ORVIX"
     }
   },

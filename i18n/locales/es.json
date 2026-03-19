@@ -11,10 +11,10 @@
   },
   "problem": {
     "eyebrow": "EL VERDADERO PROBLEMA",
-    "headlineLine1": "Sigues publicando.",
-    "headlineLine2": "Y aún se siente como adivinar.",
-    "bodyLine1": "Haces el trabajo duro, pero igual se siente pesado y sin resultados.",
-    "bodyLine2": "Inviertes horas en contenido, y las métricas dejan más duda que dirección."
+    "headlineLine1": "Sigues publicando",
+    "headlineLine2": "Y aún se siente como adivinar",
+    "bodyLine1": "Haces el trabajo duro, pero igual se siente pesado y sin resultados",
+    "bodyLine2": "Inviertes horas en contenido, y las métricas dejan más duda que dirección"
   },
   "solution": {
     "eyebrow": "La solución",
@@ -23,75 +23,75 @@
       "step1": {
         "label": "PASO 1 - Materia prima",
         "headline": "Ingresa tu Instagram",
-        "description": "Diseño sin fricción, un solo campo. Solo tu nombre de usuario público de Instagram.",
+        "description": "Diseño sin fricción, un solo campo. Solo tu nombre de usuario público de Instagram",
         "microDetail": "\u2192 Simplicidad"
       },
       "step2": {
         "label": "PASO 2 \u2014 Inteligencia",
         "headline": "Análisis agéntico",
-        "description": "El agente experto trabaja en el fondo, escanea y analiza tu marca automáticamente.",
-        "microDetail": "\u2192 Usamos los modelos más avanzados."
+        "description": "El agente experto trabaja en el fondo, escanea y analiza tu marca automáticamente",
+        "microDetail": "\u2192 Usamos los modelos más avanzados"
       },
       "step3": {
         "label": "PASO 03 - Dirección",
         "headline": "Recibe tu reporte de marca",
-        "description": "Generamos un reporte completo listo para accionar. Sin adivinar. Solo claridad.",
+        "description": "Generamos un reporte completo listo para accionar. Sin adivinar. Solo claridad",
         "microDetail": "\u2192 Incluye tus siguientes ideas de contenido"
       }
     }
   },
   "orbital": {
     "eyebrow": "Tu marca como centro",
-    "subheader": "Construimos para ser el asistente de cobertura 360° para tu negocio.",
+    "subheader": "Construimos para ser el asistente de cobertura 360° para tu negocio",
     "core": {
       "title": "TU MARCA",
-      "description": "El núcleo de tu marketing: los valores y principios de tu empresa, audiencia objetivo, pilares de contenido y perfil de marca."
+      "description": "El núcleo de tu marketing: los valores y principios de tu empresa, audiencia objetivo, pilares de contenido y perfil de marca"
     },
     "nodes": {
       "market-analysis": {
         "title": "Análisis de Mercado",
-        "description": "Análisis de mercado con IA para identificar oportunidades y amenazas."
+        "description": "Análisis de mercado con IA para identificar oportunidades y amenazas"
       },
       "brainstorming": {
         "title": "Lluvia de Ideas",
-        "description": "Genera conceptos creativos con asistencia de IA, refinados por la experiencia de tu equipo."
+        "description": "Genera conceptos creativos con asistencia de IA, refinados por la experiencia de tu equipo"
       },
       "copywriting": {
         "title": "Guiones y Copywriting",
-        "description": "Narrativas y textos convincentes creados por IA, pulidos con creatividad humana."
+        "description": "Narrativas y textos convincentes creados por IA, pulidos con creatividad humana"
       },
       "assets": {
         "title": "Generación de Contenido",
-        "description": "Generación automatizada de gráficos, imágenes y contenido visual a escala."
+        "description": "Generación automatizada de gráficos, imágenes y contenido visual a escala"
       },
       "video": {
         "title": "Edición de Video",
-        "description": "Producción de video artesanal con dirección creativa y narrativa."
+        "description": "Producción de video artesanal con dirección creativa y narrativa"
       },
       "scheduling": {
         "title": "Programación y Publicación",
-        "description": "Publicación totalmente automatizada en todas las plataformas en horarios óptimos."
+        "description": "Publicación totalmente automatizada en todas las plataformas en horarios óptimos"
       },
       "performance": {
         "title": "Análisis de Rendimiento",
-        "description": "Análisis humano de métricas con insights estratégicos y recomendaciones."
+        "description": "Análisis humano de métricas con insights estratégicos y recomendaciones"
       }
     }
   },
   "waitingList": {
     "eyebrow": "Lista de espera",
-    "title": "Obtén acceso gratuito cuando lancemos.",
-    "subtitle": "Déjanos tu correo y/o WhatsApp. Solo enviaremos lo que necesitas.",
+    "title": "Obtén acceso gratuito cuando lancemos",
+    "subtitle": "Déjanos tu info, solo te enviaremos lo que necesitas",
     "placeholderEmail": "Email",
-    "placeholderWhatsApp": "WhatsApp",
+    "placeholderWhatsApp": "WhatsApp (opcional)",
     "submit": "Obtener acceso",
-    "success": "Ya estás en la lista, te contactaremos.",
-    "error": "Algo salió mal. Intenta de nuevo.",
-    "errorAtLeastOne": "Ingresa tu email o número de WhatsApp.",
+    "success": "Ya estás en la lista, te contactaremos",
+    "error": "Algo salió mal. Intenta de nuevo",
+    "errorAtLeastOne": "Ingresa tu email",
     "fff": {
       "eyebrow": "ACCESO FFF",
-      "title": "Recompensamos a los early adopters. Ya estás dentro.",
-      "subtitle": "Disfruta acceso anticipado a Orvix antes del lanzamiento público.",
+      "title": "¡Ya estás dentro! Recompensamos a los early adopters",
+      "subtitle": "Disfruta de Orvix antes del lanzamiento público",
       "buttonLabel": "ABRIR ORVIX"
     }
   },

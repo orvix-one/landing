@@ -21,7 +21,7 @@ export default function Footer({ className = '' }: Props) {
   return (
     <footer className={`footer ${className}`}>
       <span className="footer__design">{t('footer.copyright.design')}</span>
-      <Image src="/logo-mark-white.svg" alt="" width={40} height={40} className="footer__logo" />
+      <Image src="/logo.png" alt="" width={40} height={40} className="footer__logo" />
       <span className="footer__location">{t('footer.contact.location')}</span>
     </footer>
   );
