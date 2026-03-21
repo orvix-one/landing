@@ -3,7 +3,6 @@ import path from "path";
 
 const config = {
   plugins: {
-    autoprefixer: {},
     "postcss-import": {
       resolve: (id, basedir) => {
         if (id.startsWith("@postcss/")) {
@@ -21,11 +20,11 @@ const config = {
     "postcss-media-minmax": {},
     "postcss-nested": {},
     "postcss-preset-env": {
-      stage: 0,
-      clamp: false,
-      "logical-properties-and-values": false,
+      stage: 3,
       features: {
-        "nesting-rules": true,
+        "nesting-rules": false,
+        "custom-properties": false,
+        "color-functional-notation": false,
       },
       autoprefixer: { grid: false },
     },
