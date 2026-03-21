@@ -11,6 +11,7 @@ env:
   REPO_NAME: landing
   SERVICE_NAME: prd-landing
   SERVICE_LOCATION: us-central1
+  PUBLIC_SITE_URL: https://orvix.one
 
 jobs:
   build:
@@ -53,8 +54,7 @@ jobs:
         with:
           credentials_json: ${{ secrets.GCP_CR_CREDS }}
 
-      - id: deploy
-        uses: google-github-actions/deploy-cloudrun@v2
+      - uses: google-github-actions/deploy-cloudrun@v2
         with:
           service: ${{ env.SERVICE_NAME }}
           image: ${{ env.GAR_LOCATION }}/${{ env.PROJECT_ID }}/${{ env.REPO_NAME }}/${{ env.SERVICE_NAME }}:${{ github.sha }}
@@ -67,4 +67,54 @@ jobs:
             
 
       - name: Health Check
-        run: 'curl "${{ steps.deploy.outputs.url }}"'
+        run: 'curl -fsS "${{ env.PUBLIC_SITE_URL }}"'
+
+  notify:
+    name: Telegram Notification
+    runs-on: ubuntu-latest
+    needs: [build, deploy]
+    if: always()
+
+    steps:
+      - name: Resolve status and build message
+        id: message
+        run: |
+          BUILD_STATUS="${{ needs.build.result }}"
+          DEPLOY_STATUS="${{ needs.deploy.result }}"
+          COMMIT_SHA="${{ github.sha }}"
+          SHORT_SHA="${COMMIT_SHA:0:7}"
+          ACTOR="${{ github.actor }}"
+          RUN_URL="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+          if [[ "$BUILD_STATUS" == "success" && "$DEPLOY_STATUS" == "success" ]]; then
+            ICON="✅"
+            STATUS_LINE="Deployment succeeded"
+            EXTRA="🌐 [View live](${{ env.PUBLIC_SITE_URL }})"
+          elif [[ "$BUILD_STATUS" != "success" ]]; then
+            ICON="❌"
+            STATUS_LINE="Build failed"
+            EXTRA="🔍 [View logs](${RUN_URL})"
+          else
+            ICON="❌"
+            STATUS_LINE="Deploy failed (build passed)"
+            EXTRA="🔍 [View logs](${RUN_URL})"
+          fi
+
+          MESSAGE="${ICON} *prd-landing* — ${STATUS_LINE}
+          \`${SHORT_SHA}\` pushed by @${ACTOR}
+          ${EXTRA}"
+
+          # Escape for JSON (newlines → \n)
+          MESSAGE_JSON=$(echo "$MESSAGE" | jq -Rs .)
+          echo "body=$MESSAGE_JSON" >> $GITHUB_OUTPUT
+
+      - name: Send Telegram notification
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/sendMessage" \
+            -H "Content-Type: application/json" \
+            -d "{
+              \"chat_id\": \"${{ secrets.TELEGRAM_CHAT_ID }}\",
+              \"text\": ${{ steps.message.outputs.body }},
+              \"parse_mode\": \"Markdown\",
+              \"disable_web_page_preview\": false
+            }"

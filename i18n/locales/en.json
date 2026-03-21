@@ -6,15 +6,15 @@
   },
   "hero": {
     "title": "ORVIX",
-    "subheader": "Your Brand's Intelligent Marketing Agent",
+    "subheader": "The intelligent marketing agent for your brand",
     "cta": "I want early access"
   },
   "problem": {
     "eyebrow": "THE REAL PROBLEM",
     "headlineLine1": "You keep posting",
     "headlineLine2": "It still feels like guesswork",
-    "bodyLine1": "You are doing the work, but it still feels heavy and unclear",
-    "bodyLine2": "Hours go into content, and the numbers only leave more doubt than direction"
+    "bodyLine1": "You put in the hard work, but it still feels heavy and without results",
+    "bodyLine2": "You invest hours in content, and the metrics leave more doubt than direction"
   },
   "solution": {
     "eyebrow": "Find value in three steps",
@@ -26,7 +26,7 @@
       },
       "step2": {
         "headline": "Intelligent analysis",
-        "description": "Best models, always picked for your brand."
+        "description": "The best models analyze your public data."
       },
       "step3": {
         "headline": "Grow your brand.",
@@ -44,7 +44,7 @@
     "nodes": {
       "market-analysis": {
         "title": "Market Analysis",
-        "description": "Market analysis, trends, competition, opportunities and threats"
+        "description": "AI-powered market analysis to identify opportunities and threats"
       },
       "brainstorming": {
         "title": "Idea Brainstorming",
@@ -55,7 +55,7 @@
         "description": "Compelling narratives and copy crafted by AI, polished with human creativity"
       },
       "assets": {
-        "title": "Asset Creation",
+        "title": "Content generation",
         "description": "Automated generation of graphics, images, and visual content at scale"
       },
       "video": {
@@ -67,25 +67,25 @@
         "description": "Fully automated publishing across all platforms at optimal times"
       },
       "performance": {
-        "title": "Performance Check",
+        "title": "Performance analysis",
         "description": "Human analysis of metrics with strategic insights and recommendations"
       }
     }
   },
   "waitingList": {
-    "eyebrow": "EARLY ACCESS",
-    "title": "Get on the Orvix waitlist",
-    "subtitle": "Add your contact info, we'll only send you what you need",
+    "eyebrow": "Waitlist",
+    "title": "Get free access when we launch",
+    "subtitle": "Leave us your info — we'll only send you what you need",
     "placeholderEmail": "Email",
     "placeholderWhatsApp": "WhatsApp (optional)",
-    "submit": "Get early access",
+    "submit": "Get access",
     "success": "You're already on the list, we'll be in touch",
     "error": "Something went wrong. Please try again",
     "errorAtLeastOne": "Please enter your email",
     "fff": {
       "eyebrow": "FFF ACCESS",
-      "title": "We reward early adopters. You're in",
-      "subtitle": "Enjoy early access to Orvix before the public launch",
+      "title": "You're in! We reward early adopters",
+      "subtitle": "Enjoy Orvix before the public launch",
       "buttonLabel": "OPEN ORVIX"
     }
   },

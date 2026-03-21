@@ -22,14 +22,14 @@
       "ariaLabel": "Flujo de solución en tres pasos",
       "step1": {
         "headline": "Conecta tu marca",
-        "description": "Sencillo, solo el nombre de tu marca."
+        "description": "Sencillo, ingresa el nombre de tu marca."
       },
       "step2": {
         "headline": "Análisis inteligente",
-        "description": "Usamos los mejores modelos de tu marca."
+        "description": "Los mejores modelos analizan tus datos públicos."
       },
       "step3": {
-        "headline": "Haz crecer tu marca.",
+        "headline": "Crecimiento de tu marca.",
         "description": "Reporte todo-en-uno, accionable y claro."
       }
     }
