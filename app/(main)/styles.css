@@ -140,6 +140,7 @@
     padding: 0 1rem;
     margin-inline: auto;
     text-align: center;
+
     &__eyebrow {
       font-size: 0.9rem;
       letter-spacing: 0.2em;

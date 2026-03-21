@@ -17,35 +17,29 @@
     "bodyLine2": "Inviertes horas en contenido, y las métricas dejan más duda que dirección"
   },
   "solution": {
-    "eyebrow": "La solución",
+    "eyebrow": "Encuentra valor en tres pasos",
     "steps": {
       "ariaLabel": "Flujo de solución en tres pasos",
       "step1": {
-        "label": "PASO 1 - Materia prima",
-        "headline": "Ingresa tu Instagram",
-        "description": "Diseño sin fricción, un solo campo. Solo tu nombre de usuario público de Instagram",
-        "microDetail": "\u2192 Simplicidad"
+        "headline": "Conecta tu marca",
+        "description": "Sencillo, solo el nombre de tu marca."
       },
       "step2": {
-        "label": "PASO 2 \u2014 Inteligencia",
-        "headline": "Análisis agéntico",
-        "description": "El agente experto trabaja en el fondo, escanea y analiza tu marca automáticamente",
-        "microDetail": "\u2192 Usamos los modelos más avanzados"
+        "headline": "Análisis inteligente",
+        "description": "Usamos los mejores modelos de tu marca."
       },
       "step3": {
-        "label": "PASO 03 - Dirección",
-        "headline": "Recibe tu reporte de marca",
-        "description": "Generamos un reporte completo listo para accionar. Sin adivinar. Solo claridad",
-        "microDetail": "\u2192 Incluye tus siguientes ideas de contenido"
+        "headline": "Haz crecer tu marca.",
+        "description": "Reporte todo-en-uno, accionable y claro."
       }
     }
   },
   "orbital": {
     "eyebrow": "Tu marca como centro",
-    "subheader": "Construimos para ser el asistente de cobertura 360° para tu negocio",
+    "subheader": "Construimos el mejor estratega 360° para establecer tu marca",
     "core": {
       "title": "TU MARCA",
-      "description": "El núcleo de tu marketing: los valores y principios de tu empresa, audiencia objetivo, pilares de contenido y perfil de marca"
+      "description": "Construimos desde la raiz, hacia afuera."
     },
     "nodes": {
       "market-analysis": {
