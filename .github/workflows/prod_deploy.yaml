@@ -70,7 +70,7 @@ jobs:
         run: 'curl -fsS "${{ env.PUBLIC_SITE_URL }}"'
 
   notify:
-    name: Telegram Notification
+    name: Notification
     runs-on: ubuntu-latest
     needs: [build, deploy]
     if: always()
@@ -80,6 +80,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           BUILD_STATUS="${{ needs.build.result }}"
           DEPLOY_STATUS="${{ needs.deploy.result }}"
@@ -89,22 +90,24 @@ jobs:
           RUN_URL="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
           if [[ "$BUILD_STATUS" == "success" && "$DEPLOY_STATUS" == "success" ]]; then
-            ICON="✅"
-            STATUS_LINE="Deployment succeeded"
-            EXTRA="🌐 [View live](${{ env.PUBLIC_SITE_URL }})"
+            ICON="🚀"
+            STATUS_LINE="deployed successfully"
+            EXTRA="[View live](${{ env.PUBLIC_SITE_URL }})"
           elif [[ "$BUILD_STATUS" != "success" ]]; then
             ICON="❌"
-            STATUS_LINE="Build failed"
+            STATUS_LINE="build failed"
             EXTRA="🔍 [View logs](${RUN_URL})"
           else
-            ICON="❌"
-            STATUS_LINE="Deploy failed (build passed)"
+            ICON="🚨"
+            STATUS_LINE="deploy failed (build passed)"
             EXTRA="🔍 [View logs](${RUN_URL})"
           fi
 
-          MESSAGE="${ICON} *prd-landing* — ${STATUS_LINE}
-          \`${SHORT_SHA}\` pushed by @${ACTOR}
-          ${EXTRA}"
+          MESSAGE=$(printf '%s\n%s\n%s\n%s' \
+            "${ICON} *L A N D I N G*  - ${STATUS_LINE}" \
+            "${COMMIT_MESSAGE}" \
+            "\`${SHORT_SHA}\` pushed by **${ACTOR}**" \
+            "${EXTRA}")
 
           jq -n \
             --arg chat_id "$TELEGRAM_CHAT_ID" \
