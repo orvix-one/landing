@@ -103,11 +103,11 @@ jobs:
             EXTRA="🔍 [View logs](${RUN_URL})"
           fi
 
-          MESSAGE=$(printf '%s\n%s\n%s\n%s' \
+          COMMIT_MSG_ONE=$(printf '%s' "$COMMIT_MESSAGE" | tr '\n\r' ' ')
+          MESSAGE=$(printf '%s\n%s\n%s' \
             "${ICON} *L A N D I N G*  - ${STATUS_LINE}" \
-            "${COMMIT_MESSAGE}" \
-            "\`${SHORT_SHA}\` pushed by **${ACTOR}**" \
-            "${EXTRA}")
+            "\`${SHORT_SHA}\` \`${COMMIT_MSG_ONE}\`" \
+            "pushed by _${ACTOR}_  - ${EXTRA}")
 
           jq -n \
             --arg chat_id "$TELEGRAM_CHAT_ID" \
