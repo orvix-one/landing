@@ -1,0 +1,71 @@
+.modalities {
+  background: var(--color-bg-elevated);
+  border-block: 1px solid var(--color-border);
+
+  &__grid {
+    display: grid;
+    gap: 1.5rem;
+
+    @media (width >= 768px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(2rem, 4vw, 3rem);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+  }
+
+  &__title {
+    font-size: 1.6rem;
+    font-weight: var(--font-extrabold);
+    letter-spacing: -0.01em;
+  }
+
+  &__text {
+    margin-top: 0.5rem;
+    color: var(--color-text-muted);
+  }
+
+  &__label {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    font-weight: var(--font-semibold);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+  }
+
+  &__list {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0.75rem 0 2rem;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  &__check {
+    flex-shrink: 0;
+    color: var(--color-accent-2);
+  }
+
+  &__card > :last-child {
+    margin-top: auto;
+  }
+
+  &__note {
+    margin-top: 2.5rem;
+    text-align: center;
+    font-weight: var(--font-medium);
+    color: var(--color-text-muted);
+  }
+}

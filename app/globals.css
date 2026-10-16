@@ -1,12 +1,6 @@
 @import "@postcss/_reset.css";
-@import "@postcss/_variables.css";
+@import "@postcss/_tokens.css";
 @import "@postcss/_theme.css";
 @import "@postcss/_base.css";
 @import "@styles/layout.css";
 @import "@styles/not-found.css";
-
-body {
-  background: var(--color-bg-page);
-  color: var(--color-text-primary);
-  font-family: var(--font-family);
-}

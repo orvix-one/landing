@@ -105,11 +105,6 @@ a {
   color: inherit;
 }
 
-input {
-  /* border: none; */
-  outline: none;
-}
-
 button {
   border: none;
   cursor: pointer;

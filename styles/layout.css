@@ -2,19 +2,9 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-}
+  background: var(--color-bg);
 
-.layout__gradient {
-  background: linear-gradient(135deg, var(--color-bg-page) 0%, var(--color-primary) 100%);
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.layout__content {
-  flex: 1;
-
-  &--scrolled {
-    margin-top: 50px;
+  &__content {
+    flex: 1;
   }
 }

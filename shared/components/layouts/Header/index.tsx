@@ -3,67 +3,83 @@
 import './styles.css';
 
 import Image from 'next/image';
-import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import clsx from 'clsx';
-import { useTranslation } from 'react-i18next';
-import LanguageSwitcher from '@/shared/components/LanguageSwitcher';
-import { useLayoutStore } from '@/shared/store/layout';
+import { NAV, SITE } from '@/content/site';
+import { buttonClass } from '@/shared/components/ui/Button';
+import { Icon } from '@/shared/components/ui/Icon';
 
-type Props = {
-  className?: string;
-  isScrolled: boolean;
-};
+export default function Header() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
-function NavLinks({ className = '' }: { className?: string }) {
-  const { t } = useTranslation();
-  return (
-    <>
-      <Link className={clsx('header__nav-link', className)} href="/#problem">
-        {t('navigation.problem')}
-      </Link>
-      <Link className={clsx('header__nav-link', className)} href="/#solution">
-        {t('navigation.solution')}
-      </Link>
-      <Link className={clsx('header__nav-link', className)} href="/#future">
-        {t('navigation.future')}
-      </Link>
-      <LanguageSwitcher className="header__lang" />
-    </>
-  );
-}
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-export default function Header({ className = '', isScrolled }: Props) {
-  const { t } = useTranslation();
-  const isHeaderVisible = useLayoutStore((state) => state.isHeaderVisible);
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen]);
 
-  if (!isHeaderVisible) {
-    return null;
-  }
-
-  if (isScrolled) {
-    return (
-      <div
-        className={clsx('header__movil', {
-          'header__movil--scrolled': isScrolled,
-        })}
-      >
-        <div className="header__movil__container">
-          <NavLinks />
-        </div>
-      </div>
-    );
-  }
+  const close = () => setIsOpen(false);
 
   return (
-    <div className={clsx('header', 'header--minimal', className)}>
-      <div className="header__container">
-        <Link className="header__logo-link" href="/" aria-label="Orvix">
-          <Image src="/logo.png" alt="" width={56} height={56} className="header__logo" priority />
-        </Link>
-        <nav className="header__nav" aria-label="Main">
-          <NavLinks />
+    <header className={clsx('header', { 'header--scrolled': isScrolled || isOpen })}>
+      <div className="header__pill">
+        <a href="#inicio" className="header__logo" aria-label={SITE.name} onClick={close}>
+          <Image
+            src="/logo.png"
+            alt=""
+            width={36}
+            height={36}
+            className="header__logo-img"
+            priority
+          />
+          <span className="header__logo-text">{SITE.name}</span>
+        </a>
+
+        <button
+          type="button"
+          className="header__toggle"
+          aria-expanded={isOpen}
+          aria-controls="main-nav"
+          aria-label={isOpen ? NAV.closeMenu : NAV.openMenu}
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          <Icon name={isOpen ? 'close' : 'menu'} size={24} />
+        </button>
+
+        <nav
+          id="main-nav"
+          className={clsx('header__nav', { 'header__nav--open': isOpen })}
+          aria-label="Principal"
+        >
+          <ul className="header__links">
+            {NAV.links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} className="header__link" onClick={close}>
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={NAV.cta.href}
+            className={buttonClass('primary', { small: true })}
+            onClick={close}
+          >
+            {NAV.cta.label}
+          </a>
         </nav>
       </div>
-    </div>
+    </header>
   );
 }

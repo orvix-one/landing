@@ -1,0 +1,103 @@
+.services {
+  background: var(--color-bg-elevated);
+  border-block: 1px solid var(--color-border);
+
+  &__grid {
+    display: grid;
+    gap: 1.25rem;
+
+    @media (width >= 640px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (width >= 1024px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__cell--wide {
+    @media (width >= 1024px) {
+      grid-column: span 2;
+    }
+  }
+
+  &__tile {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 17rem;
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    background:
+      radial-gradient(120% 90% at 100% 0%, var(--glow-accent-2), transparent 55%),
+      var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    transition:
+      border-color 0.3s ease,
+      transform 0.3s ease;
+
+    &:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-3px);
+    }
+  }
+
+  &__art {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+    color: var(--color-border-strong);
+    opacity: 0.35;
+    transition:
+      color 0.3s ease,
+      opacity 0.3s ease,
+      transform 0.4s ease;
+  }
+
+  &__tile:hover &__art {
+    color: var(--color-accent);
+    opacity: 0.6;
+    transform: rotate(-8deg) scale(1.06);
+  }
+
+  &__goal {
+    font-size: clamp(2rem, 3vw + 1rem, 3rem);
+    font-weight: var(--font-extrabold);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+  }
+
+  &__title {
+    margin-top: auto;
+    padding-top: 2.5rem;
+    font-size: 1.1rem;
+    font-weight: var(--font-semibold);
+    color: var(--color-accent-2);
+  }
+
+  &__text {
+    margin-top: 0.35rem;
+    color: var(--color-text-muted);
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
+    font-weight: var(--font-semibold);
+    color: var(--color-text-subtle);
+    transition:
+      color 0.2s ease,
+      gap 0.2s ease;
+  }
+
+  &__tile:hover &__cta {
+    gap: 0.7rem;
+    color: var(--color-text);
+  }
+}
