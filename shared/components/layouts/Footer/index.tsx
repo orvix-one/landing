@@ -38,18 +38,6 @@ export default function Footer() {
             </li>
             <li>{CONTACT.whatsapp}</li>
             <li>{CONTACT.location}</li>
-            {CONTACT.socials.map((social) => (
-              <li key={social.label}>
-                <a
-                  href={social.href}
-                  className="footer__link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {social.label}
-                </a>
-              </li>
-            ))}
           </ul>
         </div>
       </div>

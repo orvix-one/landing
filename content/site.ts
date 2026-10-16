@@ -26,12 +26,6 @@ export const CONTACT = {
     region: 'Santa Cruz',
     country: 'BO',
   },
-  socials: [
-    // PLACEHOLDER: replace with real profile URLs
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/orvix', icon: 'linkedin' },
-    { label: 'Instagram', href: 'https://www.instagram.com/orvix', icon: 'instagram' },
-    { label: 'Facebook', href: 'https://www.facebook.com/orvix', icon: 'facebook' },
-  ],
 } as const;
 
 export function whatsappUrl(message: string = CONTACT.whatsappMessage): string {

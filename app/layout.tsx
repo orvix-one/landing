@@ -55,7 +55,6 @@ const jsonLd = {
     addressCountry: CONTACT.address.country,
   },
   areaServed: ['BO', 'Latin America'],
-  sameAs: CONTACT.socials.map((social) => social.href),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
