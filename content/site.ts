@@ -6,10 +6,10 @@
 export const SITE = {
   name: 'Orvix',
   url: 'https://orvix.one',
-  title: 'Orvix — Desarrollo de software a medida',
+  title: 'Orvix — Desarrollamos tu software',
   description:
     'Ingeniería senior con velocidad de IA. Desarrollamos plataformas web, MVPs, dashboards e integraciones para empresas en Bolivia y Latam. 8+ años de experiencia.',
-  tagline: 'Software a medida. Calidad senior y velocidad de IA.',
+  tagline: 'Creamos tu software. Calidad senior y velocidad de IA.',
   locale: 'es_BO',
   ogImage: '/og-image.png', // PLACEHOLDER: 1200x630 image, not yet in /public
 } as const;
@@ -18,7 +18,7 @@ export const CONTACT = {
   whatsapp: '+59165510510', // PLACEHOLDER: confirm number
   email: 'hola@orvix.one', // PLACEHOLDER: confirm mailbox
   location: 'Santa Cruz de la Sierra, Bolivia',
-  whatsappMessage: 'Hola Orvix, quiero hablar sobre un proyecto.',
+  whatsappMessage: 'Hola Orvix, quiero cotizar un software',
   address: {
     // PLACEHOLDER: JSON-LD address details
     streetAddress: '',
@@ -48,8 +48,8 @@ export const NAV = {
 
 export const HERO = {
   brand: 'ORVIX',
-  title: 'Creamos el software que necesitas, calidad senior y velocidad de IA.',
-  subtitle: 'Software a medida, más rápido y sin sacrificar calidad.',
+  title: 'Creamos el software que necesitas, calidad senior y velocidad de IA',
+  subtitle: 'Software que funciona, más rápido y sin sacrificar calidad.',
   primaryCta: { label: 'Agenda una llamada', href: '#contacto' },
   secondaryCta: { label: 'Escríbenos por WhatsApp' }, // href: whatsappUrl()
   trust: ['8+ años entregando software', 'Estándares internacionales', 'AI-native development'],
