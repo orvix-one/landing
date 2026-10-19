@@ -9,7 +9,6 @@ export interface ContactFormData {
   whatsapp: string;
   projectType: string;
   modality: ContactModality;
-  budget: string;
   message: string;
 }
 
@@ -25,7 +24,6 @@ export const EMPTY_CONTACT: ContactFormData = {
   whatsapp: '',
   projectType: '',
   modality: '',
-  budget: '',
   message: '',
 };
 
@@ -38,20 +36,10 @@ export function validateContact(data: ContactFormData): ContactErrors {
   const errors: ContactErrors = {};
 
   if (!data.name.trim()) errors.name = msg.required;
-  if (!data.email.trim()) errors.email = msg.required;
-  else if (!EMAIL_RE.test(data.email.trim())) errors.email = msg.email;
-  if (data.whatsapp.trim() && !PHONE_RE.test(data.whatsapp.trim())) errors.whatsapp = msg.whatsapp;
+  if (!data.whatsapp.trim()) errors.whatsapp = msg.required;
+  else if (!PHONE_RE.test(data.whatsapp.trim())) errors.whatsapp = msg.whatsapp;
+  if (data.email.trim() && !EMAIL_RE.test(data.email.trim())) errors.email = msg.email;
   if (!data.message.trim()) errors.message = msg.required;
 
   return errors;
-}
-
-export async function submitContact(data: ContactFormData): Promise<ContactSubmitResult> {
-  if (Object.keys(validateContact(data)).length > 0) {
-    return { ok: false, error: CONTACT_SECTION.errors.summary };
-  }
-
-  // TODO: connect the backend / email provider here (endpoint, auth, retries).
-  // Until then the payload is accepted but not delivered anywhere.
-  return { ok: true };
 }

@@ -6,7 +6,7 @@
 export const SITE = {
   name: 'Orvix',
   url: 'https://orvix.one',
-  title: 'Orvix — Desarrollamos tu software',
+  title: 'Orvix - Desarrollamos tu software',
   description:
     'Ingeniería senior con velocidad de IA. Desarrollamos plataformas web, MVPs, dashboards e integraciones para empresas en Bolivia y Latam. 8+ años de experiencia.',
   tagline: 'Creamos tu software. Calidad senior y velocidad de IA.',
@@ -246,15 +246,6 @@ export const FAQ = {
   ],
 } as const;
 
-export const BUDGETS = [
-  // PLACEHOLDER: adjust ranges
-  'Menos de $1.000',
-  '$1.000 – $5.000',
-  '$5.000 – $15.000',
-  'Más de $15.000',
-  'Prefiero hablarlo',
-] as const;
-
 export const MODALITY_OPTIONS = [
   { value: 'cerrado', label: 'Proyecto Cerrado' },
   { value: 'continuo', label: 'Desarrollo Continuo' },
@@ -274,7 +265,6 @@ export const CONTACT_SECTION = {
     whatsapp: 'WhatsApp',
     projectType: 'Tipo de proyecto',
     modality: 'Modalidad',
-    budget: 'Presupuesto estimado',
     message: 'Mensaje',
   },
   select: 'Selecciona una opción',

@@ -3,7 +3,6 @@
 import { type ChangeEvent, type FormEvent, useEffect, useRef, useState } from 'react';
 import { sendContact } from '@/app/actions/contact';
 import {
-  BUDGETS,
   CONTACT,
   CONTACT_SECTION,
   MODALITY_OPTIONS,
@@ -23,7 +22,7 @@ import { useContactStore } from '@/shared/store/contact';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
-const FIELD_ORDER: ContactField[] = ['name', 'email', 'whatsapp', 'message'];
+const FIELD_ORDER: ContactField[] = ['name', 'whatsapp', 'email', 'message'];
 const F = CONTACT_SECTION.fields;
 
 export function ContactForm() {
@@ -129,8 +128,8 @@ export function ContactForm() {
 
   const name = field('name', true);
   const company = field('company');
-  const email = field('email', true);
-  const whatsapp = field('whatsapp');
+  const email = field('email');
+  const whatsapp = field('whatsapp', true);
   const message = field('message', true);
 
   return (
@@ -154,14 +153,14 @@ export function ContactForm() {
 
       <div className="contact-form__row">
         <div className="contact-form__field">
-          {renderLabel('email', F.email, true)}
-          <input {...email} type="email" autoComplete="email" className="contact-form__input" />
-          {renderError('email')}
-        </div>
-        <div className="contact-form__field">
-          {renderLabel('whatsapp', F.whatsapp)}
+          {renderLabel('whatsapp', F.whatsapp, true)}
           <input {...whatsapp} type="tel" autoComplete="tel" className="contact-form__input" />
           {renderError('whatsapp')}
+        </div>
+        <div className="contact-form__field">
+          {renderLabel('email', F.email)}
+          <input {...email} type="email" autoComplete="email" className="contact-form__input" />
+          {renderError('email')}
         </div>
       </div>
 
@@ -203,25 +202,6 @@ export function ContactForm() {
             ))}
           </select>
         </div>
-      </div>
-
-      <div className="contact-form__field">
-        {renderLabel('budget', F.budget)}
-        <select
-          id="contact-budget"
-          name="budget"
-          value={data.budget}
-          onChange={onChange('budget')}
-          disabled={status === 'loading'}
-          className="contact-form__input"
-        >
-          <option value="">{CONTACT_SECTION.select}</option>
-          {BUDGETS.map((range) => (
-            <option key={range} value={range}>
-              {range}
-            </option>
-          ))}
-        </select>
       </div>
 
       <div className="contact-form__field">
