@@ -1,7 +1,7 @@
 /* Floating glass pill, always pinned near the top of the viewport. */
 .header {
   position: fixed;
-  top: var(--header-offset);
+  top: calc(var(--options-bar-height, 0px) + var(--header-offset));
   left: 50%;
   z-index: var(--z-header);
   width: min(calc(100% - 2 * var(--header-offset)), 980px);
@@ -9,7 +9,7 @@
   transition: top 0.3s ease;
 
   &--scrolled {
-    top: calc(var(--header-offset) * 0.6);
+    top: calc(var(--options-bar-height, 0px) + var(--header-offset) * 0.6);
   }
 
   &__pill {
@@ -42,18 +42,13 @@
     gap: 0.55rem;
   }
 
-  &__logo-img {
-    display: block;
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
-  }
+  &__wordmark {
+    --wordmark-iso-color: var(--color-accent);
 
-  &__logo-text {
-    font-size: 1.1rem;
+    font-size: 1.75rem;
     font-weight: var(--font-semibold);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    line-height: 1;
+    letter-spacing: -0.02em;
   }
 
   &__toggle {

@@ -2,19 +2,15 @@ import './styles.css';
 import { HERO, whatsappUrl } from '@/content/site';
 import { ButtonLink } from '@/shared/components/ui/Button';
 import { Highlight } from '@/shared/components/ui/Highlight';
+import { Wordmark } from '@/shared/components/ui/Wordmark';
 
 export function Hero() {
-  const [initial, ...rest] = HERO.brand.toUpperCase();
-
   return (
     <section id="inicio" className="hero" aria-labelledby="hero-title">
       <div className="container hero__inner">
         <h1 id="hero-title" className="hero__heading">
           <span className="hero__wordmark" aria-label={HERO.brand}>
-            <span className="hero__initial" aria-hidden="true">
-              {initial}
-            </span>
-            <span aria-hidden="true">{rest.join('')}</span>
+            <Wordmark spin />
             <span className="hero__sticker" aria-hidden="true">
               {HERO.sticker}
             </span>

@@ -1,7 +1,7 @@
 import './styles.css';
 
-import Image from 'next/image';
 import { CONTACT, FOOTER, NAV, SITE } from '@/content/site';
+import { Wordmark } from '@/shared/components/ui/Wordmark';
 
 export default function Footer() {
   return (
@@ -9,8 +9,7 @@ export default function Footer() {
       <div className="container footer__inner">
         <div className="footer__brand">
           <a href="#inicio" className="footer__logo" aria-label={SITE.name}>
-            <Image src="/logo.png" alt="" width={32} height={32} />
-            <span>{SITE.name}</span>
+            <Wordmark lockup="above" />
           </a>
           <p className="footer__tagline">{SITE.tagline}</p>
         </div>

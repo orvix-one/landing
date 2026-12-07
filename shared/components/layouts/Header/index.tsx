@@ -2,12 +2,12 @@
 
 import './styles.css';
 
-import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 import { NAV, SITE } from '@/content/site';
 import { buttonClass } from '@/shared/components/ui/Button';
 import { Icon } from '@/shared/components/ui/Icon';
+import { Wordmark } from '@/shared/components/ui/Wordmark';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -35,15 +35,7 @@ export default function Header() {
     <header className={clsx('header', { 'header--scrolled': isScrolled || isOpen })}>
       <div className="header__pill">
         <a href="#inicio" className="header__logo" aria-label={SITE.name} onClick={close}>
-          <Image
-            src="/logo.png"
-            alt=""
-            width={36}
-            height={36}
-            className="header__logo-img"
-            priority
-          />
-          <span className="header__logo-text">{SITE.name}</span>
+          <Wordmark lockup="side" className="header__wordmark" />
         </a>
 
         <button

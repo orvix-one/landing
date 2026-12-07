@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { CONTACT, SITE } from '@/content/site';
-import { geistMono, instrument } from './fonts';
+import {
+  htmlDataAttributes,
+  OPTIONS_INIT_SCRIPT,
+} from '@/shared/components/layouts/OptionsBar/options';
+import { figtree, geist, geistMono, instrument } from './fonts';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -54,8 +58,15 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" data-theme="dark" className={`${instrument.variable} ${geistMono.variable}`}>
+    <html
+      lang="es"
+      data-theme="dark"
+      {...htmlDataAttributes}
+      suppressHydrationWarning
+      className={`${instrument.variable} ${geist.variable} ${figtree.variable} ${geistMono.variable}`}
+    >
       <body className="antialiased">
+        <script dangerouslySetInnerHTML={{ __html: OPTIONS_INIT_SCRIPT }} />
         {children}
         <script
           type="application/ld+json"

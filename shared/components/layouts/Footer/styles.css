@@ -14,11 +14,12 @@
   }
 
   &__logo {
+    --wordmark-iso-color: var(--color-accent);
+
     display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 1.2rem;
+    font-size: 2rem;
     font-weight: var(--font-semibold);
+    letter-spacing: -0.02em;
     color: var(--color-text);
   }
 
