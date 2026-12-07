@@ -6,10 +6,10 @@
 export const SITE = {
   name: 'Orvix',
   url: 'https://orvix.one',
-  title: 'Orvix - Desarrollamos tu software',
+  title: 'Orvix · Aceleramos la transformación digital de tu negocio',
   description:
-    'Ingeniería senior con velocidad de IA. Desarrollamos plataformas web, MVPs, dashboards e integraciones para empresas en Bolivia y Latam. 8+ años de experiencia.',
-  tagline: 'Creamos tu software. Calidad senior y velocidad de IA.',
+    'Digitalizamos tu operación, te ayudamos a adoptar IA y automatizamos procesos. Plataformas web, MVPs, dashboards e integraciones hechos por ingenieros senior.',
+  tagline: 'Aceleramos la transformación digital de tu negocio',
   locale: 'es_BO',
   ogImage: '/og-image.png', // PLACEHOLDER: 1200x630 image, not yet in /public
 } as const;
@@ -38,7 +38,7 @@ export const NAV = {
     { label: 'Servicios', href: '#servicios' },
     { label: 'Cómo trabajamos', href: '#modalidades' },
     { label: 'Proceso', href: '#proceso' },
-    { label: 'Contacto', href: '#contacto' },
+    { label: 'Equipo', href: '#equipo' },
   ],
   cta: { label: 'Hablemos', href: '#contacto' },
   skipLink: 'Saltar al contenido',
@@ -47,187 +47,212 @@ export const NAV = {
 } as const;
 
 export const HERO = {
-  brand: 'ORVIX',
-  title: 'Creamos el software que necesitas, calidad senior y velocidad de IA',
-  subtitle: 'Software que funciona, más rápido y sin sacrificar calidad.',
-  primaryCta: { label: 'Agenda una llamada', href: '#contacto' },
+  brand: 'Orvix',
+  sticker: 'Hecho por humanos',
+  statement: 'Aceleramos la transformación digital de tu *negocio*',
+  lead: 'Digitalizamos tu operación, te ayudamos a adoptar IA y automatizamos lo repetitivo',
+  primaryCta: { label: 'Empieza tu proyecto', href: '#contacto' },
   secondaryCta: { label: 'Escríbenos por WhatsApp' }, // href: whatsappUrl()
-  trust: ['8+ años entregando software', 'Estándares internacionales', 'AI-native development'],
-} as const;
-
-export const WHY = {
-  eyebrow: 'Por qué Orvix',
-  title: 'Lo senior no se negocia. La velocidad tampoco.',
-  items: [
-    {
-      mark: '8+',
-      title: 'Años en producción, no en prácticas.',
-      text: 'Ingenieros senior que ya entregaron para clientes en EE. UU. y plataformas globales.',
-    },
-    {
-      mark: 'IA',
-      title: 'Agentes que escriben. Personas que deciden.',
-      text: 'Desarrollo AI-native: entregamos antes, con arquitectura y revisión humanas.',
-    },
-    {
-      mark: '2',
-      title: 'Formas de trabajar. Cero fricción.',
-      text: 'Un proyecto cerrado a precio fijo, o un equipo que se suma al tuyo.',
-    },
+  // PLACEHOLDER: confirm figure before launch.
+  facts: [
+    { strong: '8+', text: 'años entregando software' },
+    { strong: 'Senior', text: 'ingenieros formados antes de la IA' },
   ],
 } as const;
 
+export const CLIENTS = {
+  label: 'Empresas y tecnologías con las que trabajamos',
+  // PLACEHOLDER: add logo paths under /public/clients/ once received.
+  items: [{ name: 'Ci Control' }, { name: 'Nfoke' }, { name: 'Social Haus' }] as {
+    name: string;
+    logo?: string;
+  }[],
+} as const;
+
 export const SERVICES = {
-  eyebrow: 'Servicios',
-  title: '¿Qué necesitas lograr?',
+  title: '¿Qué *servicios* necesitas?',
+  subtitle:
+    'Software que *mueve* a tu negocio. Tú pones el objetivo; nosotros elegimos la tecnología.',
   cta: 'Cotizar',
   // Order matters: tiles marked `wide` form the bento layout (rows of 2 + 1 columns).
   items: [
     {
       goal: 'Operar',
+      tone: 'lila',
       icon: 'layout',
       title: 'Plataformas web a medida',
-      text: 'Tu operación en un sistema hecho para ella.',
+      text: 'Tu operación en un sistema hecho para ella: pedidos, inventario, facturación y reportes',
       wide: true,
     },
     {
       goal: 'Lanzar',
+      tone: 'plain',
       icon: 'rocket',
       title: 'MVPs y productos digitales',
-      text: 'De la idea a usuarios reales, sin rodeos.',
+      text: 'De la idea a usuarios reales. Validamos rápido y crecemos con datos.',
       wide: false,
     },
     {
       goal: 'Vender',
+      tone: 'plain',
       icon: 'globe',
       title: 'Landing pages y sitios corporativos',
-      text: 'Sitios rápidos que convierten visitas en clientes.',
+      text: 'Sitios rápidos, bilingües y medibles que convierten visitas en clientes',
       wide: false,
     },
     {
       goal: 'Automatizar',
+      tone: 'menta',
       icon: 'spark',
       title: 'Automatización con IA y agentes',
-      text: 'El trabajo repetitivo, en piloto automático.',
+      text: 'Emails, reportes, carga de datos y atención, en piloto automático',
       wide: true,
     },
     {
       goal: 'Decidir',
+      tone: 'plain',
       icon: 'chart',
       title: 'Dashboards y analítica de datos',
-      text: 'Tus datos y tu ERP en una sola vista.',
+      text: 'Tus datos y tu ERP en una sola vista, en vivo',
       wide: true,
     },
     {
       goal: 'Conectar',
+      tone: 'plain',
       icon: 'plug',
       title: 'Integraciones y APIs',
-      text: 'Pagos, fintech y servicios externos, hablando entre sí.',
+      text: 'Pagos, ERPs y servicios externos hablando entre sí',
       wide: false,
     },
   ],
 } as const;
 
-export type ModalityId = 'cerrado' | 'continuo';
+export type ModalityId = 'cerrado' | 'continuo' | 'fde';
 
 export const MODALITIES = {
-  eyebrow: 'Cómo trabajamos',
-  title: 'Dos modalidades, cero fricción',
+  title: '¿Cómo quieres *trabajar* con nosotros?',
+  subtitle:
+    'Elige la que encaja con tu momento. Si no sabes cuál, lo vemos en la *primera llamada*.',
   bestFor: 'Ideal para',
-  note: 'Cotización clara en 48 horas.',
   items: [
     {
       id: 'cerrado',
-      title: 'Proyecto Cerrado',
-      text: 'Alcance definido, precio fijo y fecha de entrega.',
+      kicker: 'Alcance definido',
+      title: 'Proyecto cerrado',
+      text: 'Precio fijo y fecha de entrega. Sabes qué recibes y cuándo.',
       bestFor: ['Un sitio web', 'Un MVP', 'Un dashboard', 'Un sistema específico'],
       cta: 'Cotizar proyecto',
     },
     {
       id: 'continuo',
-      title: 'Desarrollo Continuo',
-      text: 'Ingenieros senior que se suman a tu equipo. Horas mensuales, flexibles.',
+      kicker: 'Horas mensuales',
+      title: 'Desarrollo continuo',
+      text: 'Ingenieros senior que se suman a tu equipo, con horas mensuales flexibles',
       bestFor: ['Un producto en marcha', 'Un backlog', 'Escalar tu equipo'],
       cta: 'Sumar ingenieros',
+    },
+    {
+      id: 'fde',
+      kicker: 'Forward Deployed Engineer',
+      badge: 'Nuevo',
+      title: 'Ingeniero en tu empresa',
+      text: 'Un ingeniero de Orvix trabaja dentro de tu empresa, al lado de tu equipo. Entiende cómo operan, encuentra qué digitalizar o automatizar y lo construye ahí mismo.',
+      bestFor: [
+        'Digitalizar procesos en papel o Excel',
+        'Adoptar IA en tu operación',
+        'Proyectos sin alcance claro todavía',
+      ],
+      cta: 'Sumar un FDE',
     },
   ],
 } as const;
 
 export const PROCESS = {
-  eyebrow: 'Proceso',
-  title: 'De la idea a producción, en cuatro pasos.',
+  title: 'Así llevamos tu idea a *producción*',
+  subtitle: 'Cuatro pasos, *sin cajas negras*',
   steps: [
-    { icon: 'search', title: 'Descubrimiento', text: 'Entendemos tu problema y tu meta.' },
-    { icon: 'layers', title: 'Prototipo', text: 'Lo ves y lo validas antes del código.' },
+    {
+      icon: 'search',
+      title: 'Descubrimiento',
+      text: 'Entendemos tu problema y tu meta',
+      output: 'Alcance y cotización',
+    },
+    {
+      icon: 'layers',
+      title: 'Prototipo',
+      text: 'Lo ves y lo validas antes del código',
+      output: 'Diseño clickeable',
+    },
     {
       icon: 'code',
       title: 'Desarrollo iterativo',
-      text: 'Entregas cada semana, desde el día uno.',
+      text: 'Entregas cada semana, desde el día uno',
+      output: 'Demo cada viernes',
     },
     {
       icon: 'rocket',
       title: 'Lanzamiento y soporte',
-      text: 'Salimos a producción y seguimos mejorando.',
+      text: 'Salimos a producción y seguimos mejorando',
+      output: 'En vivo y con soporte',
     },
   ],
 } as const;
 
 export const AI = {
-  eyebrow: 'IA en nuestro flujo',
-  title: 'La IA acelera. La experiencia decide.',
+  title: '¿Cómo usamos la *IA*?',
+  subtitle: 'Agentes que escriben. *Personas que deciden.*',
   points: [
-    'Agentes de código para entregar más rápido.',
-    'Testing automatizado en cada cambio.',
-    'Más tiempo para arquitectura y producto.',
+    'Automatizamos procesos con agentes de IA',
+    'Integramos IA en los sistemas que ya usas',
+    'Todo pasa por revisión de un ingeniero',
   ],
-  closing: 'Todo el código pasa por revisión humana.',
-  techTitle: 'Nuestro stack',
+  chat: {
+    label: 'Ejemplo: pedidos por WhatsApp',
+    messages: [
+      {
+        role: 'agent',
+        author: 'Agente IA',
+        text: 'Conecté WhatsApp con el sistema: el agente lee el mensaje, arma el pedido y lo carga solo.',
+      },
+      {
+        role: 'human',
+        author: 'Ingeniero senior',
+        text: 'Antes de confirmar, que revise el stock. Si falta algo, que avise a ventas.',
+      },
+    ],
+    result: 'Validación de stock agregada · revisado y aprobado',
+  },
 } as const;
 
-export const PROJECTS = {
-  eyebrow: 'Tipos de proyectos',
-  title: 'Lo que podemos construir para ti',
-  cta: 'Hablemos de esto',
-  // projectType must match a SERVICES title so the form gets preselected.
-  items: [
-    {
-      type: 'Landing',
-      headline: 'Tu mejor vendedor, abierto 24/7.',
-      projectType: 'Landing pages y sitios corporativos',
-    },
-    {
-      type: 'Sistemas de información',
-      headline: 'Toda tu operación, en un solo lugar.',
-      projectType: 'Plataformas web a medida',
-    },
-    {
-      type: 'Dashboards de Business Intelligence',
-      headline: 'Decide con datos, no con intuición.',
-      projectType: 'Dashboards y analítica de datos',
-    },
-    {
-      type: 'Flujos de trabajo con IA',
-      headline: 'Horas de tareas repetitivas, automatizadas.',
-      projectType: 'Automatización con IA y agentes',
-    },
-  ],
+export const TEAM = {
+  title: '¿Quién construye tu *software*?',
+  subtitle: '*Personas reales.* Hablas directo con quien construye tu producto.',
+  // PLACEHOLDER: replace with a 21:9 team photo.
+  photo: {
+    src: undefined as string | undefined,
+    alt: 'Equipo de Orvix',
+    placeholder: 'Foto del equipo',
+  },
 } as const;
 
 export const FAQ = {
-  eyebrow: 'FAQ',
-  title: 'Preguntas frecuentes',
+  title: 'Preguntas *frecuentes*',
   items: [
     {
       q: '¿Cuánto cuesta un proyecto?',
-      a: 'Depende del alcance. Te damos una cotización clara en 48 horas, sin compromiso.',
+      a: 'Depende del alcance. Lo definimos contigo en la primera llamada, sin compromiso.',
     },
     {
       q: '¿Cuánto tarda?',
       a: 'Una landing, semanas. Un MVP o sistema, pocos meses. Lo definimos en el descubrimiento.',
     },
     {
-      q: '¿Trabajan con empresas fuera de Bolivia?',
-      a: 'Sí. Trabajamos remoto y ya entregamos para clientes en EE. UU. y plataformas globales.',
+      q: '¿Trabajan con empresas de otros países?',
+      a: 'Sí. Trabajamos remoto, en español e inglés, con empresas de cualquier país.',
+    },
+    {
+      q: '¿Qué es un FDE?',
+      a: 'Forward Deployed Engineer: un ingeniero de Orvix que trabaja dentro de tu empresa para entender tu operación y digitalizarla desde adentro.',
     },
     {
       q: '¿Quién es dueño del código?',
@@ -247,17 +272,17 @@ export const FAQ = {
 } as const;
 
 export const MODALITY_OPTIONS = [
-  { value: 'cerrado', label: 'Proyecto Cerrado' },
-  { value: 'continuo', label: 'Desarrollo Continuo' },
+  { value: 'cerrado', label: 'Proyecto cerrado' },
+  { value: 'continuo', label: 'Desarrollo continuo' },
+  { value: 'fde', label: 'Ingeniero en tu empresa (FDE)' },
   { value: 'no-se', label: 'No sé aún' },
 ] as const;
 
 export const OTHER_PROJECT_TYPE = 'Otro';
 
 export const CONTACT_SECTION = {
-  eyebrow: 'Contacto',
-  title: '¿Tienes un proyecto en mente? Hablemos.',
-  subtitle: 'Cuéntanos tu idea. Te respondemos con una cotización clara en 48 horas.',
+  title: '¿Tienes una *idea*? Hablemos',
+  subtitle: 'Cuéntanos qué necesitas y te respondemos con una propuesta',
   fields: {
     name: 'Nombre',
     company: 'Empresa',
@@ -278,11 +303,11 @@ export const CONTACT_SECTION = {
     summary: 'Revisa los campos marcados.',
   },
   success: {
-    title: '¡Mensaje enviado!',
+    title: 'Mensaje enviado',
     text: 'Te contactaremos pronto. Si es urgente, escríbenos por WhatsApp.',
   },
   error: {
-    title: 'No pudimos enviar tu mensaje.',
+    title: 'No pudimos enviar tu mensaje',
     text: 'Inténtalo de nuevo o escríbenos directamente.',
   },
   channels: {
@@ -300,6 +325,6 @@ export const FOOTER = {
 
 export const NOT_FOUND = {
   title: '404',
-  text: '¡Uy! Esta ruta no existe',
+  text: 'Esta página no existe',
   back: 'Volver al inicio',
 } as const;

@@ -1,6 +1,6 @@
 import { CONTACT_SECTION } from '@/content/site';
 
-export type ContactModality = 'cerrado' | 'continuo' | 'no-se' | '';
+export type ContactModality = 'cerrado' | 'continuo' | 'fde' | 'no-se' | '';
 
 export interface ContactFormData {
   name: string;

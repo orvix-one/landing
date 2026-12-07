@@ -1,8 +1,69 @@
 .ai-tech {
+  &__layout {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+
+    @media (width >= 960px) {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+  }
+
   &__points {
     display: grid;
     gap: 1.1rem;
-    max-width: 40rem;
+  }
+
+  &__chat {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 18px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  &__chat-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-subtle);
+  }
+
+  &__msg {
+    max-width: 88%;
+    padding: 11px 14px;
+    border-radius: var(--radius-md);
+    font-size: 0.95rem;
+    line-height: 1.45;
+
+    & small {
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: var(--font-medium);
+      opacity: 0.8;
+    }
+
+    &--agent {
+      background: var(--color-surface-hover);
+    }
+
+    &--human {
+      justify-self: end;
+      background: var(--color-accent-solid);
+      color: var(--color-on-accent);
+    }
+
+    &--ok {
+      max-width: none;
+      border: 1px solid var(--color-border);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--color-accent-2);
+    }
   }
 
   &__point {
@@ -15,74 +76,6 @@
   &__check {
     flex-shrink: 0;
     margin-top: 0.15rem;
-    color: var(--color-accent-2);
-  }
-
-  &__closing {
-    margin-top: 1.5rem;
-    padding-left: 1rem;
-    border-left: 3px solid var(--color-accent);
-    color: var(--color-text-muted);
-  }
-
-  &__tech-title {
-    margin-top: clamp(3rem, 6vw, 4.5rem);
-    margin-bottom: 1.25rem;
-    font-size: 0.85rem;
-    font-weight: var(--font-semibold);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-text-subtle);
-  }
-
-  &__logos {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
-
-    @media (width >= 640px) {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    @media (width >= 1024px) {
-      grid-template-columns: repeat(8, 1fr);
-    }
-  }
-
-  &__monogram {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    border: 1.5px solid currentColor;
-    border-radius: 7px;
-    font-size: 0.75rem;
-    font-weight: var(--font-extrabold);
-    letter-spacing: -0.02em;
-  }
-
-  &__logo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 5.5rem;
-    padding: 1rem 0.5rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    font-size: 0.85rem;
-    font-weight: var(--font-medium);
-    text-align: center;
-    color: var(--color-text-subtle);
-    transition:
-      color 0.2s ease,
-      border-color 0.2s ease;
-
-    &:hover {
-      color: var(--color-text);
-      border-color: var(--color-border-strong);
-    }
+    color: var(--color-accent);
   }
 }

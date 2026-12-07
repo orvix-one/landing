@@ -12,7 +12,6 @@ export function Contact() {
       <div className="container">
         <SectionHeader
           id="contacto-title"
-          eyebrow={CONTACT_SECTION.eyebrow}
           title={CONTACT_SECTION.title}
           subtitle={CONTACT_SECTION.subtitle}
         />

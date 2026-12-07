@@ -10,7 +10,12 @@ export function Process() {
   return (
     <section id="proceso" className="section" aria-labelledby="proceso-title">
       <div className="container">
-        <SectionHeader id="proceso-title" eyebrow={PROCESS.eyebrow} title={PROCESS.title} center />
+        <SectionHeader
+          id="proceso-title"
+          title={PROCESS.title}
+          subtitle={PROCESS.subtitle}
+          center
+        />
         <ol className="process__steps">
           {PROCESS.steps.map((step, index) => (
             <Fragment key={step.title}>
@@ -25,6 +30,7 @@ export function Process() {
                 </div>
                 <h3 className="process__title">{step.title}</h3>
                 <p className="process__text">{step.text}</p>
+                <p className="process__output">→ {step.output}</p>
               </li>
               {index < last && (
                 <li

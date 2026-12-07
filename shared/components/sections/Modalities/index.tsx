@@ -11,12 +11,16 @@ export function Modalities() {
       <div className="container">
         <SectionHeader
           id="modalidades-title"
-          eyebrow={MODALITIES.eyebrow}
           title={MODALITIES.title}
+          subtitle={MODALITIES.subtitle}
         />
         <div className="modalities__grid">
           {MODALITIES.items.map((item, index) => (
             <article key={item.id} className="modalities__card">
+              <p className="modalities__kicker">
+                {item.kicker}
+                {'badge' in item && <span className="modalities__badge">{item.badge}</span>}
+              </p>
               <h3 className="modalities__title">{item.title}</h3>
               <p className="modalities__text">{item.text}</p>
               <p className="modalities__label">{MODALITIES.bestFor}</p>
@@ -37,7 +41,6 @@ export function Modalities() {
             </article>
           ))}
         </div>
-        <p className="modalities__note">{MODALITIES.note}</p>
       </div>
     </section>
   );

@@ -6,7 +6,7 @@ export function Faq() {
   return (
     <section id="faq" className="section" aria-labelledby="faq-title">
       <div className="container faq__container">
-        <SectionHeader id="faq-title" eyebrow={FAQ.eyebrow} title={FAQ.title} />
+        <SectionHeader id="faq-title" title={FAQ.title} />
         <div className="faq__list">
           {FAQ.items.map((item) => (
             <details key={item.q} name="faq" className="faq__item">

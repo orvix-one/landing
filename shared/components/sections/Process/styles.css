@@ -27,9 +27,9 @@
     height: 148px;
     margin-bottom: 1.5rem;
     border-radius: 50%;
-    border: 2px solid var(--color-accent);
+    border: 1px solid var(--color-border-strong);
     color: var(--color-accent);
-    background: radial-gradient(circle, var(--glow-accent-2), transparent 70%);
+    background: var(--color-surface);
     transition: transform 0.3s ease;
 
     @media (width >= 1200px) {
@@ -43,13 +43,9 @@
   }
 
   &__step--final &__circle {
-    border: 0;
+    border-color: var(--color-accent-solid);
     color: var(--color-on-accent);
-    background: linear-gradient(140deg, var(--color-accent-solid) 0%, var(--color-accent-2) 100%);
-    box-shadow:
-      0 0 36px var(--glow-accent),
-      0 0 80px var(--glow-accent-2);
-    animation: process-pulse 3.2s ease-in-out infinite;
+    background: var(--color-accent-solid);
   }
 
   &__badge {
@@ -62,16 +58,18 @@
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    font-size: 0.95rem;
-    font-weight: var(--font-extrabold);
-    color: var(--color-text);
-    background: var(--color-bg-elevated);
-    border: 1px solid var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: var(--font-medium);
+    color: var(--color-text-subtle);
+    background: var(--color-surface-hover);
+    border: 1px solid var(--color-border);
   }
 
   &__title {
     font-size: 1.15rem;
-    font-weight: var(--font-bold);
+    font-weight: var(--font-semibold);
+    letter-spacing: -0.01em;
   }
 
   &__text {
@@ -80,12 +78,20 @@
     color: var(--color-text-muted);
   }
 
+  &__output {
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: var(--font-medium);
+    color: var(--color-accent-2);
+  }
+
   /* Animated arrows: dashes flow forward and the head nudges, staggered left to right */
   &__connector {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--color-accent-2);
+    color: var(--color-accent);
     transform: rotate(90deg);
     padding-block: 0.5rem;
 
@@ -116,11 +122,6 @@
     stroke-dasharray: 4 6;
     animation: process-flow 0.9s linear infinite;
   }
-
-  &__arrow-head {
-    animation: process-glow 1.8s ease-in-out infinite;
-    animation-delay: var(--delay, 0s);
-  }
 }
 
 @keyframes process-flow {
@@ -138,29 +139,5 @@
   50% {
     transform: translateX(6px);
     opacity: 1;
-  }
-}
-
-@keyframes process-glow {
-  0%,
-  100% {
-    filter: none;
-  }
-  50% {
-    filter: drop-shadow(0 0 6px currentColor);
-  }
-}
-
-@keyframes process-pulse {
-  0%,
-  100% {
-    box-shadow:
-      0 0 30px var(--glow-accent),
-      0 0 60px var(--glow-accent-2);
-  }
-  50% {
-    box-shadow:
-      0 0 50px var(--glow-accent),
-      0 0 110px var(--glow-accent-2);
   }
 }

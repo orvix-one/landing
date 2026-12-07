@@ -1,6 +1,5 @@
 .contact {
-  background:
-    radial-gradient(50% 45% at 85% 100%, var(--glow-accent), transparent 70%), var(--color-bg);
+  background: var(--color-bg);
 
   &__layout {
     display: grid;
@@ -28,20 +27,20 @@
     transition: border-color 0.2s ease;
 
     &:is(a):hover {
-      border-color: var(--color-border-strong);
+      border-color: var(--color-accent-deep);
     }
   }
 
   &__icon {
     flex-shrink: 0;
-    color: var(--color-accent-2);
+    color: var(--color-accent);
   }
 
   &__channel-label {
     display: block;
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: var(--font-medium);
     color: var(--color-text-subtle);
   }
 
@@ -58,8 +57,7 @@
   padding: clamp(1.5rem, 4vw, 2.75rem);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-card);
+  border-radius: var(--radius-lg);
 
   &__row {
     display: grid;
@@ -72,13 +70,14 @@
 
   &__field {
     display: grid;
-    gap: 0.4rem;
+    gap: 6px;
     align-content: start;
   }
 
   &__label {
-    font-size: 0.95rem;
+    font-size: 0.875rem;
     font-weight: var(--font-medium);
+    color: var(--color-text-subtle);
   }
 
   &__optional {
@@ -88,22 +87,22 @@
 
   &__input {
     width: 100%;
-    padding: 0.75rem 0.9rem;
-    background: var(--color-bg);
+    padding: 11px 13px;
+    background: var(--color-surface);
     color: var(--color-text);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 12px;
     font-size: 1rem;
     transition: border-color 0.2s ease;
 
-    &:hover {
-      border-color: var(--color-border-strong);
+    &:hover,
+    &:focus {
+      border-color: var(--color-accent-deep);
     }
 
     &:focus-visible {
       outline: 2px solid var(--color-focus);
-      outline-offset: 1px;
-      border-color: var(--color-focus);
+      outline-offset: 3px;
     }
 
     &[aria-invalid="true"] {
@@ -136,7 +135,8 @@
 
   &__done-title {
     font-size: 1.5rem;
-    font-weight: var(--font-bold);
-    color: var(--color-success);
+    font-weight: var(--font-semibold);
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-accent-2);
   }
 }
