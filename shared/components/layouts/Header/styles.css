@@ -25,7 +25,6 @@
     border-radius: var(--radius-full);
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     backdrop-filter: blur(14px) saturate(140%);
-    box-shadow: 0 10px 40px rgb(0 0 0 / 0.35);
     transition: border-color 0.3s ease;
 
     @media (width >= 768px) {
@@ -52,7 +51,7 @@
 
   &__logo-text {
     font-size: 1.1rem;
-    font-weight: var(--font-extrabold);
+    font-weight: var(--font-semibold);
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -83,8 +82,7 @@
     padding: 1.25rem;
     background: var(--color-bg-elevated);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-xl);
-    box-shadow: 0 20px 50px rgb(0 0 0 / 0.45);
+    border-radius: var(--radius-lg);
 
     &--open {
       display: flex;

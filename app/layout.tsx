@@ -1,12 +1,7 @@
-import { Figtree } from 'next/font/google';
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { CONTACT, SITE } from '@/content/site';
-
-const figtree = Figtree({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-});
+import { geistMono, instrument } from './fonts';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -33,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#050507',
+  themeColor: '#0C0A14',
   colorScheme: 'dark',
 };
 
@@ -59,8 +54,8 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" data-theme="dark">
-      <body className={`${figtree.className} antialiased`}>
+    <html lang="es" data-theme="dark" className={`${instrument.variable} ${geistMono.variable}`}>
+      <body className="antialiased">
         {children}
         <script
           type="application/ld+json"

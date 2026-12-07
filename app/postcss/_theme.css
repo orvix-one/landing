@@ -1,61 +1,60 @@
-/* Semantic theme tokens. Components must use ONLY these (no hex, no primitives).
-   Adding a theme = filling another [data-theme] block with the same names. */
+/* Semantic theme tokens mapped from the Orvix Design System. Components must use ONLY these.
+   Light theme is defined but not wired to a toggle: set <html data-theme="light"> to try it. */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-bg: var(--neutral-950);
-  --color-bg-elevated: var(--neutral-900);
-  --color-surface: var(--neutral-850);
-  --color-surface-hover: var(--neutral-800);
-  --color-border: var(--neutral-700);
-  --color-border-strong: var(--neutral-500);
+  --color-bg: #0c0a14;
+  --color-bg-elevated: #16131f;
+  --color-surface: #16131f;
+  --color-surface-hover: #1e1a2b;
+  --color-border: #2c2742;
+  --color-border-strong: #6656ae;
 
-  --color-text: var(--neutral-50);
-  --color-text-muted: var(--neutral-300);
-  --color-text-subtle: var(--neutral-400);
+  --color-text: #f3f0ff;
+  --color-text-muted: #d9d3f2;
+  --color-text-subtle: #a49dc2;
 
-  --color-accent: var(--brand-indigo-light);
-  --color-accent-2: var(--brand-cyan-light);
-  --color-accent-solid: var(--brand-indigo);
-  --color-on-accent: var(--neutral-0);
+  --color-accent: #c4b5fd;
+  --color-accent-deep: #9f87f5;
+  --color-accent-solid: #c4b5fd;
+  --color-on-accent: #0c0a14;
+  --color-accent-2: #9af2cf;
+  --color-accent-2-solid: #9af2cf;
+  --color-spark: #ffb59a;
+  --color-spark-solid: #ffb59a;
 
-  --color-focus: var(--brand-cyan-light);
-  --color-success: var(--green-400);
-  --color-danger: var(--red-400);
+  --color-focus: #9af2cf;
+  --color-danger: #f87171;
 
-  --color-header-bg: rgb(5 5 7 / 0.72);
-  --glow-accent: rgb(78 70 180 / 0.35);
-  --glow-accent-2: rgb(59 162 196 / 0.18);
-  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px rgb(0 0 0 / 0.35);
+  --color-header-bg: rgb(12 10 20 / 0.78);
 }
 
-/* Draft light theme. Not wired to any toggle yet: set <html data-theme="light"> to try it. */
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --color-bg: var(--neutral-0);
-  --color-bg-elevated: var(--neutral-50);
-  --color-surface: var(--neutral-0);
-  --color-surface-hover: var(--neutral-50);
-  --color-border: var(--neutral-200);
-  --color-border-strong: var(--neutral-400);
+  --color-bg: #f7f5fc;
+  --color-bg-elevated: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f0edf9;
+  --color-border: #ddd7ee;
+  --color-border-strong: #857aae;
 
-  --color-text: var(--neutral-900);
-  --color-text-muted: var(--neutral-600);
-  --color-text-subtle: var(--neutral-500);
+  --color-text: #16132b;
+  --color-text-muted: #3a3552;
+  --color-text-subtle: #5e5878;
 
-  --color-accent: var(--brand-indigo);
-  --color-accent-2: var(--brand-cyan);
-  --color-accent-solid: var(--brand-indigo);
-  --color-on-accent: var(--neutral-0);
+  --color-accent: #5b3fd1;
+  --color-accent-deep: #8b6cf6;
+  --color-accent-solid: #c4b5fd;
+  --color-on-accent: #0c0a14;
+  --color-accent-2: #0f6e50;
+  --color-accent-2-solid: #9af2cf;
+  --color-spark: #a4441f;
+  --color-spark-solid: #ffb59a;
 
-  --color-focus: var(--brand-indigo);
-  --color-success: var(--green-700);
-  --color-danger: var(--red-700);
+  --color-focus: #5b3fd1;
+  --color-danger: #b91c1c;
 
-  --color-header-bg: rgb(255 255 255 / 0.8);
-  --glow-accent: rgb(78 70 180 / 0.12);
-  --glow-accent-2: rgb(59 162 196 / 0.1);
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.06);
+  --color-header-bg: rgb(247 245 252 / 0.85);
 }
