@@ -51,15 +51,34 @@
     letter-spacing: -0.02em;
   }
 
-  &__toggle {
+  &__actions {
+    display: flex;
+    align-items: center;
+
+    @media (width >= 768px) {
+      order: 2;
+    }
+  }
+
+  &__icon-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 50%;
-    color: var(--color-text);
+    color: var(--color-text-muted);
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
 
+    &:hover {
+      color: var(--color-text);
+      background: var(--color-surface-hover);
+    }
+  }
+
+  &__toggle {
     @media (width >= 768px) {
       display: none;
     }
@@ -86,6 +105,7 @@
     @media (width >= 768px) {
       position: static;
       display: flex;
+      margin-left: auto;
       flex-direction: row;
       align-items: center;
       gap: 1.5rem;

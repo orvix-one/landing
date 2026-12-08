@@ -44,6 +44,8 @@ export const NAV = {
   skipLink: 'Saltar al contenido',
   openMenu: 'Abrir menú',
   closeMenu: 'Cerrar menú',
+  toLightTheme: 'Cambiar a tema claro',
+  toDarkTheme: 'Cambiar a tema oscuro',
 } as const;
 
 export const HERO = {

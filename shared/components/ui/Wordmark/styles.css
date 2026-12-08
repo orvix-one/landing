@@ -1,7 +1,4 @@
-/*
- * Orvix lockup with the "Centrado" isotype: it replaces the "o", or sits beside or above "orvix".
- * Metrics come from the isotype canvas (Cap-4-Centrado artboard).
- */
+/* Orvix lockup: the isotype replaces the "o", or sits beside or above "orvix". */
 .wordmark {
   display: inline-block;
   white-space: nowrap;
@@ -17,8 +14,8 @@
     position: absolute;
     inset: 0;
     background: var(--wordmark-iso-color, currentColor);
-    -webkit-mask: url("/brand/iso-centrado.svg") center / contain no-repeat;
-    mask: url("/brand/iso-centrado.svg") center / contain no-repeat;
+    -webkit-mask: url("/brand/isotype.svg") center / contain no-repeat;
+    mask: url("/brand/isotype.svg") center / contain no-repeat;
   }
 }
 
@@ -44,7 +41,7 @@
   }
 }
 
-/* "Al lado" artboard: 96px mark, 18px gap beside 92px text. */
+/* Beside: 96px mark, 18px gap, 92px text. */
 /* Inline flow so vertical-align: middle centres the mark on the x-height, not the line box. */
 .wordmark--side .wordmark__mark {
   width: calc(96em / 92);
@@ -53,7 +50,7 @@
   vertical-align: middle;
 }
 
-/* "Arriba" artboard: 96px mark, 10px gap over 52px text. */
+/* Above: 96px mark, 10px gap, 52px text. */
 .wordmark--above {
   display: inline-flex;
   flex-direction: column;

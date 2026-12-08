@@ -1,5 +1,5 @@
 /* Semantic theme tokens mapped from the Orvix Design System. Components must use ONLY these.
-   Light theme is defined but not wired to a toggle: set <html data-theme="light"> to try it. */
+   <html data-theme> is set before paint from the stored choice or the system preference. */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -21,6 +21,7 @@
   --color-on-accent: #0c0a14;
   --color-accent-2: #9af2cf;
   --color-accent-2-solid: #9af2cf;
+  --color-underline: #9af2cf;
   --color-spark: #ffb59a;
   --color-spark-solid: #ffb59a;
 
@@ -50,6 +51,7 @@
   --color-on-accent: #0c0a14;
   --color-accent-2: #0f6e50;
   --color-accent-2-solid: #9af2cf;
+  --color-underline: #1a9c72;
   --color-spark: #a4441f;
   --color-spark-solid: #ffb59a;
 

@@ -7,6 +7,7 @@ import clsx from 'clsx';
 import { NAV, SITE } from '@/content/site';
 import { buttonClass } from '@/shared/components/ui/Button';
 import { Icon } from '@/shared/components/ui/Icon';
+import { ThemeToggle } from '@/shared/components/ui/ThemeToggle';
 import { Wordmark } from '@/shared/components/ui/Wordmark';
 
 export default function Header() {
@@ -38,16 +39,19 @@ export default function Header() {
           <Wordmark lockup="side" className="header__wordmark" />
         </a>
 
-        <button
-          type="button"
-          className="header__toggle"
-          aria-expanded={isOpen}
-          aria-controls="main-nav"
-          aria-label={isOpen ? NAV.closeMenu : NAV.openMenu}
-          onClick={() => setIsOpen((open) => !open)}
-        >
-          <Icon name={isOpen ? 'close' : 'menu'} size={24} />
-        </button>
+        <div className="header__actions">
+          <ThemeToggle className="header__icon-btn" />
+          <button
+            type="button"
+            className="header__icon-btn header__toggle"
+            aria-expanded={isOpen}
+            aria-controls="main-nav"
+            aria-label={isOpen ? NAV.closeMenu : NAV.openMenu}
+            onClick={() => setIsOpen((open) => !open)}
+          >
+            <Icon name={isOpen ? 'close' : 'menu'} size={24} />
+          </button>
+        </div>
 
         <nav
           id="main-nav"

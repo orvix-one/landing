@@ -1,6 +1,8 @@
+import Script from 'next/script';
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { CONTACT, SITE } from '@/content/site';
+import { THEME_INIT_SCRIPT } from '@/shared/components/ui/ThemeToggle/theme';
 import { geist, geistMono, instrument } from './fonts';
 
 export const metadata: Metadata = {
@@ -28,8 +30,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0C0A14',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#0C0A14' },
+    { media: '(prefers-color-scheme: light)', color: '#F7F5FC' },
+  ],
+  colorScheme: 'dark light',
 };
 
 // PLACEHOLDER: contact data comes from content/site.ts; fill in the street address there.
@@ -57,9 +62,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="es"
       data-theme="dark"
+      suppressHydrationWarning
       className={`${instrument.variable} ${geist.variable} ${geistMono.variable}`}
     >
       <body className="antialiased">
+        <Script id="theme-init" strategy="beforeInteractive">
+          {THEME_INIT_SCRIPT}
+        </Script>
         {children}
         <script
           type="application/ld+json"
