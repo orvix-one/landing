@@ -1,7 +1,7 @@
 /* Floating glass pill, always pinned near the top of the viewport. */
 .header {
   position: fixed;
-  top: calc(var(--options-bar-height, 0px) + var(--header-offset));
+  top: var(--header-offset);
   left: 50%;
   z-index: var(--z-header);
   width: min(calc(100% - 2 * var(--header-offset)), 980px);
@@ -9,7 +9,7 @@
   transition: top 0.3s ease;
 
   &--scrolled {
-    top: calc(var(--options-bar-height, 0px) + var(--header-offset) * 0.6);
+    top: calc(var(--header-offset) * 0.6);
   }
 
   &__pill {

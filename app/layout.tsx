@@ -1,11 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { CONTACT, SITE } from '@/content/site';
-import {
-  htmlDataAttributes,
-  OPTIONS_INIT_SCRIPT,
-} from '@/shared/components/layouts/OptionsBar/options';
-import { figtree, geist, geistMono, instrument } from './fonts';
+import { geist, geistMono, instrument } from './fonts';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -61,12 +57,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="es"
       data-theme="dark"
-      {...htmlDataAttributes}
-      suppressHydrationWarning
-      className={`${instrument.variable} ${geist.variable} ${figtree.variable} ${geistMono.variable}`}
+      className={`${instrument.variable} ${geist.variable} ${geistMono.variable}`}
     >
       <body className="antialiased">
-        <script dangerouslySetInnerHTML={{ __html: OPTIONS_INIT_SCRIPT }} />
         {children}
         <script
           type="application/ld+json"

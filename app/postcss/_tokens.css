@@ -2,6 +2,7 @@
 :root {
   /* Fonts */
   --font-family: var(--font-instrument), "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-wordmark: var(--font-geist), "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
   --font-regular: 400;
   --font-medium: 500;

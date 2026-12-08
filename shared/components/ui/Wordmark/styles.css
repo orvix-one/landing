@@ -1,101 +1,69 @@
 /*
- * Orvix lockup: the isotype either replaces the "o" or sits above "orvix".
- * Variant metrics come from the isotype canvas (Cap-2/4/6 artboards): the mark is centred on the
- * x-height and its box width sets the gap to "rvix". Driven by <html data-logo|lockup>.
+ * Orvix lockup with the "Centrado" isotype: it replaces the "o", or sits beside or above "orvix".
+ * Metrics come from the isotype canvas (Cap-4-Centrado artboard).
  */
 .wordmark {
-  --iso-src: url("/brand/iso-centrado.svg");
-  --iso-box: 1.433ex;
-  --iso-left: -0.112ex;
-  --iso-size: 1.755ex;
-
   display: inline-block;
   white-space: nowrap;
+  font-family: var(--font-wordmark);
   line-height: 1;
 
   &__mark {
     position: relative;
     display: inline-block;
-    width: var(--iso-box);
+  }
+
+  &__iso {
+    position: absolute;
+    inset: 0;
+    background: var(--wordmark-iso-color, currentColor);
+    -webkit-mask: url("/brand/iso-centrado.svg") center / contain no-repeat;
+    mask: url("/brand/iso-centrado.svg") center / contain no-repeat;
+  }
+}
+
+/* The mark is centred on the x-height; its box width sets the gap to "rvix". */
+.wordmark--replace {
+  & .wordmark__mark {
+    width: 1.433ex;
     height: 1ex;
     margin-right: 0.04em;
     vertical-align: baseline;
   }
 
-  &__iso {
-    position: absolute;
-    left: var(--iso-left);
-    top: calc(0.5ex - var(--iso-size) / 2);
-    width: var(--iso-size);
-    height: var(--iso-size);
-    background: var(--wordmark-iso-color, currentColor);
-    -webkit-mask: var(--iso-src) center / contain no-repeat;
-    mask: var(--iso-src) center / contain no-repeat;
-  }
-
-  &__o {
-    display: none;
-  }
-}
-
-:root[data-logo="vertical"] .wordmark {
-  --iso-src: url("/brand/iso-vertical.svg");
-  --iso-box: 0.828em;
-  --iso-left: -0.035em;
-  --iso-size: 0.915em;
-}
-
-:root[data-logo="fino"] .wordmark {
-  --iso-src: url("/brand/iso-fino.svg");
-  --iso-box: 0.792em;
-  --iso-left: -0.06em;
-  --iso-size: 0.932em;
-}
-
-/* Standalone mark beside or above the full "orvix" text. */
-.wordmark--side,
-.wordmark--above,
-:root[data-lockup="above"] .wordmark:not(.wordmark--side) {
-  display: inline-flex;
-  align-items: center;
-
-  & .wordmark__mark {
-    width: var(--mark-size);
-    height: var(--mark-size);
-    margin: 0;
-  }
-
   & .wordmark__iso {
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: auto;
+    left: -0.112ex;
+    top: -0.378ex;
+    width: 1.755ex;
+    height: 1.755ex;
   }
 
   & .wordmark__o {
-    display: inline;
+    display: none;
   }
 }
 
 /* "Al lado" artboard: 96px mark, 18px gap beside 92px text. */
 /* Inline flow so vertical-align: middle centres the mark on the x-height, not the line box. */
-.wordmark--side {
-  --mark-size: calc(96em / 92);
-
-  display: inline-block;
-
-  & .wordmark__mark {
-    margin-right: calc(18em / 92);
-    vertical-align: middle;
-  }
+.wordmark--side .wordmark__mark {
+  width: calc(96em / 92);
+  height: calc(96em / 92);
+  margin-right: calc(18em / 92);
+  vertical-align: middle;
 }
 
 /* "Arriba" artboard: 96px mark, 10px gap over 52px text. */
-.wordmark--above,
-:root[data-lockup="above"] .wordmark:not(.wordmark--side) {
-  --mark-size: calc(96em / 52);
-
+.wordmark--above {
+  display: inline-flex;
   flex-direction: column;
+  align-items: center;
   gap: calc(10em / 52);
+
+  & .wordmark__mark {
+    width: calc(96em / 52);
+    height: calc(96em / 52);
+  }
 }
 
 .wordmark--spin .wordmark__iso {

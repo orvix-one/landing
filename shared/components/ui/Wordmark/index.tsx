@@ -2,23 +2,17 @@ import './styles.css';
 
 import clsx from 'clsx';
 
-// Decorative only: the parent element carries the accessible name.
 type WordmarkProps = {
   className?: string;
   spin?: boolean;
-  // Fixed lockup; without it the lockup follows the options bar (data-lockup).
-  lockup?: 'side' | 'above';
+  lockup?: 'replace' | 'side' | 'above';
 };
 
-export function Wordmark({ className, spin = false, lockup }: WordmarkProps) {
+// Decorative only: the parent element carries the accessible name.
+export function Wordmark({ className, spin = false, lockup = 'replace' }: WordmarkProps) {
   return (
     <span
-      className={clsx(
-        'wordmark',
-        lockup && `wordmark--${lockup}`,
-        { 'wordmark--spin': spin },
-        className
-      )}
+      className={clsx('wordmark', `wordmark--${lockup}`, { 'wordmark--spin': spin }, className)}
       aria-hidden="true"
     >
       <span className="wordmark__mark">
