@@ -161,13 +161,14 @@ export const methodologyNote =
 export const investment = {
   team: '1 técnico de Nexora y 1 analista de procesos de Orvix, con 1 día hábil en campo.',
   concept: 'Servicio de relevamiento técnico y de procesos',
-  amount: '10.000',
+  amount: '11.500',
+  billing: 'Facturado',
   includes:
     'Traslado del equipo y 1 día en campo, análisis, informe, alternativas por nivel de inversión y prototipo navegable del portal.',
   extraDay: { label: 'Día adicional en campo', amount: 'Bs 3.500' },
   payments: [
-    { share: '50 %', amount: 'Bs 5.000', label: 'Anticipo a la aceptación' },
-    { share: '50 %', amount: 'Bs 5.000', label: 'Contra entrega del informe' },
+    { share: '50 %', amount: 'Bs 5.750', label: 'Anticipo a la aceptación' },
+    { share: '50 %', amount: 'Bs 5.750', label: 'Contra entrega del informe' },
   ],
   terms: [
     {
@@ -199,11 +200,6 @@ export const considerations =
 
 export const nextStep =
   'Con la aceptación firmada de esta propuesta y el pago del anticipo, Orvix by Nexora coordinará con el propietario la fecha de visita y el contacto operativo en la estancia.';
-
-export const signatories = [
-  { party: 'Por Orvix by Nexora', name: '' },
-  { party: 'Por el cliente', name: 'David Marcelo Guzmán Domínguez' },
-];
 
 export const confidentiality =
   'Documento confidencial elaborado por Orvix by Nexora para la Estancia La Muñeca III. Prohibida su reproducción o distribución sin autorización.';

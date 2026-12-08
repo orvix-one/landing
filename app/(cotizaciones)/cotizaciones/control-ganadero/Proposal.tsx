@@ -19,7 +19,6 @@ import {
   portalDeliverable,
   presentation,
   problems,
-  signatories,
   surveyAreas,
   WHATSAPP_URL,
   whySurvey,
@@ -308,7 +307,10 @@ export function Proposal() {
           </p>
           <div className="quote-investment" data-reveal>
             <article className="quote-price">
-              <h3 className="quote-price__concept">{investment.concept}</h3>
+              <div className="quote-price__head">
+                <h3 className="quote-price__concept">{investment.concept}</h3>
+                <span className="quote-tag">{investment.billing}</span>
+              </div>
               <p className="quote-price__amount">
                 <span className="quote-price__currency">Bs</span>
                 {investment.amount}
@@ -371,37 +373,13 @@ export function Proposal() {
           </p>
         </Section>
 
-        <Section
-          id="proximo-paso"
-          number={10}
-          title="Próximo paso"
-          className="quote-section--accept"
-        >
+        <Section id="proximo-paso" number={10} title="Próximo paso">
           <p className="quote-prose quote-prose--narrow" data-reveal>
             {nextStep}
           </p>
           <div className="quote-accept__actions" data-reveal>
             <AcceptButton />
             <PdfButton />
-          </div>
-
-          <div className="quote-signatures" data-reveal>
-            <h3 className="quote-subtitle">Aceptación de la propuesta</h3>
-            <div className="quote-signatures__grid">
-              {signatories.map((signatory) => (
-                <div key={signatory.party} className="quote-signature">
-                  <h4 className="quote-signature__party">{signatory.party}</h4>
-                  {['Nombre', 'Cargo', 'Firma', 'Fecha'].map((field) => (
-                    <div key={field} className="quote-signature__line">
-                      <span>{field}</span>
-                      <span className="quote-signature__value">
-                        {field === 'Nombre' ? signatory.name : ''}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
           </div>
         </Section>
       </main>
