@@ -1,14 +1,10 @@
 import { CONTACT_SECTION } from '@/content/site';
 
-export type ContactModality = 'cerrado' | 'continuo' | 'fde' | 'no-se' | '';
-
 export interface ContactFormData {
   name: string;
   company: string;
   email: string;
   whatsapp: string;
-  projectType: string;
-  modality: ContactModality;
   message: string;
 }
 
@@ -22,8 +18,6 @@ export const EMPTY_CONTACT: ContactFormData = {
   company: '',
   email: '',
   whatsapp: '',
-  projectType: '',
-  modality: '',
   message: '',
 };
 

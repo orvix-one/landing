@@ -2,7 +2,6 @@ import './styles.css';
 import { MODALITIES } from '@/content/site';
 import { buttonClass } from '@/shared/components/ui/Button';
 import { Icon } from '@/shared/components/ui/Icon';
-import { PreselectLink } from '@/shared/components/ui/PreselectLink';
 import { SectionHeader } from '@/shared/components/ui/SectionHeader';
 
 export function Modalities() {
@@ -32,12 +31,12 @@ export function Modalities() {
                   </li>
                 ))}
               </ul>
-              <PreselectLink
-                modality={item.id}
+              <a
+                href="#contacto"
                 className={buttonClass(index === 0 ? 'primary' : 'secondary', { block: true })}
               >
                 {item.cta}
-              </PreselectLink>
+              </a>
             </article>
           ))}
         </div>

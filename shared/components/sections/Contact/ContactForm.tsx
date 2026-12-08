@@ -1,15 +1,8 @@
 'use client';
 
-import { type ChangeEvent, type FormEvent, useEffect, useRef, useState } from 'react';
+import { type ChangeEvent, type FormEvent, useRef, useState } from 'react';
 import { sendContact } from '@/app/actions/contact';
-import {
-  CONTACT,
-  CONTACT_SECTION,
-  MODALITY_OPTIONS,
-  OTHER_PROJECT_TYPE,
-  SERVICES,
-  whatsappUrl,
-} from '@/content/site';
+import { CONTACT, CONTACT_SECTION, whatsappUrl } from '@/content/site';
 import {
   type ContactErrors,
   type ContactField,
@@ -18,7 +11,6 @@ import {
   validateContact,
 } from '@/lib/contact';
 import { buttonClass } from '@/shared/components/ui/Button';
-import { useContactStore } from '@/shared/store/contact';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -31,26 +23,15 @@ export function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
   const formRef = useRef<HTMLFormElement>(null);
-  const preselectedModality = useContactStore((state) => state.modality);
-  const preselectedType = useContactStore((state) => state.projectType);
-
-  useEffect(() => {
-    if (preselectedModality) setData((prev) => ({ ...prev, modality: preselectedModality }));
-  }, [preselectedModality]);
-
-  useEffect(() => {
-    if (preselectedType) setData((prev) => ({ ...prev, projectType: preselectedType }));
-  }, [preselectedType]);
 
   function update(field: ContactField, value: string) {
-    const next = { ...data, [field]: value } as ContactFormData;
+    const next = { ...data, [field]: value };
     setData(next);
     if (submitted) setErrors(validateContact(next));
   }
 
   const onChange =
-    (field: ContactField) =>
-    (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+    (field: ContactField) => (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       update(field, event.target.value);
 
   async function handleSubmit(event: FormEvent) {
@@ -161,46 +142,6 @@ export function ContactForm() {
           {renderLabel('email', F.email)}
           <input {...email} type="email" autoComplete="email" className="contact-form__input" />
           {renderError('email')}
-        </div>
-      </div>
-
-      <div className="contact-form__row">
-        <div className="contact-form__field">
-          {renderLabel('projectType', F.projectType)}
-          <select
-            id="contact-projectType"
-            name="projectType"
-            value={data.projectType}
-            onChange={onChange('projectType')}
-            disabled={status === 'loading'}
-            className="contact-form__input"
-          >
-            <option value="">{CONTACT_SECTION.select}</option>
-            {SERVICES.items.map((item) => (
-              <option key={item.title} value={item.title}>
-                {item.title}
-              </option>
-            ))}
-            <option value={OTHER_PROJECT_TYPE}>{OTHER_PROJECT_TYPE}</option>
-          </select>
-        </div>
-        <div className="contact-form__field">
-          {renderLabel('modality', F.modality)}
-          <select
-            id="contact-modality"
-            name="modality"
-            value={data.modality}
-            onChange={onChange('modality')}
-            disabled={status === 'loading'}
-            className="contact-form__input"
-          >
-            <option value="">{CONTACT_SECTION.select}</option>
-            {MODALITY_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
         </div>
       </div>
 

@@ -1,6 +1,6 @@
 'use server';
 
-import { CONTACT_SECTION, MODALITY_OPTIONS } from '@/content/site';
+import { CONTACT_SECTION } from '@/content/site';
 import { type ContactFormData, type ContactSubmitResult, validateContact } from '@/lib/contact';
 import { escapeHtml, sendTelegramMessage } from '@/lib/telegram';
 
@@ -8,7 +8,6 @@ const MAX_MESSAGE = 3000;
 
 function formatContactMessage(data: ContactFormData): string {
   const F = CONTACT_SECTION.fields;
-  const modality = MODALITY_OPTIONS.find((option) => option.value === data.modality)?.label;
   const phone = data.whatsapp.trim();
   const waLink = `https://wa.me/${phone.replace(/\D/g, '')}`;
 
@@ -22,8 +21,6 @@ function formatContactMessage(data: ContactFormData): string {
     line(F.company, data.company),
     `<b>${F.whatsapp}:</b> <a href="${waLink}">${escapeHtml(phone)}</a>`,
     line(F.email, data.email),
-    line(F.projectType, data.projectType),
-    line(F.modality, modality),
     '',
     `<b>${F.message}:</b>`,
     escapeHtml(data.message.trim().slice(0, MAX_MESSAGE)),

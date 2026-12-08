@@ -2,7 +2,6 @@ import './styles.css';
 import clsx from 'clsx';
 import { SERVICES } from '@/content/site';
 import { Icon } from '@/shared/components/ui/Icon';
-import { PreselectLink } from '@/shared/components/ui/PreselectLink';
 import { SectionHeader } from '@/shared/components/ui/SectionHeader';
 
 export function Services() {
@@ -16,10 +15,7 @@ export function Services() {
               key={item.title}
               className={clsx('services__cell', { 'services__cell--wide': item.wide })}
             >
-              <PreselectLink
-                projectType={item.title}
-                className={`services__tile services__tile--${item.tone}`}
-              >
+              <a href="#contacto" className={`services__tile services__tile--${item.tone}`}>
                 <Icon name={item.icon} size={120} className="services__art" />
                 <span className="services__goal">{item.goal}</span>
                 <h3 className="services__title">{item.title}</h3>
@@ -28,7 +24,7 @@ export function Services() {
                   {SERVICES.cta}
                   <Icon name="arrow" size={18} />
                 </span>
-              </PreselectLink>
+              </a>
             </li>
           ))}
         </ul>

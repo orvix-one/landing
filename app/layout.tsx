@@ -26,7 +26,6 @@ export const metadata: Metadata = {
     description: SITE.description,
     images: [SITE.ogImage],
   },
-  icons: { icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }] },
 };
 
 export const viewport: Viewport = {

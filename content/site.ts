@@ -273,15 +273,6 @@ export const FAQ = {
   ],
 } as const;
 
-export const MODALITY_OPTIONS = [
-  { value: 'cerrado', label: 'Proyecto cerrado' },
-  { value: 'continuo', label: 'Desarrollo continuo' },
-  { value: 'fde', label: 'Ingeniero en tu empresa (FDE)' },
-  { value: 'no-se', label: 'No sé aún' },
-] as const;
-
-export const OTHER_PROJECT_TYPE = 'Otro';
-
 export const CONTACT_SECTION = {
   title: '¿Tienes una *idea*? Hablemos',
   subtitle: 'Cuéntanos qué necesitas y te respondemos con una propuesta',
@@ -290,11 +281,8 @@ export const CONTACT_SECTION = {
     company: 'Empresa',
     email: 'Email',
     whatsapp: 'WhatsApp',
-    projectType: 'Tipo de proyecto',
-    modality: 'Modalidad',
-    message: 'Mensaje',
+    message: '¿Qué necesitas?',
   },
-  select: 'Selecciona una opción',
   optional: '(opcional)',
   submit: 'Enviar mensaje',
   sending: 'Enviando…',
