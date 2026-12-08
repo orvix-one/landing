@@ -1,0 +1,65 @@
+.quote-gate {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: var(--gutter);
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 360px;
+    padding: 2.5rem 1.75rem 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  &__brand {
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    font-weight: var(--font-semibold);
+    letter-spacing: -0.045em;
+    color: var(--color-accent);
+  }
+
+  &__label {
+    align-self: flex-start;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  &__input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    font: inherit;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.15s ease;
+
+    &:focus {
+      border-color: var(--color-focus);
+      outline: none;
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--color-danger);
+    }
+  }
+
+  &__error {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-danger);
+  }
+
+  .btn {
+    margin-top: 1.25rem;
+  }
+}

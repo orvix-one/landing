@@ -1,0 +1,145 @@
+.orvix-intro-lock,
+.orvix-intro-lock body {
+  overflow: hidden;
+}
+
+.orvix-intro {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-skip);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  background: var(--color-bg);
+  transition:
+    opacity 0.9s ease,
+    visibility 0.9s ease;
+
+  &--leaving {
+    opacity: 0;
+    visibility: hidden;
+
+    .orvix-intro__stage {
+      transform: scale(0.7);
+    }
+
+    .orvix-intro__wordmark {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+
+  &__stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 176px;
+    height: 176px;
+    transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+    animation: orvix-intro-pop 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  &__iso {
+    width: 112px;
+    height: 112px;
+    background: var(--color-accent);
+    -webkit-mask: url("/brand/isotype.svg") center / contain no-repeat;
+    mask: url("/brand/isotype.svg") center / contain no-repeat;
+    animation: orvix-intro-spin 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  &__orbit {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px dashed var(--color-border-strong);
+    animation: orvix-intro-spin 9s linear infinite reverse;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      width: 8px;
+      height: 8px;
+      margin-left: -4px;
+      border-radius: 50%;
+      background: var(--color-accent-2-solid);
+    }
+
+    &--outer {
+      inset: -36px;
+      border: 1px solid var(--color-border);
+      animation-duration: 14s;
+      animation-direction: normal;
+
+      &::after {
+        background: var(--color-spark-solid);
+      }
+    }
+  }
+
+  &__wordmark {
+    display: flex;
+    margin: 0;
+    font-family: var(--font-wordmark);
+    font-size: clamp(3rem, 9vw, 4.5rem);
+    font-weight: var(--font-semibold);
+    letter-spacing: -0.045em;
+    line-height: 1;
+    color: var(--color-text);
+    transition:
+      transform 0.9s ease,
+      opacity 0.6s ease;
+
+    span {
+      display: inline-block;
+      opacity: 0;
+      animation: orvix-intro-letter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+  }
+
+  &__content {
+    min-height: 100vh;
+  }
+}
+
+@keyframes orvix-intro-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes orvix-intro-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes orvix-intro-letter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orvix-intro__wordmark span {
+    opacity: 1;
+  }
+}
+
+@media print {
+  .orvix-intro {
+    display: none;
+  }
+}
