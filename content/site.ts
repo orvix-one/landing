@@ -11,7 +11,6 @@ export const SITE = {
     'Digitalizamos tu operación, te ayudamos a adoptar IA y automatizamos procesos. Plataformas web, MVPs, dashboards e integraciones hechos por ingenieros senior.',
   tagline: 'Aceleramos la transformación digital de tu negocio',
   locale: 'es_BO',
-  ogImage: '/og-image.png', // PLACEHOLDER: 1200x630 image, not yet in /public
 } as const;
 
 export const CONTACT = {

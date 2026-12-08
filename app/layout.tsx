@@ -7,24 +7,22 @@ import { geist, geistMono, instrument } from './fonts';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  alternates: { canonical: '/' },
+  applicationName: SITE.name,
   robots: { index: true, follow: true },
   title: SITE.title,
   description: SITE.description,
+  formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
     type: 'website',
     locale: SITE.locale,
-    url: `${SITE.url}/`,
     title: SITE.title,
     description: SITE.description,
     siteName: SITE.name,
-    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: SITE.title, type: 'image/png' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: SITE.title,
     description: SITE.description,
-    images: [SITE.ogImage],
   },
 };
 
@@ -45,7 +43,8 @@ const jsonLd = {
   description: SITE.description,
   email: CONTACT.email,
   telephone: CONTACT.whatsapp,
-  image: `${SITE.url}${SITE.ogImage}`,
+  image: `${SITE.url}/opengraph-image`,
+  logo: `${SITE.url}/brand/icon-512.png`,
   address: {
     '@type': 'PostalAddress',
     streetAddress: CONTACT.address.streetAddress,
