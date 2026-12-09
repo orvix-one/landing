@@ -10,12 +10,24 @@
     display: inline-block;
   }
 
-  &__iso {
+  &__iso,
+  &__fx {
     position: absolute;
     inset: 0;
+  }
+
+  &__iso {
     background: var(--wordmark-iso-color, currentColor);
     -webkit-mask: url("/brand/isotype.svg") center / contain no-repeat;
     mask: url("/brand/isotype.svg") center / contain no-repeat;
+  }
+
+  /* Bleed matches ElectricIsotype's scale of 0.6 so the traced outline lands on the isotype. */
+  & .wordmark__electric {
+    position: absolute;
+    inset: -33.333%;
+    width: auto;
+    height: auto;
   }
 }
 
@@ -28,7 +40,8 @@
     vertical-align: baseline;
   }
 
-  & .wordmark__iso {
+  & .wordmark__iso,
+  & .wordmark__fx {
     inset: auto;
     left: -0.112ex;
     top: -0.378ex;
@@ -63,12 +76,12 @@
   }
 }
 
-.wordmark--spin .wordmark__iso {
+.wordmark--spin :is(.wordmark__iso, .wordmark__fx) {
   animation: wordmark-spin 14s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wordmark__iso {
+  :is(.wordmark__iso, .wordmark__fx) {
     animation: none !important;
   }
 }

@@ -10,7 +10,7 @@ export function Hero() {
       <div className="container hero__inner">
         <h1 id="hero-title" className="hero__heading">
           <span className="hero__wordmark" aria-label={HERO.brand}>
-            <Wordmark spin />
+            <Wordmark spin electric />
             <span className="hero__sticker" aria-hidden="true">
               {HERO.sticker}
             </span>
