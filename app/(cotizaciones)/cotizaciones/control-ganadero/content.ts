@@ -123,7 +123,7 @@ export const deliverables = [
   'Necesidades, restricciones técnicas, riesgos y oportunidades de mejora.',
   'Arquitectura recomendada de la solución: cámaras, sensores, conectividad, energía y plataforma.',
   'Alternativas de solución por nivel de inversión, cada una con su alcance y costo estimado.',
-  'Plan de implementación por etapas, comenzando por un piloto.',
+  'Plan de implementación por etapas.',
 ];
 
 export const portalDeliverable = {
