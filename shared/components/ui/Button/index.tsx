@@ -1,6 +1,9 @@
 import './styles.css';
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import clsx from 'clsx';
+import { Charge } from './Charge';
+
+export { Charge };
 
 export type ButtonVariant = 'primary' | 'secondary';
 
@@ -16,6 +19,7 @@ type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
   small?: boolean;
   block?: boolean;
   external?: boolean;
+  charged?: boolean;
   children: ReactNode;
 };
 
@@ -25,11 +29,12 @@ export function ButtonLink({
   small,
   block,
   external,
+  charged,
   className,
   children,
   ...rest
 }: Props) {
-  return (
+  const link = (
     <a
       {...rest}
       className={clsx(buttonClass(variant, { small, block }), className)}
@@ -38,4 +43,5 @@ export function ButtonLink({
       {children}
     </a>
   );
+  return charged ? <Charge>{link}</Charge> : link;
 }

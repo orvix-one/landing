@@ -6,10 +6,10 @@
 export const SITE = {
   name: 'Orvix',
   url: 'https://orvix.one',
-  title: 'Orvix · Aceleramos la transformación digital de tu negocio',
+  title: 'Orvix · Aceleramos la digitalización de tu negocio',
   description:
     'Digitalizamos tu operación, te ayudamos a adoptar IA y automatizamos procesos. Plataformas web, MVPs, dashboards e integraciones hechos por ingenieros senior.',
-  tagline: 'Aceleramos la transformación digital de tu negocio',
+  tagline: 'Aceleramos la digitalización de tu negocio',
   locale: 'es_BO',
 } as const;
 
@@ -38,6 +38,7 @@ export const NAV = {
     { label: 'Cómo trabajamos', href: '#modalidades' },
     { label: 'Proceso', href: '#proceso' },
     { label: 'Equipo', href: '#equipo' },
+    { label: 'Preguntas', href: '#faq' },
   ],
   cta: { label: 'Hablemos', href: '#contacto' },
   skipLink: 'Saltar al contenido',
@@ -45,12 +46,14 @@ export const NAV = {
   closeMenu: 'Cerrar menú',
   toLightTheme: 'Cambiar a tema claro',
   toDarkTheme: 'Cambiar a tema oscuro',
+  lightTheme: 'Tema claro',
+  darkTheme: 'Tema oscuro',
 } as const;
 
 export const HERO = {
   brand: 'Orvix',
   sticker: 'Hecho por humanos',
-  statement: 'Aceleramos la transformación digital de tu *negocio*',
+  statement: 'Aceleramos la digitalización de tu *negocio*',
   lead: 'Digitalizamos tu operación, te ayudamos a adoptar IA y automatizamos lo repetitivo',
   primaryCta: { label: 'Empieza tu proyecto', href: '#contacto' },
   secondaryCta: { label: 'Escríbenos por WhatsApp' }, // href: whatsappUrl()
@@ -156,6 +159,7 @@ export const MODALITIES = {
       id: 'fde',
       kicker: 'Forward Deployed Engineer',
       badge: 'Nuevo',
+      featured: true,
       title: 'Ingeniero en tu empresa',
       text: 'Un ingeniero de Orvix trabaja dentro de tu empresa, al lado de tu equipo. Entiende cómo operan, encuentra qué digitalizar o automatizar y lo construye ahí mismo.',
       bestFor: [

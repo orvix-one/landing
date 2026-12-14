@@ -10,7 +10,7 @@ import {
   EMPTY_CONTACT,
   validateContact,
 } from '@/lib/contact';
-import { buttonClass } from '@/shared/components/ui/Button';
+import { buttonClass, Charge } from '@/shared/components/ui/Button';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -151,13 +151,15 @@ export function ContactForm() {
         {renderError('message')}
       </div>
 
-      <button
-        type="submit"
-        className={buttonClass('primary', { block: true })}
-        disabled={status === 'loading'}
-      >
-        {status === 'loading' ? CONTACT_SECTION.sending : CONTACT_SECTION.submit}
-      </button>
+      <Charge>
+        <button
+          type="submit"
+          className={buttonClass('primary', { block: true })}
+          disabled={status === 'loading'}
+        >
+          {status === 'loading' ? CONTACT_SECTION.sending : CONTACT_SECTION.submit}
+        </button>
+      </Charge>
 
       <div aria-live="polite" className="contact-form__live">
         {submitted && Object.keys(errors).length > 0 && (

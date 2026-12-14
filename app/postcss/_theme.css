@@ -29,6 +29,11 @@
   --color-danger: #f87171;
 
   --color-header-bg: rgb(12 10 20 / 0.78);
+  --color-scrim: rgb(12 10 20 / 0.55);
+
+  --color-current: #f3f0ff;
+  --color-current-glow: rgb(159 135 245 / 0.55);
+  --glow-current: 0 0 12px var(--color-current-glow);
 }
 
 :root[data-theme="light"] {
@@ -59,4 +64,9 @@
   --color-danger: #b91c1c;
 
   --color-header-bg: rgb(247 245 252 / 0.85);
+  --color-scrim: rgb(247 245 252 / 0.55);
+
+  --color-current: #5b3fd1;
+  --color-current-glow: rgb(139 108 246 / 0.45);
+  --glow-current: 0 0 10px rgb(91 63 209 / 0.35);
 }

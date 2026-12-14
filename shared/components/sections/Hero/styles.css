@@ -29,7 +29,7 @@
 
   &__statement {
     display: block;
-    max-width: 17ch;
+    max-width: 24ch;
     font-size: clamp(1.75rem, 3.6vw + 0.6rem, 3.5rem);
     font-weight: var(--font-semibold);
     line-height: 1.08;

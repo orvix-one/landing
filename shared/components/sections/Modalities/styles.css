@@ -20,6 +20,15 @@
     border-radius: var(--radius-lg);
   }
 
+  &__featured {
+    display: grid;
+    border-radius: var(--radius-lg);
+
+    & .modalities__card {
+      border-color: transparent;
+    }
+  }
+
   &__kicker {
     display: flex;
     align-items: center;

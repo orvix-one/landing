@@ -67,3 +67,54 @@
     }
   }
 }
+
+/* Charged buttons: the current replaces the lift-on-hover. */
+.charge {
+  display: grid;
+  border-radius: var(--radius-full);
+
+  & .btn:hover {
+    transform: none;
+    filter: none;
+  }
+
+  & .btn:active {
+    transform: scale(0.98);
+  }
+
+  &--live .btn {
+    background: var(--color-bg);
+    border-color: transparent;
+    color: var(--color-current);
+    text-shadow: var(--glow-current);
+    transition: none;
+  }
+
+  &__sparks {
+    position: absolute;
+    z-index: 2;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+
+    & i {
+      position: absolute;
+      left: -1px;
+      top: -5px;
+      width: 2px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--color-current);
+      box-shadow: var(--glow-current);
+      transform: rotate(var(--angle)) translateY(-10px);
+      animation: charge-spark var(--flicker-duration) var(--ease-out-expo) forwards;
+    }
+  }
+}
+
+@keyframes charge-spark {
+  to {
+    transform: rotate(var(--angle)) translateY(-30px) scaleY(0.15);
+    opacity: 0;
+  }
+}

@@ -22,7 +22,14 @@
   --radius-lg: 22px;
   --radius-full: 999px;
 
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-loop: cubic-bezier(0.65, 0, 0.35, 1);
+  --charge-duration: 600ms;
+  --flicker-duration: 420ms;
+
   /* Layering */
+  --z-menu: 90;
   --z-header: 100;
   --z-skip: 200;
 }
