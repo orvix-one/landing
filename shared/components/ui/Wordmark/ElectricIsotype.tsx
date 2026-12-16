@@ -20,6 +20,7 @@ export function ElectricIsotype() {
       arcs={1}
       speed={2.5}
       glow={0.9}
+      interactive={false}
     />
   );
 }

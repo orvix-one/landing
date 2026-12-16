@@ -36,7 +36,8 @@ export function Modalities() {
                           <li key={plan.id} className="modalities__plan">
                             <span className="modalities__plan-name">{plan.name}</span>
                             <span className="modalities__plan-hours">
-                              {plan.hours} {PLANS.perWeek}
+                              {plan.hours}
+                              <small> {PLANS.perWeek}</small>
                             </span>
                           </li>
                         ))}

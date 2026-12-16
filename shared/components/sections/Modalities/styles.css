@@ -103,8 +103,14 @@
 
   &__plan-hours {
     font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--color-text-subtle);
+    font-size: 1.05rem;
+    font-weight: var(--font-semibold);
+    color: var(--color-accent-2);
+
+    & small {
+      font-size: 0.7em;
+      font-weight: var(--font-medium);
+    }
   }
 
   &__check {
