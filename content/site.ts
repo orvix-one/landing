@@ -34,13 +34,14 @@ export function whatsappUrl(message: string = CONTACT.whatsappMessage): string {
 
 export const NAV = {
   links: [
-    { label: 'Servicios', href: '#servicios' },
-    { label: 'Cómo trabajamos', href: '#modalidades' },
-    { label: 'Proceso', href: '#proceso' },
-    { label: 'Equipo', href: '#equipo' },
-    { label: 'Preguntas', href: '#faq' },
+    { label: 'Servicios', href: '/#servicios' },
+    { label: 'Cómo trabajamos', href: '/#modalidades' },
+    { label: 'Planes', href: '/planes' },
+    { label: 'Proceso', href: '/#proceso' },
+    { label: 'Equipo', href: '/#equipo' },
+    { label: 'Preguntas', href: '/#faq' },
   ],
-  cta: { label: 'Hablemos', href: '#contacto' },
+  cta: { label: 'Hablemos', href: '/#contacto' },
   skipLink: 'Saltar al contenido',
   openMenu: 'Abrir menú',
   closeMenu: 'Cerrar menú',
@@ -55,7 +56,7 @@ export const HERO = {
   sticker: 'Hecho por humanos',
   statement: 'Aceleramos la digitalización de tu *negocio*',
   lead: 'Digitalizamos tu operación, te ayudamos a adoptar IA y automatizamos lo repetitivo',
-  primaryCta: { label: 'Empieza tu proyecto', href: '#contacto' },
+  primaryCta: { label: 'Empieza tu proyecto', href: '/#contacto' },
   secondaryCta: { label: 'Escríbenos por WhatsApp' }, // href: whatsappUrl()
   // PLACEHOLDER: confirm figure before launch.
   facts: [
@@ -146,14 +147,18 @@ export const MODALITIES = {
       text: 'Precio fijo y fecha de entrega. Sabes qué recibes y cuándo.',
       bestFor: ['Un sitio web', 'Un MVP', 'Un dashboard', 'Un sistema específico'],
       cta: 'Cotizar proyecto',
+      href: '/#contacto',
     },
     {
       id: 'continuo',
-      kicker: 'Horas mensuales',
+      kicker: 'Horas semanales',
       title: 'Desarrollo continuo',
-      text: 'Ingenieros senior que se suman a tu equipo, con horas mensuales flexibles',
+      text: 'Reservas horas de ingenieros senior cada semana, sin permanencia.',
       bestFor: ['Un producto en marcha', 'Un backlog', 'Escalar tu equipo'],
-      cta: 'Sumar ingenieros',
+      popularLabel: 'Planes más populares',
+      popularPlans: ['kilo', 'mega', 'giga'],
+      cta: 'Ver todos los planes',
+      href: '/planes',
     },
     {
       id: 'fde',
@@ -168,8 +173,149 @@ export const MODALITIES = {
         'Proyectos sin alcance claro todavía',
       ],
       cta: 'Sumar un FDE',
+      href: '/#contacto',
     },
   ],
+} as const;
+
+/** Meeting blocks drawn on the week grid: an hour, 30 minutes, or either of them every two weeks. */
+export type MeetingKind = 'hour' | 'half' | 'biweekly' | 'biweekly-half';
+
+export type Plan = {
+  id: string;
+  name: string;
+  hours: number;
+  meetings: { kind: MeetingKind; days: readonly number[]; label: string };
+  tagline: string;
+  idealFor: readonly string[];
+  /** Relative button size within its row, so each row reads as a growing scale. */
+  scale: number;
+  tag?: string;
+  /** Small plans sit apart from the main row of the picker. */
+  small?: boolean;
+};
+
+/** Billing assumes 4 weeks per month, as in the pricing script. */
+export const monthlyHours = (plan: Pick<Plan, 'hours'>) => plan.hours * 4;
+
+export const PLANS = {
+  title: 'Planes de *desarrollo activo*',
+  subtitle: 'Reservas horas de un equipo senior cada semana. *Sin permanencia.*',
+  selectorLabel: 'Elige tu plan',
+  perWeek: 'h/sem',
+  perWeekLong: 'h por semana',
+  perMonthLong: 'h al mes',
+  weekLabel: 'Una semana del plan',
+  days: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'],
+  legend: { focus: 'Enfoque de desarrollador', meetings: 'Reuniones' },
+  biweekly: 'cada 2 semanas',
+  recommend: 'Recomendamos',
+  groups: { main: 'Desarrollo', small: 'Mantenimiento' },
+  idealFor: 'Ideal para',
+  cta: 'Quiero este plan',
+  whatsappMessage: (plan: Pick<Plan, 'name' | 'hours'>) =>
+    `Hola Orvix, me interesa el plan ${plan.name} (${plan.hours} h por semana)`,
+  defaultId: 'mega',
+  items: [
+    {
+      id: 'kilo',
+      name: 'Kilo',
+      hours: 15,
+      tagline: 'Sin prisa',
+      scale: 0.9,
+      meetings: { kind: 'hour', days: [0], label: '1 reunión por semana' },
+      idealFor: ['Un proyecto acotado', 'Un MVP sin apuro'],
+    },
+    {
+      id: 'mega',
+      name: 'Mega',
+      hours: 20,
+      tagline: 'El favorito',
+      scale: 1,
+      tag: 'Estándar',
+      meetings: { kind: 'hour', days: [0, 3], label: '2 reuniones por semana' },
+      idealFor: ['Un MVP o producto nuevo', 'Un backlog activo'],
+    },
+    {
+      id: 'giga',
+      name: 'Giga',
+      hours: 30,
+      tagline: 'Mucho que hacer',
+      scale: 1.1,
+      meetings: { kind: 'hour', days: [0, 2, 4], label: '3 reuniones por semana' },
+      idealFor: ['Un producto que crece', 'Varios frentes a la vez'],
+    },
+    {
+      id: 'tera',
+      name: 'Tera',
+      hours: 40,
+      tagline: 'Velocidad de startup',
+      scale: 1.2,
+      meetings: { kind: 'half', days: [0, 1, 2, 3, 4], label: 'una reunión diaria de 30 min' },
+      idealFor: ['Un desarrollador dedicado', 'Fechas exigentes'],
+    },
+    {
+      id: 'bit',
+      name: 'Bit',
+      hours: 5,
+      tagline: 'Lo esencial',
+      scale: 1,
+      meetings: { kind: 'biweekly-half', days: [0], label: '1 revisión de 30 min cada 2 semanas' },
+      idealFor: ['Mantenimiento y soporte', 'Correcciones puntuales'],
+      small: true,
+    },
+    {
+      id: 'byte',
+      name: 'Byte',
+      hours: 10,
+      tagline: 'Siempre al día',
+      scale: 1.1,
+      meetings: { kind: 'biweekly', days: [0], label: '1 revisión cada 2 semanas' },
+      idealFor: ['Mantenimiento con mejoras', 'Validar una idea'],
+      small: true,
+    },
+  ] satisfies Plan[],
+  included: {
+    title: 'Incluido en *todos* los planes',
+    items: [
+      { icon: 'chart', title: 'Reporte quincenal', text: 'Avance y horas usadas' },
+      { icon: 'whatsapp', title: 'Canal directo', text: 'WhatsApp, Telegram o Google Chat' },
+      { icon: 'layout', title: 'Tablero del proyecto', text: 'Ves tareas y prioridades' },
+      {
+        icon: 'layers',
+        title: 'Sin permanencia',
+        text: 'Pago mensual. Cambias de plan cuando quieras',
+      },
+    ],
+  },
+  fde: {
+    kicker: 'Forward Deployed Engineer',
+    title: 'Ingeniero en tu *empresa*',
+    text: 'Un ingeniero de Orvix trabaja dentro de tu empresa, al lado de tu equipo. Entiende cómo operan, encuentra qué digitalizar y lo construye ahí mismo.',
+    points: [
+      'Presencial, remoto o mixto',
+      'Empieza con un diagnóstico de tu operación',
+      'Ideal si el alcance todavía no está claro',
+    ],
+    cta: 'Sumar un FDE',
+    whatsappMessage: 'Hola Orvix, me interesa sumar un ingeniero en mi empresa (FDE)',
+  },
+  fixed: {
+    question: '¿Sabes *exactamente* lo que quieres?',
+    text: 'Si tu alcance está definido, te cotizamos un proyecto cerrado: precio fijo y fecha de entrega.',
+    cta: 'Cotizar proyecto cerrado',
+    whatsappMessage: 'Hola Orvix, quiero cotizar un proyecto cerrado',
+  },
+  closing: {
+    title: '¿No sabes cuál *elegir*?',
+    text: 'Lo vemos juntos en la primera llamada, sin compromiso.',
+    cta: { label: 'Hablemos', href: '/#contacto' },
+  },
+  metadata: {
+    title: 'Planes · Orvix',
+    description:
+      'Planes de desarrollo continuo de Orvix: horas semanales de ingenieros senior, reuniones incluidas y sin permanencia. También ingeniero en tu empresa y proyectos cerrados.',
+  },
 } as const;
 
 export const PROCESS = {
@@ -258,6 +404,10 @@ export const FAQ = {
     {
       q: '¿Qué es un FDE?',
       a: 'Forward Deployed Engineer: un ingeniero de Orvix que trabaja dentro de tu empresa para entender tu operación y digitalizarla desde adentro.',
+    },
+    {
+      q: '¿Las reuniones consumen horas del plan?',
+      a: 'Sí. Las reuniones son parte del trabajo y ya están contadas dentro de las horas de cada plan.',
     },
     {
       q: '¿Quién es dueño del código?',

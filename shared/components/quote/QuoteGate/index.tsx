@@ -3,7 +3,7 @@
 import './styles.css';
 
 import { useActionState } from 'react';
-import { buttonClass } from '@/shared/components/ui/Button';
+import { Button } from '@/shared/components/ui/Button';
 import { Wordmark } from '@/shared/components/ui/Wordmark';
 
 export type QuoteGateState = { error?: string };
@@ -40,13 +40,9 @@ export function QuoteGate({ action }: Props) {
             {state.error}
           </p>
         )}
-        <button
-          className={buttonClass('primary', { block: true })}
-          type="submit"
-          disabled={pending}
-        >
+        <Button type="submit" block disabled={pending}>
           {pending ? 'Verificando…' : 'Ingresar'}
-        </button>
+        </Button>
       </form>
     </main>
   );

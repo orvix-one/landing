@@ -35,14 +35,11 @@
     }
   }
 
+  /* The live current draws the outline; the faint wire shows where WebGL is unavailable. */
   &--secondary {
     background: transparent;
     color: var(--color-text);
-    border-color: var(--color-border-strong);
-
-    &:hover {
-      background: var(--color-surface);
-    }
+    border-color: color-mix(in srgb, var(--color-current) 35%, transparent);
   }
 
   &--sm {
@@ -68,10 +65,15 @@
   }
 }
 
-/* Charged buttons: the current replaces the lift-on-hover. */
+/* Every button sits in the current: hover swaps lift for charge, and a live button turns into the electric outline. */
 .charge {
-  display: grid;
+  display: inline-grid;
+  vertical-align: middle;
   border-radius: var(--radius-full);
+
+  &--block {
+    display: grid;
+  }
 
   & .btn:hover {
     transform: none;
@@ -83,7 +85,7 @@
   }
 
   &--live .btn {
-    background: var(--color-bg);
+    background: transparent;
     border-color: transparent;
     color: var(--color-current);
     text-shadow: var(--glow-current);

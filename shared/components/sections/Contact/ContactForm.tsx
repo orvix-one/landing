@@ -10,7 +10,7 @@ import {
   EMPTY_CONTACT,
   validateContact,
 } from '@/lib/contact';
-import { buttonClass, Charge } from '@/shared/components/ui/Button';
+import { Button, ButtonLink } from '@/shared/components/ui/Button';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -95,14 +95,9 @@ export function ContactForm() {
       <div className="contact-form contact-form--done" role="status">
         <h3 className="contact-form__done-title">{CONTACT_SECTION.success.title}</h3>
         <p>{CONTACT_SECTION.success.text}</p>
-        <a
-          href={whatsappUrl()}
-          className={buttonClass('secondary')}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <ButtonLink href={whatsappUrl()} variant="secondary" external>
           {CONTACT_SECTION.channels.whatsapp}
-        </a>
+        </ButtonLink>
       </div>
     );
   }
@@ -151,15 +146,9 @@ export function ContactForm() {
         {renderError('message')}
       </div>
 
-      <Charge>
-        <button
-          type="submit"
-          className={buttonClass('primary', { block: true })}
-          disabled={status === 'loading'}
-        >
-          {status === 'loading' ? CONTACT_SECTION.sending : CONTACT_SECTION.submit}
-        </button>
-      </Charge>
+      <Button type="submit" block disabled={status === 'loading'}>
+        {status === 'loading' ? CONTACT_SECTION.sending : CONTACT_SECTION.submit}
+      </Button>
 
       <div aria-live="polite" className="contact-form__live">
         {submitted && Object.keys(errors).length > 0 && (

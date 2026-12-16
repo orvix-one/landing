@@ -44,7 +44,7 @@ export default function Header() {
     <>
       <header className={clsx('header', { 'header--menu-open': isOpen })}>
         <a
-          href="#inicio"
+          href="/#inicio"
           className="header__wordmark"
           aria-label={SITE.name}
           onClick={() => close()}

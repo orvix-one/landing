@@ -1,6 +1,6 @@
 import './styles.css';
-import { MODALITIES } from '@/content/site';
-import { buttonClass } from '@/shared/components/ui/Button';
+import { MODALITIES, PLANS } from '@/content/site';
+import { ButtonLink } from '@/shared/components/ui/Button';
 import { ElectricBorder } from '@/shared/components/ui/ElectricBorder';
 import { Icon } from '@/shared/components/ui/Icon';
 import { SectionHeader } from '@/shared/components/ui/SectionHeader';
@@ -24,21 +24,40 @@ export function Modalities() {
                 </p>
                 <h3 className="modalities__title">{item.title}</h3>
                 <p className="modalities__text">{item.text}</p>
-                <p className="modalities__label">{MODALITIES.bestFor}</p>
-                <ul className="modalities__list">
-                  {item.bestFor.map((point) => (
-                    <li key={point} className="modalities__item">
-                      <Icon name="check" size={18} className="modalities__check" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href="#contacto"
-                  className={buttonClass(index === 0 ? 'primary' : 'secondary', { block: true })}
-                >
+                {'popularPlans' in item ? (
+                  <>
+                    <p className="modalities__label">{item.popularLabel}</p>
+                    <ul className="modalities__plans">
+                      {PLANS.items
+                        .filter((plan) =>
+                          (item.popularPlans as readonly string[]).includes(plan.id)
+                        )
+                        .map((plan) => (
+                          <li key={plan.id} className="modalities__plan">
+                            <span className="modalities__plan-name">{plan.name}</span>
+                            <span className="modalities__plan-hours">
+                              {plan.hours} {PLANS.perWeek}
+                            </span>
+                          </li>
+                        ))}
+                    </ul>
+                  </>
+                ) : (
+                  <>
+                    <p className="modalities__label">{MODALITIES.bestFor}</p>
+                    <ul className="modalities__list">
+                      {item.bestFor.map((point) => (
+                        <li key={point} className="modalities__item">
+                          <Icon name="check" size={18} className="modalities__check" />
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <ButtonLink href={item.href} variant={index === 0 ? 'primary' : 'secondary'} block>
                   {item.cta}
-                </a>
+                </ButtonLink>
               </article>
             );
             return 'featured' in item ? (

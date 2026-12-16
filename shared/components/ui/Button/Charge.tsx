@@ -23,26 +23,35 @@ const spark = (event: MouseEvent<HTMLDivElement>) => {
   burst.addEventListener('animationend', () => burst.remove(), { once: true });
 };
 
-/** Charges a button with the current on hover or focus: the border and label switch to the current and the button crackles; six sparks (one per isotype arm) on click. */
-export function Charge({ children, className }: { children: ReactNode; className?: string }) {
+/** Wraps a button in the current: a primary charges on hover or focus, a secondary is always live and surges on hover or focus. Six sparks (one per isotype arm) on click. */
+type ChargeProps = {
+  children: ReactNode;
+  variant: 'primary' | 'secondary';
+  block?: boolean;
+};
+
+const SURGE = { strands: 3, chaos: 0.6, thickness: 1.5, glow: 0.9, intensity: 1.2, arcs: 1.1 };
+const IDLE = { strands: 2, chaos: 0.45, thickness: 1.3, glow: 0.65, intensity: 0.9, arcs: 0.6 };
+
+export function Charge({ children, variant, block }: ChargeProps) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const engaged = hovered || focused;
+  const outline = variant === 'secondary';
 
   return (
     <ElectricBorder
-      className={clsx('charge', { 'charge--live': hovered || focused }, className)}
-      active={hovered || focused}
+      className={clsx('charge', {
+        'charge--live': engaged,
+        'charge--block': block,
+      })}
+      active={outline || engaged}
       borderRadius={999}
       offset={2}
       revealTime={0.04}
-      strands={3}
-      chaos={0.7}
       spread={0.45}
-      thickness={1.6}
-      glow={1.1}
-      intensity={1.5}
       flicker={0.3}
-      arcs={1.5}
+      {...(engaged ? SURGE : IDLE)}
       interactive={false}
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}

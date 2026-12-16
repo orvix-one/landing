@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer__inner">
         <div className="footer__brand">
-          <a href="#inicio" className="footer__logo" aria-label={SITE.name}>
+          <a href="/#inicio" className="footer__logo" aria-label={SITE.name}>
             <Wordmark lockup="above" />
           </a>
           <p className="footer__tagline">{SITE.tagline}</p>

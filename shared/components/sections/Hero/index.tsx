@@ -31,9 +31,7 @@ export function Hero() {
             ))}
           </ul>
           <div className="hero__actions">
-            <ButtonLink href={HERO.primaryCta.href} charged>
-              {HERO.primaryCta.label}
-            </ButtonLink>
+            <ButtonLink href={HERO.primaryCta.href}>{HERO.primaryCta.label}</ButtonLink>
             <ButtonLink href={whatsappUrl()} variant="secondary" external>
               {HERO.secondaryCta.label}
             </ButtonLink>
