@@ -38,7 +38,6 @@ export const NAV = {
     { label: 'Cómo trabajamos', href: '/#modalidades' },
     { label: 'Planes', href: '/planes' },
     { label: 'Proceso', href: '/#proceso' },
-    { label: 'Equipo', href: '/#equipo' },
     { label: 'Preguntas', href: '/#faq' },
   ],
   cta: { label: 'Hablemos', href: '/#contacto' },
@@ -372,17 +371,6 @@ export const AI = {
       },
     ],
     result: 'Validación de stock agregada · revisado y aprobado',
-  },
-} as const;
-
-export const TEAM = {
-  title: '¿Quién construye tu *software*?',
-  subtitle: '*Personas reales.* Hablas directo con quien construye tu producto.',
-  // PLACEHOLDER: replace with a 21:9 team photo.
-  photo: {
-    src: undefined as string | undefined,
-    alt: 'Equipo de Orvix',
-    placeholder: 'Foto del equipo',
   },
 } as const;
 
